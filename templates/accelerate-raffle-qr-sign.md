@@ -19,6 +19,8 @@ Encode the link exactly as supplied. Don't add UTM tags or shorten it unless the
 
 The specification below describes one observed master. Confirm current artwork clearance, brand approval, licensed embedded fonts and the required year before print release. Unresolved Trial-font licensing or an unapproved brand exception blocks release. Drafting can continue with those blockers reported.
 
+The current customers master's added font (ABC Arizona Sans, used for "For current customers") has an invalid header value. Some PDF readers reject it and draw a substitute font. The [phone-ready copy](phone-ready-sign.md) repairs this for phones; for print, check that line on the printer's proof.
+
 ## Locked specification
 
 Check any finished sign against these. All measurements are from the top-left corner of the page.
@@ -64,6 +66,7 @@ This procedure can't change anything but the QR code. If anything else needs to 
 3. **Check the module size.** The script prints it. The QR code stays the same overall size, so a longer link means smaller modules. Below 3 pt per module (more than 57 x 57), ask for a shorter link.
 4. **Compare with the master.** Render both PDFs at 300 dpi and compare them. Only the QR area may differ: x 78-297 pt, y 402-621 pt.
 5. **Scan it.** Scan the QR code on the proof with a phone. It must open this event's raffle waiver form. A person does this; a successful build doesn't prove the link is right.
+6. **Make the phone-ready copy.** Follow [Phone-ready copy of a QR sign](phone-ready-sign.md). The masters are saved from Chrome, so this PDF looks right on a computer but often breaks in phone previewers. Send the phone-ready copy to anyone who'll open the sign on a phone; send this PDF to the printer.
 
 Stop if the script reports `QR block not found`. The input isn't the master PDF.
 

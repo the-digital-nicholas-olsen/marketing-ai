@@ -49,7 +49,7 @@ Swapping the state is the team's standing decision for each event's location. It
    - Both legal sections name the new state.
    - The old city and state appear nowhere on any page.
    - The form opens without a "closed" message.
-6. **Update the QR sign straight away.** As soon as a form passes step 5, make that event's raffle sign with the [Accelerate raffle QR sign](accelerate-raffle-qr-sign.md) procedure, using the public link you just read back. Don't wait for anyone to send the link, and don't build a sign for a form that failed step 5. Save the sign as `<city>-raffle-qr-sign.pdf` and the link in the event's work folder or Key Info. A person still scans the proof with a phone before it's printed.
+6. **Update the QR sign straight away.** As soon as a form passes step 5, make that event's raffle sign with the [Accelerate raffle QR sign](accelerate-raffle-qr-sign.md) procedure, using the public link you just read back. Don't wait for anyone to send the link, and don't build a sign for a form that failed step 5. Save the sign as `<city>-raffle-qr-sign.pdf`, its [phone-ready copy](phone-ready-sign.md) and the link in the event's work folder or Key Info. A person still scans the proof with a phone before it's printed.
 
 Don't submit test entries to a live waiver unless the event owner asks. A test entry counts as a submission and has to be deleted.
 
@@ -61,7 +61,7 @@ An AI can do steps 2–6 from the person's signed-in Jotform tab. It calls Jotfo
 - Change only what the table above lists, replacing text in place, never retyping the legal text.
 - Read every changed field back afterwards and search the whole form for the old city and state.
 - Report the copied email settings to the person instead of changing them.
-- Build each form's QR sign as soon as that form passes the read-back, in the same run, without asking for the link. Take the link from the form's `url` (`GET /API/form/<id>`), run the QR sign script on the master, then decode the finished sign's QR and confirm it matches that link exactly. Report where the sign was saved and that it still needs a phone scan.
+- Build each form's QR sign as soon as that form passes the read-back, in the same run, without asking for the link. Take the link from the form's `url` (`GET /API/form/<id>`), run the QR sign script on the master, then decode the finished sign's QR and confirm it matches that link exactly. Then make the sign's [phone-ready copy](phone-ready-sign.md). Report where the sign was saved and that it still needs a phone scan.
 
 ## Good result and common mistake
 

@@ -22,6 +22,8 @@ Raffle tickets and boxes travel with the service team's supplies; reorder only i
 
 The walk-up registration sign is built from the [OneTap registration QR sign template](../../../templates/onetap-registration-qr-sign.md). Only its QR code changes.
 
+Every QR sign (consent, OneTap, raffle) also gets a [phone-ready copy](../../../templates/phone-ready-sign.md). Send the printer the sign built from the master; share the phone-ready copy with anyone who will open the sign on a phone, because the masters display incorrectly in phone previewers.
+
 ## Procedure
 
 ### E7 Print planner (T-30)

@@ -56,6 +56,7 @@ This procedure can't change the copy. If the copy or the year needs to change, s
 3. **Check the module size.** The script prints it. The QR code stays the same overall size, so a longer link means smaller modules. Below 3 pt per module (more than 66 x 66), ask for a shorter link.
 4. **Compare with the master.** Render both PDFs at 300 dpi and compare them. Only the QR code may differ.
 5. **Scan it.** Scan the QR code on the proof with a phone. It must open this event's OneTap registration page. A person does this; a successful build doesn't prove the link is right.
+6. **Make the phone-ready copy.** Follow [Phone-ready copy of a QR sign](phone-ready-sign.md). The masters are saved from Chrome, so this PDF looks right on a computer but often breaks in phone previewers. Send the phone-ready copy to anyone who'll open the sign on a phone; send this PDF to the printer.
 
 Stop if the script reports `QR image not found`. The input isn't the master PDF.
 
