@@ -1,6 +1,6 @@
 ---
 name: lumenis-accelerate-print-kit
-description: Plan, check and order an Accelerate's printed and shipped materials - agenda poster boards with QR codes, table tents, backup consent forms, service certificate vouchers, swag counts - and confirm the hotel's shipping instructions. Use from T-30 to T-14 before an Accelerate. Drafts orders; a person places them.
+description: Plan, check and order an Accelerate's printed and shipped materials - agenda poster boards with QR codes, table tents, backup consent forms, service certificate vouchers, swag counts - and confirm the hotel's shipping instructions. Also use when asked to update the consent, raffle or OneTap signs (or any QR sign design) with new QR codes: each sign is delivered as one phone-ready PDF. Use from T-30 to T-14 before an Accelerate. Drafts orders; a person places them.
 ---
 
 # Accelerate print kit
@@ -22,7 +22,7 @@ Raffle tickets and boxes travel with the service team's supplies; reorder only i
 
 The walk-up registration sign is built from the [OneTap registration QR sign template](../../../templates/onetap-registration-qr-sign.md). Only its QR code changes.
 
-Every QR sign (consent, OneTap, raffle) also gets a [phone-ready copy](../../../templates/phone-ready-sign.md). Send the printer the sign built from the master; share the phone-ready copy with anyone who will open the sign on a phone, because the masters display incorrectly in phone previewers.
+Every QR sign (consent, OneTap, raffle) is saved [phone-ready](../../../templates/phone-ready-sign.md) by its script: one PDF that works on phones and is also the print file. When someone asks for a sign updated with new QR codes, send only that PDF.
 
 ## Procedure
 

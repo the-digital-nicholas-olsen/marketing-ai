@@ -11,7 +11,7 @@ Don't redesign the sign, rebuild it in another tool, or change the copy. Every v
 
 - **The master PDF:** `Accelerate - OneTap Registration QR Sign.pdf`, in the `Lumenis Vision US MKT - Graphic Templates` OneDrive folder with the other master graphics. It stays outside Git because finished artwork doesn't belong in this repository and its QR opens a live form. Always start from the master, never from a previous event's sign.
 - **The new registration link:** supplied by the team for that event. If there's no link, stop. Don't reuse the last event's link or guess one.
-- **Node.js and the npm `qrcode` package,** to run the script below.
+- **Node.js, the npm `qrcode` and `mupdf` packages, and `make-phone-ready.mjs`** from [Phone-ready QR signs](phone-ready-sign.md#script), to run the script below.
 
 Encode the link exactly as supplied. Don't add UTM tags or shorten it unless the person who supplied it asks. Keep the link and finished PDFs in the event's work folder, not in Git.
 
@@ -46,7 +46,7 @@ This procedure can't change the copy. If the copy needs to change, stop and ask 
 
 ## Procedure
 
-1. **Save the script** below as `swap-onetap-qr.mjs`, and run `npm install qrcode` in the same folder.
+1. **Save the script** below as `swap-onetap-qr.mjs`. Save [`make-phone-ready.mjs`](phone-ready-sign.md#script) in the same folder, then run `npm install qrcode mupdf` there.
 2. **Build the sign.**
 
    ```bash
@@ -56,7 +56,7 @@ This procedure can't change the copy. If the copy needs to change, stop and ask 
 3. **Check the module size.** The script prints it. The QR code stays the same overall size, so a longer link means smaller modules. Below 3 pt per module (more than 66 x 66), ask for a shorter link.
 4. **Compare with the master.** Render both PDFs at 300 dpi and compare them. Only the QR code may differ.
 5. **Scan it.** Scan the QR code on the proof with a phone. It must open this event's OneTap registration page. A person does this; a successful build doesn't prove the link is right.
-6. **Make the phone-ready copy.** Follow [Phone-ready copy of a QR sign](phone-ready-sign.md). The masters are saved from Chrome, so this PDF looks right on a computer but often breaks in phone previewers. Send the phone-ready copy to anyone who'll open the sign on a phone; send this PDF to the printer.
+6. **Send it.** The script saves the sign [phone-ready](phone-ready-sign.md): one PDF that works on phones and is also the print file. Send only that PDF. Don't make or send a second version.
 
 Stop if the script reports `QR image not found`. The input isn't the master PDF.
 
@@ -66,10 +66,11 @@ Printing is a separate step. See the [Accelerate print kit](../.agents/skills/lu
 
 ```js
 // Usage: node swap-onetap-qr.mjs <master.pdf> <output.pdf> "<registration link>"
-// Needs the qrcode package: npm install qrcode
+// Needs make-phone-ready.mjs in the same folder and: npm install qrcode mupdf
 import {readFileSync, writeFileSync} from 'node:fs';
 import {deflateSync, inflateSync} from 'node:zlib';
 import QRCode from 'qrcode';
+import {makePhoneReady} from './make-phone-ready.mjs';
 
 const [master, output, link] = process.argv.slice(2);
 if (!link) throw new Error('Registration link missing');
@@ -146,6 +147,7 @@ out = out.slice(0, xref) + out.slice(xref).replace(/^(\d{10}) (\d{5}) n/gm, (m, 
 out = out.replace(/startxref\n\d+/, `startxref\n${xref}`);
 writeFileSync(output, out, 'latin1');
 console.log(`${n}x${n} modules, ${(FOOTPRINT / n * 218.25 / SIZE).toFixed(2)} pt per module: ${output}`);
+console.log(makePhoneReady(output));
 ```
 
 ## Good result and common mistake
