@@ -75,15 +75,15 @@ Status: draft for review.
 
 Use this for each Accelerate event that needs the "Scan for your weekend schedule" poster, which has one QR code for Aesthetics and one for Eye Care. The graphic is reused as it is. Only the two QR codes change.
 
-**Master file:** `LMAES-Poster-Scan-for-Schedule-24x36-V2-OPT2-BLEED.pdf`, 24x36-inch trim with 0.125-inch bleed, in the `Lumenis Vision US MKT - Graphic Templates` OneDrive folder with the other master graphics, outside Git.
+**Master file:** `LMAES-Poster-Scan-for-Schedule-24x36-V2-OPT2-BLEED.pdf`, 24x36-inch trim with 0.125-inch bleed, in the `Lumenis Vision US MKT - Graphic Templates` OneDrive folder with the other master graphics, outside Git. It's a [QR placeholder master](../../../../templates/qr-placeholder-masters.md): each QR box shows a dashed "PLACE QR CODE HERE" placeholder instead of a code.
 
 **Required inputs:** the master PDF and the event's Aesthetics and Eye Care agenda page URLs. Stop if a URL is missing or its page is not ready.
 
 **Keep exactly as they are:** the wordmark, the ACCELERATE AGENDA headline, the subtitle, both photos, the division labels, the left color strip, all colors, and every position and size.
 
 1. Copy the master and name the copy for the new event.
-2. Replace both QR codes using step 2 of [Update a finished print PDF](#update-a-finished-print-pdf). The Aesthetics code goes in the Aesthetics box and the Eye Care code in the Eye Care box.
-3. Run the release checks above. The before-and-after comparison must show changes only inside the two QR boxes.
+2. Fill both placeholders with the shared [`fill-qr-placeholders.mjs`](../../../../templates/qr-placeholder-masters.md#script), Aesthetics link first and Eye Care link second. The script prints "Aesthetics agenda" and "Eye Care agenda" in that order and keeps the poster vector, with 100% K modules.
+3. Run the release checks above. The before-and-after comparison must show changes only inside the two QR boxes, where the placeholders are replaced by the codes.
 4. Open each decoded URL and confirm it shows that division's agenda for this event, not the previous event's.
 5. Confirm the photos are still cleared for this use.
 

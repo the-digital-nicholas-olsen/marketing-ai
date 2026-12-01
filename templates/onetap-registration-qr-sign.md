@@ -5,13 +5,13 @@ Status: draft procedure, written 2026-10-30 from the approved sign. Review requi
 
 Use this to make the walk-up registration sign ("NOT ON THE LIST? REGISTER HERE.") for an upcoming Accelerate. The design is fixed. The QR code is the only thing that ever changes.
 
-Don't redesign the sign, rebuild it in another tool, or change the copy. Every version is made by editing the master PDF directly, so the fonts, spacing and sizes can't drift.
+Don't redesign the sign, rebuild it in another tool, or change the copy. Every version is made by filling the master PDF's QR placeholder with a script, so the fonts, spacing and sizes can't drift.
 
 ## Inputs
 
-- **The master PDF:** `Accelerate - OneTap Registration QR Sign.pdf`, in the `Lumenis Vision US MKT - Graphic Templates` OneDrive folder with the other master graphics. It stays outside Git because finished artwork doesn't belong in this repository and its QR opens a live form. Always start from the master, never from a previous event's sign.
+- **The master PDF:** `Accelerate - OneTap Registration QR Sign.pdf`, in the `Lumenis Vision US MKT - Graphic Templates` OneDrive folder with the other master graphics. It's a [QR placeholder master](qr-placeholder-masters.md): where the code goes, it shows a dashed box marked "PLACE QR CODE HERE". It stays outside Git because finished artwork doesn't belong in this repository. Always start from the master, never from a previous event's sign.
 - **The new registration link:** supplied by the team for that event. If there's no link, stop. Don't reuse the last event's link or guess one.
-- **Node.js, the npm `qrcode` and `mupdf` packages, and `make-phone-ready.mjs`** from [Phone-ready QR signs](phone-ready-sign.md#script), to run the script below.
+- **Node.js, the npm `qrcode` and `mupdf` packages, [`fill-qr-placeholders.mjs`](qr-placeholder-masters.md#script) and [`make-phone-ready.mjs`](phone-ready-sign.md#script).**
 
 Encode the link exactly as supplied. Don't add UTM tags or shorten it unless the person who supplied it asks. Keep the link and finished PDFs in the event's work folder, not in Git.
 
@@ -27,8 +27,9 @@ Check any finished sign against these. All measurements are from the top-left co
 |---|---|
 | Page | One page, US Letter portrait, 612 x 792 pt |
 | QR image | Left 78 pt, top 417 pt, 218.25 x 217.5 pt, 2265 x 2265 px |
-| QR code | About 198 pt square inside that image, rounded black modules on white, blue OneTap icon in the center |
-| QR encoding | Error correction Q. The master is 45 x 45 modules |
+| QR code | About 198 pt square inside that image (left 85.6 pt, top 426 pt), rounded black modules on white, blue OneTap icon in the center |
+| QR encoding | Error correction Q. The module count depends on the link; the approved 2026 link gave 45 x 45 |
+| Master | Shows a dashed "PLACE QR CODE HERE" box on the white tile instead of a QR code |
 
 The sign's copy must stay exactly as follows:
 
@@ -46,116 +47,32 @@ This procedure can't change the copy. If the copy needs to change, stop and ask 
 
 ## Procedure
 
-1. **Save the script** below as `swap-onetap-qr.mjs`. Save [`make-phone-ready.mjs`](phone-ready-sign.md#script) in the same folder, then run `npm install qrcode mupdf` there.
+1. **Set up once.** In an empty folder, save [`fill-qr-placeholders.mjs`](qr-placeholder-masters.md#script) and [`make-phone-ready.mjs`](phone-ready-sign.md#script), then run `npm install qrcode mupdf` there. Copy the master into the same folder.
 2. **Build the sign.**
 
    ```bash
-   node swap-onetap-qr.mjs "Accelerate - OneTap Registration QR Sign.pdf" "<city>-onetap-registration-qr-sign.pdf" "<registration link>"
+   node fill-qr-placeholders.mjs "Accelerate - OneTap Registration QR Sign.pdf" "<city>-onetap-registration-qr-sign.pdf" "<registration link>"
    ```
 
 3. **Check the module size.** The script prints it. The QR code stays the same overall size, so a longer link means smaller modules. Below 3 pt per module (more than 66 x 66), ask for a shorter link.
-4. **Compare with the master.** Render both PDFs at 300 dpi and compare them. Only the QR code may differ.
+4. **Compare with the master.** Render both PDFs at 300 dpi and compare them. Only the white QR tile may differ: the dashed box and its label are gone and the QR code is in their place.
 5. **Scan it.** Scan the QR code on the proof with a phone. It must open this event's OneTap registration page. A person does this; a successful build doesn't prove the link is right.
 6. **Send it.** The script saves the sign [phone-ready](phone-ready-sign.md): one PDF that works on phones and is also the print file. Send only that PDF. Don't make or send a second version.
 
-Stop if the script reports `QR image not found`. The input isn't the master PDF.
+Stop if the script reports `Placeholder not found`. The input isn't the placeholder master, for example a previous event's finished sign.
 
 Printing is a separate step. See the [Accelerate print kit](../.agents/skills/lumenis-accelerate-print-kit/SKILL.md). This procedure doesn't authorize a print order.
 
 ## Script
 
-```js
-// Usage: node swap-onetap-qr.mjs <master.pdf> <output.pdf> "<registration link>"
-// Needs make-phone-ready.mjs in the same folder and: npm install qrcode mupdf
-import {readFileSync, writeFileSync} from 'node:fs';
-import {deflateSync, inflateSync} from 'node:zlib';
-import QRCode from 'qrcode';
-import {makePhoneReady} from './make-phone-ready.mjs';
-
-const [master, output, link] = process.argv.slice(2);
-if (!link) throw new Error('Registration link missing');
-const pdf = readFileSync(master);
-const text = pdf.toString('latin1');
-
-// Locate the sign's only QR image, a 2265 x 2265 RGB picture.
-const SIZE = 2265;
-const found = text.match(/\n(\d+) 0 obj\s*<<\s*\/Type \/XObject\s*\/Subtype \/Image\s*\/Width 2265\s*\/Height 2265[^>]*\/Length (\d+)\s*>>\s*stream\n/);
-if (!found) throw new Error('QR image not found: this is not the master file');
-const obj = found.index + 1;
-const open = found.index + found[0].length;
-const close = open + Number(found[2]);
-const dictOld = text.slice(obj, open);
-const old = inflateSync(pdf.subarray(open, close));
-if (old.length !== SIZE * SIZE * 3) throw new Error('QR image not found: this is not the master file');
-
-// The master's measurements inside that image, in pixels.
-const LEFT = 79, TOP = 95, FOOTPRINT = 2057;
-const ICON = {left: 937, right: 1277, top: 953, bottom: 1294};
-const ICON_CLEAR = 23, ICON_COPY = 12;
-
-// Error correction Q, like the master, so the code still scans with the icon over its center.
-const {modules} = QRCode.create(link, {errorCorrectionLevel: 'Q'});
-const n = modules.size;
-const cell = FOOTPRINT / n;
-const dark = new Float32Array(SIZE * SIZE);
-for (let row = 0; row < n; row++) {
-  for (let col = 0; col < n; col++) {
-    if (!modules.get(row, col)) continue;
-    const x0 = Math.round(LEFT + col * cell), x1 = Math.round(LEFT + (col + 1) * cell);
-    const y0 = Math.round(TOP + row * cell), y1 = Math.round(TOP + (row + 1) * cell);
-    if (x1 > ICON.left - ICON_CLEAR && x0 < ICON.right + ICON_CLEAR && y1 > ICON.top - ICON_CLEAR && y0 < ICON.bottom + ICON_CLEAR) continue;
-    for (let y = y0; y < y1; y++) dark.fill(1, y * SIZE + x0, y * SIZE + x1);
-  }
-}
-
-// Blur, then sharpen back to black and white. This gives the master's rounded, joined modules.
-const radius = Math.max(1, Math.round(cell * 0.42));
-const blur = (from, step, lines, length) => {
-  const to = new Float32Array(from.length);
-  for (let line = 0; line < lines; line++) {
-    const start = line * (step === 1 ? SIZE : 1);
-    let sum = 0;
-    for (let i = -radius; i <= radius; i++) sum += from[start + Math.max(0, i) * step];
-    for (let i = 0; i < length; i++) {
-      to[start + i * step] = sum / (2 * radius + 1);
-      sum += from[start + Math.min(length - 1, i + radius + 1) * step] - from[start + Math.max(0, i - radius) * step];
-    }
-  }
-  return to;
-};
-const soft = blur(blur(dark, 1, SIZE, SIZE), SIZE, SIZE, SIZE);
-
-// Paint black on white, then put the master's OneTap icon back.
-const image = Buffer.alloc(old.length);
-for (let y = 0; y < SIZE; y++) {
-  for (let x = 0; x < SIZE; x++) {
-    const i = (y * SIZE + x) * 3;
-    const icon = x >= ICON.left - ICON_COPY && x <= ICON.right + ICON_COPY && y >= ICON.top - ICON_COPY && y <= ICON.bottom + ICON_COPY;
-    const value = Math.round(255 * Math.min(1, Math.max(0, 0.5 - (soft[y * SIZE + x] - 0.5) * 8)));
-    for (let k = 0; k < 3; k++) image[i + k] = icon ? old[i + k] : value;
-  }
-}
-
-// Write the new image and shift every later object's cross-reference offset.
-const body = deflateSync(image, {level: 9});
-const dictNew = dictOld.replace(/\/Length \d+/, `/Length ${body.length}`);
-const delta = body.length - (close - open) + dictNew.length - dictOld.length;
-let out = Buffer.concat([pdf.subarray(0, obj), Buffer.from(dictNew, 'latin1'), body, pdf.subarray(close)]).toString('latin1');
-const xref = out.lastIndexOf('\nxref\n') + 1;
-out = out.slice(0, xref) + out.slice(xref).replace(/^(\d{10}) (\d{5}) n/gm, (m, off, gen) =>
-  `${String(+off > obj ? +off + delta : +off).padStart(10, '0')} ${gen} n`);
-out = out.replace(/startxref\n\d+/, `startxref\n${xref}`);
-writeFileSync(output, out, 'latin1');
-console.log(`${n}x${n} modules, ${(FOOTPRINT / n * 218.25 / SIZE).toFixed(2)} pt per module: ${output}`);
-console.log(makePhoneReady(output));
-```
+Use the shared [fill-qr-placeholders.mjs](qr-placeholder-masters.md#script). It reads the QR position, size and style from the master, so this procedure has no script of its own.
 
 ## Good result and common mistake
 
 Good: a 300 dpi comparison with the master shows changes only in the QR area, and a phone scan opens this event's registration page.
 
-Mistake: rebuilding the sign in Canva, InDesign or HTML to change the QR code. It may look the same, but sizes and fonts will shift. Mistake: pasting a QR image over the old one, which leaves the old code in the file.
+Mistake: rebuilding the sign in Canva, InDesign or HTML to change the QR code. It may look the same, but sizes and fonts will shift. Mistake: pasting a QR image over the placeholder, which leaves the dashed box in the file underneath.
 
 ## Source and review
 
-Source: the approved master PDF, reviewed 2026-10-30. Proposed subject reviewer: Kaelyn. The 3 pt module limit is proposed guidance, not a brand or vendor rule. GitHub approval doesn't authorize a print order.
+Source: the approved master PDF, reviewed 2026-10-30. On 2026-12-01 the master's QR code was replaced with a placeholder, and the approved sign's QR position, size, style and icon moved into the master and the [shared script](qr-placeholder-masters.md). A test sign built that day decoded to its test link and matched the approved sign's QR position and size within 0.3 pt. Proposed subject reviewer: Kaelyn. The 3 pt module limit is proposed guidance, not a brand or vendor rule. GitHub approval doesn't authorize a print order.
