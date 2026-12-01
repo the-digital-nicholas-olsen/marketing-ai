@@ -17,7 +17,7 @@ Encode the link exactly as supplied. Don't add UTM tags or shorten it unless the
 
 ## Release checks
 
-The specification below describes one observed master. Confirm current artwork clearance, brand approval, licensed embedded fonts and the required year before print release. Unresolved Trial-font licensing or an unapproved brand exception blocks release. Drafting can continue with those blockers reported.
+The specification below describes one observed master. Confirm current artwork clearance, brand approval and licensed embedded fonts before print release. No graphic shows a year, including the copyright line. Unresolved Trial-font licensing or an unapproved brand exception blocks release. Drafting can continue with those blockers reported.
 
 ## Locked specification
 
@@ -40,9 +40,9 @@ The sign's copy must stay exactly as follows:
 - Step 03, Register: Tap Register to complete your registration.
 - Labels: Point your phone camera here. Scan to register.
 - Legal: Register once per person. Already registered? See a Lumenis team member to check in.
-- Footer: Lumenis wordmark. ©2026.
+- Footer: Lumenis wordmark. © Lumenis. No year.
 
-This procedure can't change the copy. If the copy or the year needs to change, stop and ask Kaelyn, because that needs a new approved master.
+This procedure can't change the copy. If the copy needs to change, stop and ask Kaelyn, because that needs a new approved master.
 
 ## Procedure
 

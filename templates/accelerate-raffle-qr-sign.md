@@ -17,7 +17,7 @@ Encode the link exactly as supplied. Don't add UTM tags or shorten it unless the
 
 ## Release checks
 
-The specification below describes one observed master. Confirm current artwork clearance, brand approval, licensed embedded fonts and the required year before print release. Unresolved Trial-font licensing or an unapproved brand exception blocks release. Drafting can continue with those blockers reported.
+The specification below describes one observed master. Confirm current artwork clearance, brand approval and licensed embedded fonts before print release. No graphic shows a year, including the copyright line. Unresolved Trial-font licensing or an unapproved brand exception blocks release. Drafting can continue with those blockers reported.
 
 Until 2026-12-01 the current customers master's added font (ABC Arizona Sans, used for "For current customers") had an invalid header value, so some PDF readers, including phone previewers, drew that line in a substitute font. The master in OneDrive was repaired that day; the original is in the folder's `_Backups` subfolder. On the printer's proof, check that "For current customers" is in the same font family as the rest of the sign's sans-serif text. If it isn't, stop and tell Kaelyn.
 
@@ -45,7 +45,7 @@ The sign's copy must stay exactly as follows:
 - Step 03: Submit. Add your details and sign to confirm your entry.
 - Labels: Point your phone camera here. Scan to enter.
 - Legal: No purchase or payment of any kind is necessary to enter or win. A purchase will not increase your chances of winning. Entrants must be 18 or older. Winners are selected at random in accordance with the Official Rules and are subject to eligibility and compliance review. Void where prohibited by law.
-- Footer: LUMENIS wordmark. ©2026.
+- Footer: LUMENIS wordmark. © Lumenis. No year.
 
 This procedure can't change anything but the QR code. If anything else needs to change, stop and ask Kaelyn, because that needs a new approved master.
 
