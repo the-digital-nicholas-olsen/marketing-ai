@@ -15,8 +15,10 @@ This covers these masters in the `Lumenis Vision US MKT - Graphic Templates` One
 | `Consent Forms/AES Accelerate - Consent QR Sign.pdf` | [Consent QR signs](consent-qr-sign.md) | Aesthetics consent |
 | `Agendas/LMAES-Scan-for-Schedule-5x7-TableTentCard.pdf` | [Accelerate agenda table tent](accelerate-agenda-table-tent.md) | Aesthetics agenda, Eye Care agenda |
 | `Agendas/LMAES-Poster-Scan-for-Schedule-24x36-V2-OPT2-BLEED.pdf` | [Assets and flyers](../.agents/skills/lumenis-accelerate-campaign/references/assets-and-flyers.md) | Aesthetics agenda, Eye Care agenda |
-
-The Treatments signs in `Treatments/` also show placeholders, but they weren't made for this script. It reports `Placeholder not found` on them.
+| `Treatments/Lumenis - Treatment Scheduling QR Sign.pdf` | [Treatment sign-up signs](#treatment-sign-up-signs), below | Treatment sign-up |
+| `Treatments/OptiLIFT - Scan for Treatment QR Sign.pdf` | [Treatment sign-up signs](#treatment-sign-up-signs), below | Treatment sign-up |
+| `Treatments/OptiLIGHT - Scan for Treatment QR Sign.pdf` | [Treatment sign-up signs](#treatment-sign-up-signs), below | Treatment sign-up |
+| `Treatments/TriLIFT - Scan for Treatment QR Sign.pdf` | [Treatment sign-up signs](#treatment-sign-up-signs), below | Treatment sign-up |
 
 ## How it works
 
@@ -24,7 +26,7 @@ Inside each master, the page records where each QR code goes, its error correcti
 
 The OneTap master also stores the blue OneTap icon from the approved sign. The script draws that sign's rounded, joined modules and puts the icon back in the center, as before. Every other master gets plain black square modules.
 
-The filled sign keeps nothing of the placeholder: no dashed box, no label, no icon copy and no record. Signs on US Letter (OneTap, raffle and both consent signs) are then saved [phone-ready](phone-ready-sign.md). The agenda pieces are print files with bleed and stay vector.
+The filled sign keeps nothing of the placeholder: no dashed box, no label, no icon copy and no record. Signs on US Letter (OneTap, raffle, both consent signs and the four Treatment signs) are then saved [phone-ready](phone-ready-sign.md). The agenda pieces are print files with bleed and stay vector.
 
 ## Setup
 
@@ -46,9 +48,30 @@ Run it with no links to see how many the master needs and in which order. It sto
 
 For each code, the script prints its label, its module count and its module size in points. Check the module size against the limit in the sign's own procedure. Then follow that procedure to compare the sign with the master and scan it.
 
-Stop if the script reports `Placeholder not found`. The input isn't a placeholder master: it may be a finished sign from an earlier event, a Treatments sign, or a master that was re-saved in another program. Don't rebuild the placeholder by hand; ask Kaelyn.
+Stop if the script reports `Placeholder not found`. The input isn't a placeholder master: it may be a finished sign from an earlier event, or a master that was re-saved in another program. Don't rebuild the placeholder by hand; ask Kaelyn.
 
 Don't open a master in Acrobat, Illustrator or another editor and save it again. That can drop the placeholder record, and the script will no longer work on it.
+
+## Treatment sign-up signs
+
+These signs send attendees to the event's Calendly treatment sign-up page, so they book their own slot. They're the second sign in a trade show's [L3 QR signs](../.agents/skills/lumenis-tradeshow-print-kit/SKILL.md) step, and they can be used at an Accelerate with treatments.
+
+**Inputs:** the master for the product being treated (`OptiLIFT`, `OptiLIGHT` or `TriLIFT`), or `Lumenis - Treatment Scheduling QR Sign.pdf` for a sign without a product name, and the event's final Calendly sign-up link. If there's no link, stop. Don't reuse another event's link or guess one. If you're not sure which master fits, ask Kaelyn.
+
+```bash
+node fill-qr-placeholders.mjs "OptiLIFT - Scan for Treatment QR Sign.pdf" "<event>-optilift-treatment-qr-sign.pdf" "<Calendly link>"
+```
+
+| Item | Value (all four masters) |
+|---|---|
+| Page | One page, US Letter portrait, 612 x 792 pt, saved phone-ready |
+| White QR tile | Left 66 pt, top 360 pt, 266.25 pt square |
+| QR code | Left 102.1 pt, top 396.1 pt, 194 pt square (2.69 in), centered on the tile, plain black modules |
+| QR encoding | Error correction H |
+
+Below 3 pt per module, ask for a shorter link. Compare the sign with its master at 300 dpi: only the white QR tile may differ. Then scan the QR code on the proof with a phone; it must open this event's sign-up page.
+
+The QR size and position were set on 2026-12-01 when these masters were set up for the script: the same share of the tile as the raffle sign, centered. They aren't measured from an approved printed sign. Proposed guidance; Kaelyn to confirm.
 
 ## Script
 
@@ -176,4 +199,4 @@ Mistake: pasting a QR image on top of the placeholder in Canva, Acrobat or Illus
 
 ## Source and review
 
-Source: the masters as converted to placeholders on 2026-12-01 at Kaelyn's request, keeping each QR code's approved position, size, error correction and style from the earlier sign procedures. Executed test the same day: every master was filled with public test links. Each QR code decoded to its link and sat within 0.3 pt of its documented position and size; the OneTap code matched the approved sign's position, size and icon. A 300 dpi comparison with each master differed only inside the QR tiles. Missing links and a non-placeholder input (a Treatments sign, and an already-filled sign) both stopped with the messages above. Proposed subject reviewer: Kaelyn. GitHub approval doesn't authorize a print order.
+Source: the masters as converted to placeholders on 2026-12-01 at Kaelyn's request, keeping each QR code's approved position, size, error correction and style from the earlier sign procedures. Executed test the same day: every master was filled with public test links. Each QR code decoded to its link and sat within 0.3 pt of its documented position and size; the OneTap code matched the approved sign's position, size and icon. A 300 dpi comparison with each master differed only inside the QR tiles. Missing links and a non-placeholder input (an unconverted Treatments sign, and an already-filled sign) both stopped with the messages above. Later that day the four Treatments signs, whose placeholders came from another source, were converted: each placeholder was moved into its own layer unchanged (a full-page 300 dpi comparison with the original showed no difference) and recorded for the script. Filled with test links, each decoded to its link at the position and size in the table above, with no change outside the QR tile. Proposed subject reviewer: Kaelyn. GitHub approval doesn't authorize a print order.
