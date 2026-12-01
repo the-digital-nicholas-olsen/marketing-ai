@@ -21,11 +21,11 @@ Encode each link exactly as supplied. Don't add UTM tags or shorten it unless th
 
 ## Accelerate or trade show
 
-The current Vision master has no event line, so the same sign works for an Accelerate and a trade show. The Aesthetics master carries the eyebrow "AESTHETICS ACCELERATE BY LUMENIS". It's for an Accelerate only; for a trade show, ask Kaelyn before building it.
+The Vision sign has no event line, so the same sign works for an Accelerate and a trade show. Don't add "VISION ACCELERATE BY LUMENIS" back (Kaelyn, 2026-12-01). The Aesthetics master carries the eyebrow "AESTHETICS ACCELERATE BY LUMENIS". It's for an Accelerate only; for a trade show, ask Kaelyn before building it.
 
 ## Release checks
 
-The specification below describes the masters observed on 2026-12-01. Confirm current artwork clearance, brand approval and licensed embedded fonts before print release. Unresolved Trial-font licensing or an unapproved brand exception blocks release. Drafting can continue with those blockers reported.
+The specification below describes the masters observed on 2026-12-01. Confirm current artwork clearance, brand approval and licensed embedded fonts before print release. No graphic shows a year, including the copyright line. Unresolved Trial-font licensing or an unapproved brand exception blocks release. Drafting can continue with those blockers reported.
 
 ## Locked specification
 
@@ -49,7 +49,7 @@ The Vision sign's copy must stay exactly as follows:
 - Step 3: Sign and submit. Sign the form, then check in with your Lumenis provider.
 - Labels: Point your phone camera here. Scan to begin.
 - Legal: For internal event use only. Complete one form per person before any treatment. Tell your provider about any change in your health, and ask any questions before you sign.
-- Footer: OptiLIFT by Lumenis. © Lumenis.
+- Footer: OptiLIFT by Lumenis. © Lumenis. No year.
 
 The Aesthetics sign's copy must stay exactly as follows:
 
@@ -62,7 +62,7 @@ The Aesthetics sign's copy must stay exactly as follows:
 - Before you begin: Tell your provider about any change in your health or any treatment you received today.
 - Labels: Point your phone camera here. Scan to begin.
 - Legal: For internal event use only. Complete one form per person before any treatment. Your provider will review your answers with you and answer any questions.
-- Footer: Lumenis wordmark. © Lumenis.
+- Footer: Lumenis wordmark. © Lumenis. No year.
 
 This procedure can't change the copy. If the copy needs to change, stop and ask Kaelyn, because that needs a new approved master.
 
@@ -155,4 +155,4 @@ Mistake: swapping the two links, which puts the Vision form on the Aesthetics si
 
 ## Source and review
 
-Source: the approved Vision master, reviewed 2026-10-30, and both masters as replaced in OneDrive on 2026-11-18. The 2026-11-18 Vision master dropped the "VISION ACCELERATE BY LUMENIS" eyebrow and the year in the footer, and both masters encode at error correction H. On 2026-12-01 the script built the Miami Vision and Aesthetics signs from these masters. Each was 33 x 33 modules (5.093 pt per module Vision, 4.882 pt Aesthetics), a 300 dpi comparison with its master differed only inside the QR area, and each decoded to its own form's link. Given a raffle or OneTap master, or no link, it stopped. Proposed subject reviewer: Kaelyn. The 3 pt module limit is proposed guidance, not a brand or vendor rule. GitHub approval isn't clinical or regulatory approval of the signs or the consent forms; clinical owns the forms.
+Source: the approved Vision master, reviewed 2026-10-30, and both masters as replaced in OneDrive on 2026-11-18. The 2026-11-18 Vision master dropped the "VISION ACCELERATE BY LUMENIS" eyebrow and the year in the footer, and both masters encode at error correction H. On 2026-12-01 Kaelyn confirmed both changes: the Vision sign serves Accelerates and trade shows, and no graphic shows a year. On 2026-12-01 the script built the Miami Vision and Aesthetics signs from these masters. Each was 33 x 33 modules (5.093 pt per module Vision, 4.882 pt Aesthetics), a 300 dpi comparison with its master differed only inside the QR area, and each decoded to its own form's link. Given a raffle or OneTap master, or no link, it stopped. Proposed subject reviewer: Kaelyn. The 3 pt module limit is proposed guidance, not a brand or vendor rule. GitHub approval isn't clinical or regulatory approval of the signs or the consent forms; clinical owns the forms.
