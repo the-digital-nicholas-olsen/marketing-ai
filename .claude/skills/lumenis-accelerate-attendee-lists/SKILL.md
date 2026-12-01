@@ -122,6 +122,10 @@ The badge vendor file (fields in the table below) is cut from this workbook.
 | L1 | T-1 | OneTap upload | As OneTap's import template requires | OneTap, after the archive step below |
 | P1 | T+3, Monday after | Attended | From OneTap check-ins | HubSpot segment for Em3 (sends Tuesday); set **Attended** in the Salesforce campaign |
 
+### OneTap sign-up link first (E23)
+
+At T-2, EJ sends Kaelyn this show's OneTap sign-up link (step E23, added 2026-12-01 at Kaelyn's request). Attendees don't need to be imported yet; the link only has to exist so Kaelyn can put it in the OneTap QR sign-up file (E22). The attendee list goes in later, at L1.
+
 ### OneTap archive before upload (L1)
 
 OneTap holds one show at a time. Before uploading:
