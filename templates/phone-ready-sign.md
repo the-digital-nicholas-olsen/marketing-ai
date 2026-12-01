@@ -7,7 +7,7 @@ Use this after building any QR sign from a master PDF: the [consent QR sign](vis
 
 ## Why signs break on phones
 
-The sign masters were saved from Chrome ("Save as PDF"). Their text is stored as Type3 glyph drawings, and parts of the consent signs use soft-mask transparency for shadows. The raffle master also has an added font whose header is invalid. Desktop PDF viewers cope with all of this. Phone previewers (Teams, Outlook, iPhone Files and Mail, many Android viewers) often don't, so the same file looks right on a computer and broken on a phone: letters missing, misplaced or in a substitute font, or shadows drawn as solid gray boxes.
+The sign masters were saved from Chrome ("Save as PDF"). Their text is stored as Type3 glyph drawings, and parts of the consent signs use soft-mask transparency for shadows. Until 2026-12-01 the raffle master also had an added font with an invalid header; the master has since been repaired. Desktop PDF viewers cope with all of this. Phone previewers (Teams, Outlook, iPhone Files and Mail, many Android viewers) often don't, so the same file looks right on a computer and broken on a phone: letters missing, misplaced or in a substitute font, or shadows drawn as solid gray boxes.
 
 The phone-ready copy is the finished sign rendered at 300 dpi and saved as one image. A phone has nothing left to misread. Editing the master can't fix this, because the masters are the approved design.
 
@@ -35,7 +35,7 @@ Keep all three in the event's work folder, not in Git. Never send a phone-ready 
    node make-phone-ready.mjs "<sign>.pdf"
    ```
 
-   It writes `<sign>-phone.pdf` and `<sign>-phone.png` next to the sign. It reports how many fonts it repaired: 1 for a raffle sign, 0 for the others.
+   It writes `<sign>-phone.pdf` and `<sign>-phone.png` next to the sign. It reports how many fonts it repaired. With the current masters that is 0; a 1 means the sign was built from an old, unrepaired master, so tell Kaelyn.
 3. **Check the size.** The script prints it. Both copies must be one US Letter page, 612 x 792 pt, rendered at 2550 x 3300 px.
 4. **Compare and decode.** Open the PNG beside the print PDF on a computer. They must match: same text, same font, same shadows. Then decode the QR code in the PNG. It must be the sign's link exactly.
 5. **Open it on a phone.** A person opens the phone-ready PNG and PDF on a phone and checks they look like the print file. The phone scan of the proof that each sign procedure asks for is still needed.
@@ -44,7 +44,7 @@ Stop if the script reports `A font didn't load`. Don't share a copy drawn with a
 
 ## Script
 
-The script renders with MuPDF, which draws the Chrome-made text and shadows correctly. Before rendering it repairs, in memory only, an embedded font with an impossible header value (the raffle master's added font). The print file isn't changed.
+The script renders with MuPDF, which draws the Chrome-made text and shadows correctly. Before rendering it repairs, in memory only, any embedded font with an impossible header value, the defect the raffle master had until 2026-12-01. The print file isn't changed.
 
 ```js
 // Usage: node make-phone-ready.mjs <sign.pdf>
@@ -59,7 +59,7 @@ const doc = new mupdf.PDFDocument(readFileSync(input));
 if (doc.countPages() !== 1) throw new Error('Expected a one-page sign');
 
 // Repair, in memory only, an embedded font whose header has an impossible offset size
-// (the raffle master has one). Strict PDF readers, including many phone previewers, reject it.
+// (the raffle master had one until 2026-12-01). Strict readers, including many phone previewers, reject it.
 let repaired = 0;
 for (let i = 1; i < doc.countObjects(); i++) {
   const obj = doc.newIndirect(i, 0).resolve();
@@ -104,7 +104,7 @@ Mistake: sending the print PDF to the team chat because it "looks fine". It look
 
 ## Source and review
 
-Source: the Scottsdale and Miami Accelerate 2026 signs, which looked correct on a computer and broken on a phone. Inspection on 2026-12-01 found Type3 fonts in all four masters (both consent signs, OneTap and raffle, all saved from Chrome), soft-mask shadows in both consent masters, and an invalid font header in the raffle master. Renderers were compared on all four: MuPDF and PDFium substituted a font on the unrepaired raffle master, and pdf.js drew the consent shadow as a gray box. MuPDF with the font repair rendered all four correctly.
+Source: the Scottsdale and Miami Accelerate 2026 signs, which looked correct on a computer and broken on a phone. Inspection on 2026-12-01 found Type3 fonts in all four masters (both consent signs, OneTap and raffle, all saved from Chrome), soft-mask shadows in both consent masters, and an invalid font header in the raffle master. Renderers were compared on all four: MuPDF and PDFium substituted a font on the unrepaired raffle master, and pdf.js drew the consent shadow as a gray box. MuPDF with the font repair rendered all four correctly. The raffle master in OneDrive was then repaired the same way (original kept in `_Backups`); signs built from it with `swap-raffle-qr.mjs` render pixel-identical to before, and PDFium now draws its font correctly.
 
 Executed test: the script ran on all four masters and on the Miami Vision and Aesthetics consent signs. Each copy was one 612 x 792 pt page at 2550 x 3300 px, contained one image and no fonts or transparency, and its QR decoded to the sign's link. With the repair turned off, the raffle master stopped with `A font didn't load`, as intended. Not yet opened on a phone. Proposed subject reviewer: Kaelyn.
 

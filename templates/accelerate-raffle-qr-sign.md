@@ -19,7 +19,7 @@ Encode the link exactly as supplied. Don't add UTM tags or shorten it unless the
 
 The specification below describes one observed master. Confirm current artwork clearance, brand approval, licensed embedded fonts and the required year before print release. Unresolved Trial-font licensing or an unapproved brand exception blocks release. Drafting can continue with those blockers reported.
 
-The current customers master's added font (ABC Arizona Sans, used for "For current customers") has an invalid header value. Some PDF readers reject it and draw a substitute font. The [phone-ready copy](phone-ready-sign.md) repairs this for phones; for print, check that line on the printer's proof.
+Until 2026-12-01 the current customers master's added font (ABC Arizona Sans, used for "For current customers") had an invalid header value, so some PDF readers, including phone previewers, drew that line in a substitute font. The master in OneDrive was repaired that day; the original is in the folder's `_Backups` subfolder. On the printer's proof, check that "For current customers" is in the same font family as the rest of the sign's sans-serif text. If it isn't, stop and tell Kaelyn.
 
 ## Locked specification
 
