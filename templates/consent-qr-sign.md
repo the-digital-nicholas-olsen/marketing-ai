@@ -15,7 +15,7 @@ Don't redesign a sign, rebuild it in another tool, or change the copy. Every ver
 
   They stay outside Git because finished artwork doesn't belong in this repository and their QR codes open live forms. Always start from the master, never from a previous event's sign.
 - **The new consent link for each division,** supplied by the team for that event. The form's title names the division and event, for example "VIS Accelerate Miami" or "AES Accelerate Miami". If a link is missing, stop for that division. Don't reuse the last event's link or guess one. If you're given links without being told which is which, open each one and read the form's title.
-- **Node.js and the npm `qrcode` package,** to run the script below.
+- **Node.js, the npm `qrcode` and `mupdf` packages, and `make-phone-ready.mjs`** from [Phone-ready QR signs](phone-ready-sign.md#script), to run the script below.
 
 Encode each link exactly as supplied. Don't add UTM tags or shorten it unless the person who supplied it asks. Keep the links and finished PDFs in the event's work folder, not in Git.
 
@@ -69,7 +69,7 @@ This procedure can't change the copy. If the copy needs to change, stop and ask 
 
 ## Procedure
 
-1. **Set up once.** In an empty folder, save the script below as `swap-consent-qr.mjs`, then run `npm install qrcode`. Copy the masters into the same folder.
+1. **Set up once.** In an empty folder, save the script below as `swap-consent-qr.mjs` and [`make-phone-ready.mjs`](phone-ready-sign.md#script), then run `npm install qrcode mupdf`. Copy the masters into the same folder.
 2. **Build each sign.** The script recognizes which master it was given and prints its name.
 
    ```bash
@@ -81,7 +81,7 @@ This procedure can't change the copy. If the copy needs to change, stop and ask 
 4. **Compare with the master.** Render each sign and its master at 300 dpi and compare them. Only the QR area may differ.
 5. **Decode it.** Decode the QR code on each finished sign. It must be that division's link exactly. A Vision link on the Aesthetics sign looks correct, so only this check catches it.
 6. **Scan it.** Scan the QR code on the proof with a phone. It must open this event's consent form for the division on the sign. A person does this; a successful build doesn't prove the link is right.
-7. **Make the phone-ready copy.** Follow [Phone-ready copy of a QR sign](phone-ready-sign.md). The masters are saved from Chrome, so this PDF looks right on a computer but often breaks in phone previewers. Send the phone-ready copy to anyone who'll open the sign on a phone; send this PDF to the printer.
+7. **Send it.** The script saves each sign [phone-ready](phone-ready-sign.md): one PDF per sign that works on phones and is also the print file. Send only those PDFs, one per sign. Don't make or send a second version.
 
 Stop if the script reports `QR block not found`. The input isn't a consent master.
 
@@ -91,10 +91,12 @@ Printing is a separate step. See the [Accelerate print kit](../.agents/skills/lu
 
 ```js
 // Usage: node swap-consent-qr.mjs <master.pdf> <output.pdf> "<consent link>"
-// Works on either consent master (Vision or Aesthetics). Needs: npm install qrcode
+// Works on either consent master (Vision or Aesthetics). Saves the sign phone-ready.
+// Needs make-phone-ready.mjs in the same folder and: npm install qrcode mupdf
 import {readFileSync, writeFileSync} from 'node:fs';
 import {deflateSync, inflateSync} from 'node:zlib';
 import QRCode from 'qrcode';
+import {makePhoneReady} from './make-phone-ready.mjs';
 
 // Where each master draws its 33 x 33 QR code, in the page's own units (1 unit = 0.24 pt).
 const MASTERS = {
@@ -146,6 +148,7 @@ out = out.slice(0, xref) + out.slice(xref).replace(/^(\d{10}) (\d{5}) n/gm, (m, 
 out = out.replace(/startxref\n\d+/, `startxref\n${xref}`);
 writeFileSync(output, out, 'latin1');
 console.log(`${found.name} master, ${n}x${n} modules, ${(scale * 0.24).toFixed(3)} pt per module: ${output}`);
+console.log(makePhoneReady(output));
 ```
 
 ## Good result and common mistake
