@@ -71,7 +71,7 @@ node fill-qr-placeholders.mjs "OptiLIFT - Scan for Treatment QR Sign.pdf" "<even
 
 Below 3 pt per module, ask for a shorter link. Compare the sign with its master at 300 dpi: only the white QR tile may differ. Then scan the QR code on the proof with a phone; it must open this event's sign-up page.
 
-The QR size and position were set on 2026-12-01 when these masters were set up for the script: the same share of the tile as the raffle sign, centered. They aren't measured from an approved printed sign. Proposed guidance; Kaelyn to confirm.
+The QR size and position were set on 2026-12-01 when these masters were set up for the script: the same share of the tile as the raffle sign, centered. They aren't measured from an earlier printed sign. Kaelyn approved this size and position on 2026-12-01.
 
 ## Script
 
