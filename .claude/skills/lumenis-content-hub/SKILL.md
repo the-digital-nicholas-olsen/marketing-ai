@@ -1,6 +1,6 @@
 ---
 name: lumenis-content-hub
-description: Find Lumenis content in the Vision Content Repository Hub, or process new content and intake rows through OneDrive filing, selected platform checks and verified catalog updates. Use for asset lookup, latest revisions, post-sale collateral, Mimeo quotes, or adding and retiring content.
+description: Find Lumenis content in the Vision Content Repository Hub, or process new content and intake rows through OneDrive filing, selected platform checks and verified catalog updates. Use for asset lookup, latest revisions, post-sale collateral, Mimeo quotes, adding and retiring content, or building a new print piece in Mimeo to its print spec and publishing it to the Customer or Employee Marketplace.
 ---
 # Content hub: find and process content
 
@@ -9,7 +9,7 @@ Status: draft procedure; one-pass cataloging revision requested by the subject o
 
 The **Vision Content Repository Hub** catalogs Lumenis content for Eye Care and Aesthetics and records its copies in OneDrive (SharePoint), Mimeo, PartnerZone and Modus. Use this single entry point to find content or process a new piece from intake through verified library updates. OneDrive and the final Content Library Catalog are required; other platforms depend on the requested distribution. The same agent that accepts new content writes the final searchable catalog entry in that run. Intake is an audit/work record, not a separate handoff queue.
 
-Read [how the hub is organised](references/hub-structure.md) before the first search in a session. For adding content, read [adding and retiring content](references/adding-content.md).
+Read [how the hub is organised](references/hub-structure.md) before the first search in a session. For adding content, read [adding and retiring content](references/adding-content.md), and for a print piece going to Mimeo, [build and publish in Mimeo](references/mimeo-publishing.md).
 
 ## Prerequisites
 
@@ -51,7 +51,7 @@ Short version (full rules in [adding and retiring content](references/adding-con
 1. Read the supplied file or existing intake row and search the catalog for its control ID and title. Confirm revision, language, market, audience and replacement relationship.
 2. Reuse platform choices already supplied. Ask once for unresolved destinations: Modus, PartnerZone and/or Mimeo. Always include OneDrive and the content library. Distinguish checking an existing platform copy from publishing a new one.
 3. Verify the file in its correct OneDrive folder, uploading only if needed and authorized. Do not duplicate a correctly filed copy.
-4. Check each selected platform for the exact asset and revision. Inspect the actual file, not only the listing title. Record verified links; keep older revisions separate. Complete authorized uploads where supported, or record the specific remaining platform action.
+4. Check each selected platform for the exact asset and revision. Inspect the actual file, not only the listing title. Record verified links; keep older revisions separate. Complete authorized uploads where supported, or record the specific remaining platform action. For Mimeo, build the piece to its print spec and publish it to the right marketplaces with [Build and publish in Mimeo](references/mimeo-publishing.md): B2C pieces go to the Customer and Employee Marketplaces, B2B pieces to the Employee Marketplace only, and quotes to neither.
 5. Create or update the final Content Library Catalog row and associated Placements now, with one name and separate format/platform links; read them back. Record any unfinished platform check visibly on the final row. Update existing Intake records to `Catalogued` once the catalog and placements are saved, without implying that every platform check is complete. Synchronize maintained inventory copies in the same run where accessible; never defer final cataloging solely to a later inventory refresh.
 
 Example request: “Process this new content using the content-hub procedure. It is already in OneDrive; check PartnerZone and update the library.” Continue through the authorized steps without repeated approval questions. Ask only for missing choices, unresolved identity/approval, or access that blocks the affected step. An intake row is an optional audit/work record, not the finished result or a required second user request. A missing platform login does not prevent cataloging a known asset with explicit verification caveats. Invoking this skill does not schedule an unattended background job.
