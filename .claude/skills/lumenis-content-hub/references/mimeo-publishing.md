@@ -21,6 +21,20 @@ Use this from the [content-hub procedure](adding-content.md#add-to-mimeo) when a
 
 A content-hub request that selects Mimeo authorizes uploading the file and building the document in My Library. It also authorizes publishing to the marketplaces in the [audience table](#3-choose-the-marketplaces), as long as the piece's approval for that audience is established. If approval evidence is missing, build the document, stop before publishing, and record "marketplace publish pending: approval" on the catalog row. Category changes in portal admin (add, rename, remove, **Save & Publish**) are not part of this procedure and need the person's explicit OK.
 
+## Mimeo mapping at a glance
+
+| Content type | Print spec row | My Library folder | Marketplaces |
+|---|---|---|---|
+| Brochure (bound) | Brochure | `<Product line>/Brochures & Sell Sheets` | B2C: Customer + Employee; B2B: Employee |
+| Trifold brochure | Trifold Brochure | `<Product line>/Brochures & Sell Sheets` | B2C: Customer + Employee; B2B: Employee |
+| One sheet, sell sheet, flyer | One Sheet | `<Product line>/Brochures & Sell Sheets` | B2C: Customer + Employee; B2B: Employee |
+| Poster or banner | Ask (no spec row yet) | `<Product line>/Posters & Banners` | Same audience rule, under the product's `Posters & Banners` sub-category |
+| Equipment sales quote | Quote | `Quotes/US` or `Quotes/Canada` | **None. Quotes never go to any marketplace.** |
+| Form or consent | Ask (no spec row yet) | `<Product line>/Forms & Consents` | Ask |
+| Kit | Not built here | `<Product line>/Kits` | Ask |
+
+`<Product line>` is the product's existing library folder, such as `Dry Eye - OptiLight & OptiPLUS` or `OptiLIFT`. Company-wide pieces go in `General & Corporate`. Confirm the folder exists today before uploading. Marketplace categories follow the same product grouping.
+
 ## 1. Look up the print spec
 
 Read the specs sheet live and find the row whose **Asset Type** matches the piece. Use every column: Document Type, Color, Impressions, Sheets, Paper Stock, Printing, Full Bleed, Binding, Fold, Ship Folded and Special Instructions.
