@@ -122,9 +122,9 @@ The badge vendor file (fields in the table below) is cut from this workbook.
 | L1 | T-1 | OneTap upload | As OneTap's import template requires | OneTap, after the archive step below |
 | P1 | T+3, Monday after | Attended | From OneTap check-ins | HubSpot segment for Em3 (sends Tuesday); set **Attended** in the Salesforce campaign |
 
-### OneTap sign-up link first (E23)
+### OneTap sign-up link stays the same
 
-At T-2, EJ sends Kaelyn this show's OneTap sign-up link (step E23, added 2026-12-01 at Kaelyn's request). Attendees don't need to be imported yet; the link only has to exist so Kaelyn can put it in the OneTap QR sign-up file (E22). The attendee list goes in later, at L1.
+Since 2026-12-02 every show uses the same OneTap sign-up link, QR code and sign (agreed by EJ and Kaelyn), so nobody sends a new link before a show. The step that did this (E23) was removed from the Accelerate template. On show day, Kaelyn only makes sure the sign is displayed at the front desk (L7). If the standing link ever changes, EJ sends the new one to Kaelyn and the sign is rebuilt from the [OneTap registration QR sign template](../../../templates/onetap-registration-qr-sign.md).
 
 ### OneTap archive before upload (L1)
 
