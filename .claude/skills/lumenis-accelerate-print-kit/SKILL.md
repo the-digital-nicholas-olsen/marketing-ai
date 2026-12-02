@@ -43,6 +43,15 @@ The agenda's links must be final before anything prints (the agenda content can 
 
 Confirm with the hotel in writing: the name boxes are held under, the first and last dates they accept packages, and the per-box handling fee. Consolidate into as few boxes as possible, and order close to the show, since late small requests are common.
 
+### L15 On-site quotes (T-0)
+
+Blank sales quotes travel in the accordion folder with the sales print materials (L8). On show day, Kaelyn checks the folder against the blank quote sets and prints any missing quotes on site with the venue printer, then files them in the folder.
+
+- **Canada:** the `Canadian Blank Quotes` folder.
+- **US Vision:** the `US Vision Blank Quotes` folder.
+
+Both are in the Sales Enablement folder on SharePoint. The share links are in step L15's AI Instructions in *TEMPLATE - Accelerate* and in each show's L15 row in the sprint plan, not here, since this repository is public.
+
 ## Boundaries
 
 - Drafts and proofs only. Ordering, paying and shipping are done by the owner.
