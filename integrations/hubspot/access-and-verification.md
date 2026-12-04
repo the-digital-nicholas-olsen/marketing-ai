@@ -3,7 +3,7 @@ title: HubSpot access, navigation and verification
 summary: Per-user setup, dated UI lessons and precise read-back checks.
 status: source-derived; live account capabilities must be checked
 owner: marketing operations
-reviewed: 2026-09-07
+reviewed: 2026-12-03
 ---
 # Access and verification
 
@@ -24,6 +24,21 @@ Official references checked during consolidation: [CLI reference](https://develo
 The September 6 source workstation reported working Files/CRM/HubDB/Design Manager access and missing forms, content, marketing campaign/email and automation scopes. That snapshot does not establish today's key permissions or anyone else's. A 403 can involve scope, account permission or endpoint/auth compatibility; inspect the error and current documentation. Use an authorized browser fallback if supported. Do not guess state or scrape/generate credentials.
 
 Browser cloning preserved page/email templates; native supported APIs can be used where appropriate. Historical statements that all page/form creation is impossible, uploads are impossible, or workflow APIs never exist are not universal platform facts. Select the actually available interface and document the result. This release does not implement an unattended production API writer.
+
+## Choose the tool before you start
+
+Pick the route for each step before doing any of it. The cheapest route that works is usually obvious; guessing wrong wastes hours and a lot of AI usage. Lesson from 2026-12-03: two featured images were pushed into HubSpot by typing base64 text into a browser in pieces. It took hours and a large share of a usage limit, when `hs filemanager upload` takes seconds.
+
+| Step | Use | Not |
+|---|---|---|
+| Put an image, PDF or other file into the File Manager | `hs filemanager upload <local file> <folder>/<name>`, then check the returned public URL with `curl -sI` | Typing or pasting file contents (base64) into a browser, chat or script; the built-in browser pane, which cannot read local files |
+| Attach a local file to a web form when no CLI route exists | Claude in Chrome's file upload tool, on the user's signed-in Chrome | Base64 chunks |
+| Page title, meta description, featured image and alt text | Page Settings in a signed-in browser, then **Update** to publish. The personal access key returned `403 MISSING_SCOPES` on `/cms/v3/pages/...` on 2026-12-03; check yours with a read before relying on it | Repeated CLI attempts after a scope error |
+| Read what is live | `curl -sL <url>` and grep the tags; allow a minute for the cache | Trusting the editor view |
+
+Before starting, check which of these are available in this session: `hs --version` and `hs account list`, and which browser tools are loaded. Claude in Chrome uses the user's real Chrome, where they are usually already signed in; try it before asking them to sign in somewhere else. If a session expires, ask once and say which browser and tab to use.
+
+Settings dialog notes (December 2026 editor): the meta description is a rich-text field where select-all does not clear it, so triple-click, Delete, then type. After closing Settings, the draft autosaves; nothing is live until **Update**. In File Manager search, the uploaded file name finds the image in Browse images.
 
 ## Read-back checklist
 
@@ -52,4 +67,4 @@ Use fresh accessible state before action. Menus can lag; values and screen coord
 
 ## Image library CLI path
 
-For catalog image uploads, follow the [image-library CLI procedure](../../assets/image-library/README.md#upload-to-hubspot-and-verify-links). Use `hs filemanager upload`, not CMS source upload or browser control, for routine media files. The helper pins account 278427 for both upload and Files API verification. Reuse existing authentication and check command help for supported flags. A successful upload command still needs returned-URL verification and content inspection.
+For catalog image uploads, follow the [image-library CLI procedure](../../assets/image-library/README.md#upload-to-hubspot-and-verify-links). Use `hs filemanager upload`, not CMS source upload or browser control, for routine media files, including page featured images. The helper pins account 278427 for both upload and Files API verification. Reuse existing authentication and check command help for supported flags. A successful upload command still needs returned-URL verification and content inspection.
