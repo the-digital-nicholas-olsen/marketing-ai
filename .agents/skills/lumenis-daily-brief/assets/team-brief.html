@@ -642,9 +642,17 @@ footer a { color: var(--accent); }
 
   // Some Smartsheet connectors expose get_columns, update_rows and add_rows only through the execute_sheets_read / execute_sheets_write
   // wrappers. Try the direct tool first; if the connector or the page manifest does not have it, call it through the wrapper.
+  // A write is retried only when the error says the tool itself is missing: a generic tool_error can come back after the
+  // write already landed, and retrying add_rows then would add the rows twice.
+  function toolMissing(e) {
+    if (!e) return false;
+    if (/^(not_in_manifest|unknown_tool|tool_not_found)$/.test(e.code)) return true;
+    return e.code === "tool_error" && /unknown tool|tool not found|not (a )?(known|available|found)|no such tool/i.test(String(e.message || ""));
+  }
   function sheetsCall(kind, name, args, opts) {
     return state.mcp.callTool("Smartsheet", name, args, opts).catch(function (e) {
-      if (e && /^(not_in_manifest|tool_error|unknown_tool|tool_not_found)$/.test(e.code)) return state.mcp.callTool("Smartsheet", "execute_sheets_" + kind, { tool_name: name, arguments: args }, opts);
+      var fallback = kind === "read" ? (e && /^(not_in_manifest|tool_error|unknown_tool|tool_not_found)$/.test(e.code)) : toolMissing(e);
+      if (fallback) return state.mcp.callTool("Smartsheet", "execute_sheets_" + kind, { tool_name: name, arguments: args }, opts);
       throw e;
     });
   }
