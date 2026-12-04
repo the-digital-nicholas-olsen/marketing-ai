@@ -3,6 +3,8 @@
 Owner: Kaelyn (event logistics).
 Status: draft procedure, written 2026-10-30 from the approved sign. Review required.
 
+**Not a per-show step.** Since 2026-12-02 every Accelerate uses the same OneTap sign-up link, QR code and sign (agreed by EJ and Kaelyn). For a normal show, reuse the existing sign and make sure it's displayed at front desk check-in (sprint step L7). Use this procedure only when the standing link changes or the sign has to be rebuilt.
+
 Use this to make the walk-up registration sign ("NOT ON THE LIST? REGISTER HERE.") for an upcoming Accelerate. The design is fixed. The QR code is the only thing that ever changes.
 
 Don't redesign the sign, rebuild it in another tool, or change the copy. Every version is made by filling the master PDF's QR placeholder with a script, so the fonts, spacing and sizes can't drift.
@@ -10,7 +12,7 @@ Don't redesign the sign, rebuild it in another tool, or change the copy. Every v
 ## Inputs
 
 - **The master PDF:** `Accelerate - OneTap Registration QR Sign.pdf`, in the `Lumenis Vision US MKT - Graphic Templates` OneDrive folder with the other master graphics. It's a [QR placeholder master](qr-placeholder-masters.md): where the code goes, it shows a dashed box marked "PLACE QR CODE HERE". It stays outside Git because finished artwork doesn't belong in this repository. Always start from the master, never from a previous event's sign.
-- **The new registration link:** supplied by the team for that event. If there's no link, stop. Don't reuse the last event's link or guess one.
+- **The registration link:** the standing OneTap sign-up link, supplied by EJ. If there's no link, stop. Don't guess one.
 - **Node.js, the npm `qrcode` and `mupdf` packages, [`fill-qr-placeholders.mjs`](qr-placeholder-masters.md#script) and [`make-phone-ready.mjs`](phone-ready-sign.md#script).**
 
 Encode the link exactly as supplied. Don't add UTM tags or shorten it unless the person who supplied it asks. Keep the link and finished PDFs in the event's work folder, not in Git.

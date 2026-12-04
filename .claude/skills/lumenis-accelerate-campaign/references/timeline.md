@@ -6,7 +6,7 @@ owner: Nicholas (marketing operations)
 ---
 # Campaign timeline
 
-T = Day 1 of the show, always the Friday. Calendar days; T-x is the due date. Step IDs match *TEMPLATE - Accelerate* in Smartsheet, which holds the full 74-step plan; [lumenis-accelerate-playbook](../../lumenis-accelerate-playbook/SKILL.md) runs it. This file covers the campaign-build steps this skill owns.
+T = Day 1 of the show, always the Friday. Calendar days; T-x is the due date. Step IDs match *TEMPLATE - Accelerate* in Smartsheet, which holds the full plan; [lumenis-accelerate-playbook](../../lumenis-accelerate-playbook/SKILL.md) runs it. This file covers the campaign-build steps this skill owns.
 
 | When | Step | What |
 |---|---|---|
