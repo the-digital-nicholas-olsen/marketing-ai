@@ -23,6 +23,8 @@ The walk-up registration sign uses the same OneTap QR code, link and sign at eve
 
 Every QR sign (consent, OneTap, raffle) is saved [phone-ready](../../../templates/phone-ready-sign.md) by its script: one PDF that works on phones and is also the print file. When someone asks for a sign updated with new QR codes, send only that PDF.
 
+The QR masters in the Graphic Templates folder hold no live QR code. Each shows a dashed "PLACE QR CODE HERE" box, and the shared [QR placeholder script](../../../templates/qr-placeholder-masters.md) fills it. Never send a master to a printer or put it on a table: it has no working code.
+
 ## Procedure
 
 ### E7 Print planner (T-30)

@@ -7,13 +7,13 @@ Status: draft procedure, written 2026-10-30 from the approved 5 x 7 table tent. 
 
 Use this to make the 5 x 7 in "Accelerate Agenda" table tent for an upcoming Accelerate. The design is fixed. The only per-event change is the two QR codes: one for the Aesthetics agenda and one for the Eye Care agenda.
 
-Don't redesign the table tent, rebuild it in another tool, or change the copy, photos or sizes. Every version is made by editing the master PDF directly, so the fonts, spacing and sizes can't drift.
+Don't redesign the table tent, rebuild it in another tool, or change the copy, photos or sizes. Every version is made by filling the master PDF's two QR placeholders with a script, so the fonts, spacing and sizes can't drift.
 
 ## Inputs
 
-- **The master PDF:** `LMAES-Scan-for-Schedule-5x7-TableTentCard.pdf`, in the `Lumenis Vision US MKT - Graphic Templates` OneDrive folder with the other master graphics. It stays outside Git because finished artwork doesn't belong in this repository and its QR codes open a live event's pages.
+- **The master PDF:** `LMAES-Scan-for-Schedule-5x7-TableTentCard.pdf`, in the `Lumenis Vision US MKT - Graphic Templates` OneDrive folder with the other master graphics. It's a [QR placeholder master](qr-placeholder-masters.md): where each code goes, it shows a dashed box marked "PLACE QR CODE HERE". It stays outside Git because finished artwork doesn't belong in this repository.
 - **Two final agenda links:** one for Aesthetics and one for Eye Care, each with its tracking tag from [lumenis-utm-links](../.agents/skills/lumenis-utm-links/SKILL.md). If either link is missing or not final, stop. Don't reuse the last event's link or guess one.
-- **Node.js,** to run the script below.
+- **Node.js, the npm `qrcode` and `mupdf` packages, and [`fill-qr-placeholders.mjs`](qr-placeholder-masters.md#script).** The table tent isn't saved phone-ready, so `make-phone-ready.mjs` isn't needed.
 
 Encode each link exactly as supplied. Keep the links and finished PDFs in the event's work folder, not in Git.
 
@@ -34,7 +34,8 @@ The master moves each photo and QR group with its own offset, so the QR coordina
 | Safe area | 4.53 x 6.77 in, centered |
 | Aesthetics QR code | Left 233.01 pt, top 195.95 pt, 49.51 pt square (0.69 in), upper right of the table tent |
 | Eye Care QR code | Left 104.86 pt, top 360.80 pt, 48.47 pt square (0.67 in), lower left of the table tent |
-| QR encoding | Error correction M, black on white, no logo or styling |
+| QR encoding | Error correction M, 100% K black on white, no logo or styling |
+| Master | Shows a dashed "PLACE QR CODE HERE" box on each white QR backing instead of a QR code |
 | Edges | White. The table tent has no color strip, unlike the 24 x 36 in poster |
 | Overprint | Off for every white element: both QR backings and the AESTHETICS and EYE CARE label text. White set to overprint disappears in print |
 
@@ -49,88 +50,36 @@ This procedure can't change the copy, photos or sizes. If any of them needs to c
 
 ## Procedure
 
-1. **Set up.** Put the master PDF and the script below, saved as `swap-table-tent-qrs.mjs`, in the event's work folder. In that folder, run:
+1. **Set up.** Put a copy of the master PDF and [`fill-qr-placeholders.mjs`](qr-placeholder-masters.md#script) in the event's work folder. In that folder, run:
 
    ```bash
    npm install mupdf qrcode
    ```
 
-2. **Build the table tent.** Put the Aesthetics link first and the Eye Care link second:
+2. **Build the table tent.** Put the Aesthetics link first and the Eye Care link second. The script prints "Aesthetics agenda" and "Eye Care agenda" for the two codes, in that order:
 
    ```bash
-   node swap-table-tent-qrs.mjs "<master>.pdf" "<city>-agenda-table-tent-bleed.pdf" "<aesthetics-link>" "<eye-care-link>"
+   node fill-qr-placeholders.mjs "LMAES-Scan-for-Schedule-5x7-TableTentCard.pdf" "<city>-agenda-table-tent-bleed.pdf" "<aesthetics-link>" "<eye-care-link>"
    ```
 
 3. **Check the module size.** The script prints it for each QR code. The QR codes stay the same overall size, so a longer link means smaller modules. Below 1 pt per module, ask for a shorter link.
-4. **Compare with the master.** Render both PDFs at 300 dpi and compare them. Only the two QR codes may differ. Then check the new PDF with overprint shown: in Acrobat, set Preferences > Page Display > Use Overprint Preview to Always, or use the printer's online preview. Both white QR backings and the white AESTHETICS and EYE CARE text must show. A normal screen view and the 300 dpi comparison don't show overprint problems.
+4. **Compare with the master.** Render both PDFs at 300 dpi and compare them. Only the two white QR backings may differ: the dashed boxes and labels are gone and the QR codes are in their place. Then check the new PDF with overprint shown: in Acrobat, set Preferences > Page Display > Use Overprint Preview to Always, or use the printer's online preview. Both white QR backings and the white AESTHETICS and EYE CARE text must show. A normal screen view and the 300 dpi comparison don't show overprint problems.
 5. **Scan it.** On the printer's proof, scan each QR code with a phone. Each must open this event's agenda page for the division printed beside it. A person does this; a successful build doesn't prove the links are right.
 
-Stop if the script reports `QR blocks not found`. The input isn't the master PDF.
+Stop if the script reports `Placeholder not found`. The input isn't the placeholder master, for example a previous event's finished table tent.
 
 Printing is a separate step. See the [Accelerate print kit](../.agents/skills/lumenis-accelerate-print-kit/SKILL.md). This procedure doesn't authorize a print order.
 
 ## Script
 
-```js
-// Usage: node swap-table-tent-qrs.mjs <master.pdf> <output.pdf> <aesthetics-url> <eye-care-url>
-import {readFileSync, writeFileSync} from 'node:fs';
-import * as mupdf from 'mupdf';
-import QRCode from 'qrcode';
-
-const TENT_SCALE = 0.2356; // Artwork units to table tent points.
-
-const [master, output, aesUrl, eyeUrl] = process.argv.slice(2);
-if (!aesUrl || !eyeUrl) throw new Error('Usage: <master.pdf> <output.pdf> <aesthetics-url> <eye-care-url>');
-
-const doc = new mupdf.PDFDocument(readFileSync(master));
-const art = doc.loadPage(0).getObject().get('Resources').get('XObject').get('Art');
-if (art.isNull()) throw new Error('QR blocks not found: this is not the master file');
-let page = art.readStream().asString();
-
-// Each QR is one black fill made of many module rectangles.
-const qrBlock = /0 0 0 1 k\n((?:-?[\d.]+ -?[\d.]+ -?[\d.]+ -?[\d.]+ re\n){50,})f/g;
-const f = v => Number(v.toFixed(3)).toString();
-let swapped = 0;
-
-page = page.replace(qrBlock, (_, body) => {
-  const rects = body.trim().split('\n').map(line => line.split(' ').slice(0, 4).map(Number));
-  const left = Math.min(...rects.map(([x]) => x));
-  const right = Math.max(...rects.map(([x, , w]) => x + w));
-  const top = Math.max(...rects.flatMap(([, y, , h]) => [y, y + h]));
-  const size = right - left;
-
-  // Keep each QR's exact position and overall size. Eye Care is on the left of the artwork.
-  const division = (left + right) / 2 < 864 ? 'Eye Care' : 'Aesthetics';
-  const qr = QRCode.create(division === 'Eye Care' ? eyeUrl : aesUrl, {errorCorrectionLevel: 'M'});
-  const n = qr.modules.size;
-  const m = size / n;
-  const block = ['0 0 0 1 k'];
-  for (let col = 0; col < n; col++) {
-    for (let row = 0; row < n; row++) {
-      if (!qr.modules.get(row, col)) continue;
-      const start = row;
-      while (row + 1 < n && qr.modules.get(row + 1, col)) row++;
-      block.push(`${f(left + col * m)} ${f(top - start * m)} ${f(m)} ${f(-(row - start + 1) * m)} re`);
-    }
-  }
-  block.push('f');
-  swapped++;
-  console.log(`${division}: ${n}x${n} modules, ${(m * TENT_SCALE).toFixed(2)} pt per module on the table tent`);
-  return block.join('\n');
-});
-
-if (swapped !== 2) throw new Error(`QR blocks not found: expected 2, found ${swapped}`);
-art.writeStream(page);
-writeFileSync(output, doc.saveToBuffer('compress,garbage').asUint8Array());
-console.log(`Saved ${output}`);
-```
+Use the shared [fill-qr-placeholders.mjs](qr-placeholder-masters.md#script). It reads the QR position, size and style from the master, so this procedure has no script of its own.
 
 ## Good result and common mistake
 
 Good: a table tent where a 300 dpi comparison with the master shows changes only in the two QR codes, and phone scans of the proof open the right agenda page for each division.
 
-Mistake: entering the links in the wrong order, which puts each division's QR code beside the other's label. The file looks correct, so only the phone scan catches it. Mistake: pasting a QR image over the old one, which leaves the old code in the file.
+Mistake: entering the links in the wrong order, which puts each division's QR code beside the other's label. The file looks correct, so only the phone scan catches it. Mistake: pasting a QR image over a placeholder, which leaves the dashed box in the file underneath.
 
 ## Source and review
 
-Source: the approved master PDF, reviewed 2026-10-30. QR positions re-measured 2026-11-05 from the revised master saved that day. The same day, overprint was turned off for the Aesthetics group in the master after its white areas dropped out of a print preview. Proposed subject reviewer: Kaelyn. The 1 pt module limit is proposed guidance, not a brand or vendor rule. GitHub approval doesn't authorize a print order.
+Source: the approved master PDF, reviewed 2026-10-30. QR positions re-measured 2026-11-05 from the revised master saved that day. The same day, overprint was turned off for the Aesthetics group in the master after its white areas dropped out of a print preview. On 2026-12-01 both QR codes were replaced with placeholders and the table tent moved to the [shared script](qr-placeholder-masters.md); the white backings and their overprint settings weren't touched. A test table tent built that day decoded to both test links in the right places, sat within 0.1 pt of the positions and sizes above, and a comparison with the master differed only inside the two QR backings. Overprint preview of a filled table tent wasn't checked in Acrobat; step 4 still applies. Proposed subject reviewer: Kaelyn. The 1 pt module limit is proposed guidance, not a brand or vendor rule. GitHub approval doesn't authorize a print order.

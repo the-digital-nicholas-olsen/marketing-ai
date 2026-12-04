@@ -20,8 +20,8 @@ Tier 1 (Dircy) and Tier 2 (RS Displays): ship to the booth vendor's warehouse by
 
 ## L3 QR signs (Tier 1: T-1; Tier 2 and Tier 3: T-3)
 
-1. Clinical builds the consent Jotform and sends its QR code. Swap it into our sign template.
-2. Make a second sign with the Calendly treatment sign-up QR (D9), so attendees book their own slot and fill every required field.
+1. Clinical builds the consent Jotform and sends its link. Build the sign with the [consent QR signs](../../../templates/consent-qr-sign.md) procedure.
+2. Make a second sign with the Calendly treatment sign-up link (D9), so attendees book their own slot and fill every required field. Fill the matching [Treatment sign-up master](../../../templates/qr-placeholder-masters.md#treatment-sign-up-signs) with the shared script.
 3. Scan both from the proof.
 4. Get them printed and set out:
    - **Tier 1** (a marketer is on site): print one page each at the hotel business center or a nearby FedEx the day before, and put them in acrylic stands on the registration desk.

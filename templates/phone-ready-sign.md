@@ -3,7 +3,7 @@
 Owner: Kaelyn (event logistics).
 Status: draft procedure, written 2026-12-01 after the Scottsdale and Miami signs displayed incorrectly on phones. Review required.
 
-Every QR sign built from a master is saved phone-ready, automatically. This covers the [consent QR signs](consent-qr-sign.md), the [OneTap registration QR sign](onetap-registration-qr-sign.md) and the [Accelerate raffle QR sign](accelerate-raffle-qr-sign.md). Each of those scripts imports `make-phone-ready.mjs` (below) and runs it on the sign it just built. The result is **one PDF per sign**, and it's the only copy: the same file goes to phones, Teams, email and the printer.
+Every QR sign built from a master is saved phone-ready, automatically. This covers the [consent QR signs](consent-qr-sign.md), the [OneTap registration QR sign](onetap-registration-qr-sign.md) the [Accelerate raffle QR sign](accelerate-raffle-qr-sign.md) and the [Treatment sign-up signs](qr-placeholder-masters.md#treatment-sign-up-signs). All of them are built with the shared [QR placeholder script](qr-placeholder-masters.md), which imports `make-phone-ready.mjs` (below) and runs it on the sign it just built. The result is **one PDF per sign**, and it's the only copy: the same file goes to phones, Teams, email and the printer.
 
 ## Sending an updated sign
 
@@ -27,7 +27,7 @@ Save the script below as `make-phone-ready.mjs` in the same folder as the sign s
 
 Stop if the script reports `A font didn't load`. Don't share a sign drawn with a substitute font. Send the message to Kaelyn; the master needs fixing.
 
-To make a phone-ready version of a sign made some other way (for example a Treatments sign), run `node make-phone-ready.mjs "<sign>.pdf"`. It replaces that file with its phone-ready version, so work on a copy, never on a master.
+To make a phone-ready version of a sign made some other way (not from a QR placeholder master), run `node make-phone-ready.mjs "<sign>.pdf"`. It replaces that file with its phone-ready version, so work on a copy, never on a master.
 
 ## Script
 
