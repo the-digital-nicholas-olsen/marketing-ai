@@ -59,7 +59,7 @@ A match needs the **name and the practice** to line up: flight `Company Name` ag
 **Same person by email.** Treat a traveler and an approval attendee as the same person, even when the last name or the practice differs, when all three hold:
 
 - **Same email:** flight `Email` equals that attendee's email address on the approval row (ignore letter case and spaces).
-- **Same first name or a nickname of it**, such as Liz for Elizabeth or Tish for Talisa.
+- **Same first name or a nickname of it**, such as Liz for Elizabeth or Bill for William.
 - **Same area:** the flight row's `City` / `State` is in the same city or metro area as the approval row's practice. If the approval row gives no location, it's the same area when the practice is in the rep's territory and that territory covers the flight row's state.
 
 A different last name (maiden/married) or practice name (a second location, a new business name) does not block the match. Show both versions side by side. When the approval row's RSM approval column = `Yes`, put the traveler under **In both sheets — approved** and suggest filling the row. The fill still waits for the reviewer's approval of the list, and the rule for practices with more than two travelers still applies. If any of the three checks fails, the email is blank or shared (such as a general practice inbox used by more than one attendee), or the RSM approval isn't `Yes`, it stays a possible match.
