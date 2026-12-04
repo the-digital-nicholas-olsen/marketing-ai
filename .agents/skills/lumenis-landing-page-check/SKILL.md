@@ -41,7 +41,7 @@ The campaign is the HubSpot Campaign the page is linked to (page Settings > Gene
 
 ## Metadata checks
 
-Pages cloned from a past event or campaign keep its metadata. The page can look right while search results, link previews in email, Slack, LinkedIn and texts still show the old city, dates or offer. Read the metadata from the page source, not the HubSpot editor: open the preview URL, view source, or run `curl -sL <url> | grep -iE '<title|<meta (name|property)="(description|og:|twitter:)|rel="canonical"'`.
+Pages cloned from a past event or campaign keep its metadata. The page can look right while search results, link previews in email, Slack, LinkedIn and texts still show the old city, dates or offer. To fix a failing row, upload any image with `hs filemanager upload` and set title, description and featured image in page Settings, then Update; see [choose the tool](../../../integrations/hubspot/access-and-verification.md#choose-the-tool-before-you-start). Read the metadata from the page source, not the HubSpot editor: open the preview URL, view source, or run `curl -sL <url> | grep -iE '<title|<meta (name|property)="(description|og:|twitter:)|rel="canonical"'`.
 
 | # | Check | Pass when |
 |---|---|---|
@@ -54,7 +54,7 @@ Pages cloned from a past event or campaign keep its metadata. The page can look 
 | M7 | Favicon | The Lumenis Hero L favicon loads |
 | M8 | Preview (live test only) | After publishing and before anything is distributed, paste the live URL into a link preview tool (LinkedIn Post Inspector, or a message to yourself in Slack or Teams) and confirm the card shows the right title, description and image |
 
-**Fallback featured image:** [the white Hero L on Lumenis Black, 1200 x 630](../../../assets/design-system/lumenis-corporate/assets/logo/lumenis-hero-l-white-on-black-share-1200x630.png). Upload it once to the HubSpot File Manager and set it as the page's featured image in Settings. It belongs to the Lumenis Corporate brand system, so use it only on pages built in the Corporate brand. A page built in a product brand (for example OptiLIGHT or OptiLIFT) needs that brand's approved image instead; if it has none, M4 is blocked until one is supplied. A cleared event or campaign image is better than the fallback either way.
+**Fallback featured image:** [the white Hero L on Lumenis Black, 1200 x 630](../../../assets/design-system/lumenis-corporate/assets/logo/lumenis-hero-l-white-on-black-share-1200x630.png). Upload it once to the HubSpot File Manager with `hs filemanager upload` and set it as the page's featured image in Settings (see [choose the tool](../../../integrations/hubspot/access-and-verification.md#choose-the-tool-before-you-start)). It belongs to the Lumenis Corporate brand system, so use it only on pages built in the Corporate brand. A page built in a product brand (for example OptiLIGHT or OptiLIFT) needs that brand's approved image instead; if it has none, M4 is blocked until one is supplied. A cleared event or campaign image is better than the fallback either way.
 
 The test has two parts, run at different times:
 

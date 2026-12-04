@@ -19,7 +19,7 @@ Out of scope since 2026-11-19: the marketing team no longer handles agenda poste
 
 Raffle tickets and boxes travel with the service team's supplies; reorder only if they run out. The raffle happens in front of the audience and winners must be present.
 
-The walk-up registration sign is built from the [OneTap registration QR sign template](../../../templates/onetap-registration-qr-sign.md). Only its QR code changes.
+The walk-up registration sign uses the same OneTap QR code, link and sign at every show (since 2026-12-02). Don't make a new one per show; on show day just make sure it's displayed at front desk check-in (L7). Rebuild it from the [OneTap registration QR sign template](../../../templates/onetap-registration-qr-sign.md) only if the standing link changes.
 
 ## Procedure
 
@@ -34,6 +34,15 @@ Draft the Mimeo order and the supply order, shipping to the venue per E10. Recor
 ### E10 Shipping (T-14)
 
 Confirm with the hotel in writing: the name boxes are held under, the first and last dates they accept packages, and the per-box handling fee. Consolidate into as few boxes as possible, and order close to the show, since late small requests are common.
+
+### L15 On-site quotes and plain-paper items (T-0)
+
+Blank sales quotes travel in the accordion folder with the sales print materials (L8). On show day, Kaelyn checks the folder against the blank quote sets and prints any missing quotes on site with the venue printer, then files them in the folder. She also checks the stock of NDAs and any other item printed on basic white paper, and prints more on site if they're running low.
+
+- **Canada:** the `Canadian Blank Quotes` folder.
+- **US Vision:** the `US Vision Blank Quotes` folder.
+
+Both are in the Sales Enablement folder on SharePoint. The share links are in step L15's AI Instructions in *TEMPLATE - Accelerate* and in each show's L15 row in the sprint plan, not here, since this repository is public.
 
 ## Boundaries
 

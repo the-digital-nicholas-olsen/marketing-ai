@@ -8,7 +8,7 @@ description: Run a Lumenis Accelerate event end to end from its Smartsheet campa
 Owner: Nicholas (marketing operations), with Kaelyn for event logistics, Ted for content and EJ for operations.
 Status: draft procedure, written 2026-10-29 from the Vision Accelerate planning session; not yet run on a live show. Show-day and post-event steps are placeholders until the team's next session. Review required.
 
-An Accelerate is about 74 steps from the annual plan to T+30, owned by five people. The steps, owners, timing and agent for each live in the campaign template in Smartsheet (*TEMPLATE - Accelerate*) and, once a show is booked, in its rows in the live sprint plan. This skill works from those rows. It decides what's due, runs it through the right agent and stops at the gates; it doesn't repeat what each agent does.
+An Accelerate is about 80 steps from the annual plan to T+30, owned by five people. The steps, owners, timing and agent for each live in the campaign template in Smartsheet (*TEMPLATE - Accelerate*) and, once a show is booked, in its rows in the live sprint plan. This skill works from those rows. It decides what's due, runs it through the right agent and stops at the gates; it doesn't repeat what each agent does.
 
 **T is always Day 1 of the show, the Friday** (staff arrive 1 PM, sales huddle 1:30-2 PM, KOLs at the hotel by 7 PM). Monday before the show = T-4; Monday after = T+3; Tuesday after = T+4.
 

@@ -640,11 +640,28 @@ footer a { color: var(--accent); }
     b.hidden = false;
   }
 
+  // Some Smartsheet connectors expose get_columns, update_rows and add_rows only through the execute_sheets_read / execute_sheets_write
+  // wrappers. Try the direct tool first; if the connector or the page manifest does not have it, call it through the wrapper.
+  // A write is retried only when the error says the tool itself is missing: a generic tool_error can come back after the
+  // write already landed, and retrying add_rows then would add the rows twice.
+  function toolMissing(e) {
+    if (!e) return false;
+    if (/^(not_in_manifest|unknown_tool|tool_not_found)$/.test(e.code)) return true;
+    return e.code === "tool_error" && /unknown tool|tool not found|not (a )?(known|available|found)|no such tool/i.test(String(e.message || ""));
+  }
+  function sheetsCall(kind, name, args, opts) {
+    return state.mcp.callTool("Smartsheet", name, args, opts).catch(function (e) {
+      var fallback = kind === "read" ? (e && /^(not_in_manifest|tool_error|unknown_tool|tool_not_found)$/.test(e.code)) : toolMissing(e);
+      if (fallback) return state.mcp.callTool("Smartsheet", "execute_sheets_" + kind, { tool_name: name, arguments: args }, opts);
+      throw e;
+    });
+  }
+
   // ---- tick a step done: writes Status, Done and Date Completed to Smartsheet as the viewer ----
   var colIds = null, toastTimer = null, toastUndo = null;
   function getCols() {
     if (colIds) return Promise.resolve(colIds);
-    return state.mcp.callTool("Smartsheet", "get_columns", { sheet_id: +CONFIG.sheetId }, { cache: { staleTime: 86400000, gcTime: 86400000 } }).then(function (res) {
+    return sheetsCall("read", "get_columns", { sheet_id: +CONFIG.sheetId }, { cache: { staleTime: 86400000, gcTime: 86400000 } }).then(function (res) {
       var p = res && res.payload, map = {};
       ((p && p.data) || []).forEach(function (c) { map[c.title] = c.id; });
       if (!map["Status"] || !map["Done"] || !map["Date Completed"]) throw { code: "missing_columns" };
@@ -653,7 +670,7 @@ footer a { color: var(--accent); }
   }
   function writeRow(rowId, status, done, dateCompleted) {
     return getCols().then(function (c) {
-      return state.mcp.callTool("Smartsheet", "update_rows", {
+      return sheetsCall("write", "update_rows", {
         sheet_id: +CONFIG.sheetId,
         rows: [{ id: +rowId, cells: [
           { columnId: c["Status"], value: status },
@@ -690,7 +707,7 @@ footer a { color: var(--accent); }
         var cells = [];
         if (text) cells.push({ columnId: c["Notes / Blocker"], value: notes });
         if (newDue) cells.push({ columnId: c["Due Date"], value: newDue });
-        return state.mcp.callTool("Smartsheet", "update_rows", { sheet_id: +CONFIG.sheetId, rows: [{ id: +r.id, cells: cells }] }, { cache: false });
+        return sheetsCall("write", "update_rows", { sheet_id: +CONFIG.sheetId, rows: [{ id: +r.id, cells: cells }] }, { cache: false });
       }).then(function (res) {
         var p = res && res.payload;
         if (p && p.failedItems && p.failedItems.length) throw { code: "tool_error", message: "Smartsheet didn't accept the change for this row." };
@@ -724,7 +741,7 @@ footer a { color: var(--accent); }
     box.disabled = true; banner(null);
     var prev = r.status;
     writeRow(r.id, "Complete", true, TODAY).then(function () {
-      state.done[r.id] = { prev: prev, on: TODAY }; save("brief.done", state.done); render();
+      state.done[r.id] = { prev: prev, on: TODAY, at: Date.now() }; save("brief.done", state.done); render();
       showToast("Marked done in Smartsheet: " + r.task, function () { undoDone(r); });
     }, function (err) { box.checked = false; box.disabled = false; writeError(err, "mark steps done"); });
   }
@@ -775,7 +792,7 @@ footer a { color: var(--accent); }
   }
   function loadSprints() {
     if (ask.sprints) return Promise.resolve(ask.sprints);
-    return state.mcp.callTool("Smartsheet", "get_columns", { sheet_id: +CONFIG.sheetId }, { cache: { staleTime: 86400000, gcTime: 86400000 } }).then(function (res) {
+    return sheetsCall("read", "get_columns", { sheet_id: +CONFIG.sheetId }, { cache: { staleTime: 86400000, gcTime: 86400000 } }).then(function (res) {
       var col = (((res && res.payload) || {}).data || []).filter(function (c) { return c.title === "Sprint"; })[0];
       ask.sprints = (col && col.options) || []; return ask.sprints;
     }, function () { ask.sprints = []; return ask.sprints; });
@@ -922,7 +939,7 @@ footer a { color: var(--accent); }
     box.appendChild(replyBox("Or tell Claude what to change").wrap);
   }
   function addRows(rows) {
-    return state.mcp.callTool("Smartsheet", "add_rows", { sheet_id: +CONFIG.sheetId, rows: rows }, { cache: false }).then(function (res) {
+    return sheetsCall("write", "add_rows", { sheet_id: +CONFIG.sheetId, rows: rows }, { cache: false }).then(function (res) {
       var p = (res && res.payload) || {};
       return (p.result || p.data || []).map(function (r) { return String(r.id); });
     });
@@ -994,7 +1011,7 @@ footer a { color: var(--accent); }
             return cells.length ? { id: +u.rowId, cells: cells } : null;
           }).filter(Boolean);
           if (!rows.length) return;
-          return state.mcp.callTool("Smartsheet", "update_rows", { sheet_id: +CONFIG.sheetId, rows: rows }, { cache: false }).then(function (res) {
+          return sheetsCall("write", "update_rows", { sheet_id: +CONFIG.sheetId, rows: rows }, { cache: false }).then(function (res) {
             var p = (res && res.payload) || {};
             changed += rows.length - ((p.failedItems || []).length);
             if ((p.failedItems || []).length) throw { code: "tool_error", message: (p.failedItems.length) + " change(s) weren't accepted" };
@@ -1045,7 +1062,7 @@ footer a { color: var(--accent); }
               return { id: +id, cells: [{ columnId: c["Notes / Blocker"], value: nn }] };
             });
             if (!rows.length) return;
-            return state.mcp.callTool("Smartsheet", "update_rows", { sheet_id: +CONFIG.sheetId, rows: rows }, { cache: false }).then(function (r2) {
+            return sheetsCall("write", "update_rows", { sheet_id: +CONFIG.sheetId, rows: rows }, { cache: false }).then(function (r2) {
               if ((((r2 && r2.payload) || {}).failedItems || []).length) ctxTagFail = true;
             });
           }).catch(function () { ctxTagFail = true; });
@@ -1161,8 +1178,15 @@ footer a { color: var(--accent); }
     if (!mcp) { explainNoMcp(); return; }
     state.mcp = mcp; render(); askSetup();
     var cutoff = addDays(TODAY, CONFIG.windowDays);
-    var live = { rows: null, blockers: null, notes: null };
-    function apply() { if (!live.rows) return; state.rows = addNotes(merge(live.rows, live.blockers || []), live.notes); state.source = "live"; banner(null); render(); }
+    var live = { rows: null, blockers: null, notes: null, rowsAt: 0, blockersAt: 0 };
+    // A step ticked here is hidden for the day. If a read taken after the tick still returns it (the reads skip Complete rows),
+    // someone reopened it in Smartsheet, so show it again. Ticks saved before "at" was recorded count as older than any read.
+    function reopened(rows, readAt) {
+      var changed = false;
+      (rows || []).forEach(function (r) { var rec = state.done[r.id]; if (rec && (rec.at || 0) < readAt) { delete state.done[r.id]; changed = true; } });
+      if (changed) save("brief.done", state.done);
+    }
+    function apply() { if (!live.rows) return; reopened(live.rows, live.rowsAt); reopened(live.blockers, live.blockersAt); state.rows = addNotes(merge(live.rows, live.blockers || []), live.notes); state.source = "live"; banner(null); render(); }
     function onErr(err) {
       var code = err && err.code;
       if (code === "needs_reauth") banner("Reconnect Smartsheet in claude.ai Settings → Connectors to see live data. Showing the last snapshot.");
@@ -1197,6 +1221,7 @@ footer a { color: var(--accent); }
       if (p.metadata && p.metadata.isSampled) { banner("The live sheet returned only part of the next two weeks, so live data is paused. The morning snapshot is complete."); return; }
       live.rows = fromPayload(p);
       state.updated = (ev.result.cache && ev.result.cache.storedAt) || Date.now();
+      live.rowsAt = state.updated;
       apply();
     }, { refetchInterval: 600000 });
     mcp.watchTool("Smartsheet", "get_sheet_summary", Object.assign({}, base, {
@@ -1205,7 +1230,7 @@ footer a { color: var(--accent); }
     }), function (ev) {
       if (ev.type === "error") return onErr(ev.error);
       var p = ev.result && ev.result.payload; if (!p || !p.rows) return;
-      live.blockers = fromPayload(p); apply();
+      live.blockers = fromPayload(p); live.blockersAt = (ev.result.cache && ev.result.cache.storedAt) || Date.now(); apply();
     }, { refetchInterval: 600000 });
     NOTES_READ = Object.assign({}, base, {
       columns: ["Task", "Notes / Blocker"],
