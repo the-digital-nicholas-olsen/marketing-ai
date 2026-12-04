@@ -2,7 +2,7 @@
 
 - Division: US Vision Marketing only. Do not apply this to Aesthetics or Hospital budgets.
 - Scope: how the yearly Vision budget tracker sheet and its dashboard are built, and the rules for changing their structure. The procedures that fill the tracker are linked below; this file doesn't repeat them.
-- Systems: Smartsheet, Vision Marketing Events workspace. FY26 lives in the Budget Dashboard folder and FY27 in the Budget Dashboard 2027 folder. Each folder holds the tracker sheet, its dashboard and the chart reports. Sheet links and IDs stay in the internal work system.
+- Systems: Smartsheet, Vision Marketing Events workspace. FY26 lives in the 2026 Budget Dashboard folder and FY27 in the 2027 Budget Dashboard folder. Each folder holds the tracker sheet, its dashboard and the chart reports. Sheet links and IDs stay in the internal work system.
 - Subject owner: Kaelyn Gray; maintainer: @the-digital-nicholas-olsen.
 - Status: draft for review.
 - Source and review: built with the subject owner 2026-10-26 to 2026-11-02 (FY26 tracker and dashboard, then the FY27 copy). Layout observed 2026-11-02; revalidate column and report names before changing anything.
@@ -14,11 +14,11 @@
 - A new fiscal year's tracker is set up from the current one.
 
 To add PRs, refresh PO numbers or sync actuals, use the procedures instead:
-[PO-to-budget reconciliation](po-budget-reconciliation.md) (PR rows and statuses), [purchase requisition form](purchase-requisition-form.md) (a row at submission), [trade show invoice filing](trade-show-invoice-filing.md) and [finals close-out](trade-show-finals-close-out.md) (actuals).
+[PO-to-budget reconciliation](po-budget-reconciliation.md) (PR rows and statuses), [purchase requisition form](purchase-requisition-form.md) (a row at submission), [invoice filing](invoice-filing.md) and [finals close-out](trade-show-finals-close-out.md) (actuals).
 
 ## Rules
 
-1. **Write only inside the Budget Dashboard folders.** Reading other sheets is fine. Changing anything outside these folders needs a procedure that authorizes it, such as the Master Budget writes in the procedures above. The PR tracking sheets are view only, always.
+1. **Write only inside the budget dashboard folders.** Reading other sheets is fine. Changing anything outside these folders needs a procedure that authorizes it, such as the Master Budget writes in the procedures above. The PR tracking sheets are view only, always.
 2. **The tracker is the source of truth for the dashboard.** Charts read reports, and reports read the tracker's `Chart:` columns, so chart numbers follow the tracker by formula. Only the snapshot inputs (`_PR Amount`, PR Status, PO#, `_Master Budget Actual`) are typed in.
 3. **Before deleting or renaming a column, check every formula that references it.** Reports match columns by title, so a rename carries through to reports, but a deletion breaks formulas.
 4. **Hide helper columns; don't delete them.** None of them is a true duplicate (see "Columns").
@@ -92,7 +92,7 @@ A Budget Line row for the Example Eye Expo needs its label to show the quarter. 
 - Deleting a hidden helper because it looks unused.
 - Charting the dashboard straight off the tracker, or with the AI chart builder.
 - Using red for Committed.
-- Writing outside the Budget Dashboard folders without a procedure that allows it.
+- Writing outside the budget dashboard folders without a procedure that allows it.
 - Recording real amounts, PR or PO numbers in this repository.
 
 ## Missing information and decisions
