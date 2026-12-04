@@ -53,10 +53,13 @@ An AI assistant can do this in a browser session the person is already signed in
 
 ## Add to Mimeo
 
-1. In Mimeo, open **My Library** and the product folder (OptiPLUS, Vision, triLift and so on). Equipment quotes go in `Quotes` (Canadian quotes in `Quotes/Canada`); print files in the folder's `Print Files` subfolder.
-2. Upload the print file and build the document as usual.
+Follow [Build and publish in Mimeo](mimeo-publishing.md) for every print piece. In short:
+
+1. Look up the piece's asset type in the **Print Specs by Asset Type** sheet (Vision Marketing Events > Print Planner). Stop and ask if it has no row.
+2. In Mimeo **My Library**, upload the print file to the product's file-type folder and build the document to that spec. Equipment quotes go in `Quotes` (`US` or `Canada`).
 3. Name quotes `<Product and configuration> <M.D.YY> (<deal number>)`, for example `OptiLIFT with Aesthetics 2.12.26 (123456789)` (fictional deal number), so the hub can read the date and deal reference.
-4. Copy the item's link and log it.
+4. Publish to the marketplaces by audience: B2C pieces to the Customer and Employee Marketplaces, B2B pieces to the Employee Marketplace only. Quotes are never added to any marketplace.
+5. Copy the library and marketplace links and log them.
 
 ## Verify selected platform copies
 
