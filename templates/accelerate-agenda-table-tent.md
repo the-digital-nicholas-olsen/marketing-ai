@@ -19,7 +19,7 @@ Encode each link exactly as supplied. Keep the links and finished PDFs in the ev
 
 ## Release checks
 
-The specification below describes one observed master. Confirm current artwork clearance, brand approval, licensed embedded fonts and the required year before print release. Unresolved Trial-font licensing or an unapproved brand exception blocks release. Drafting can continue with those blockers reported.
+The specification below describes one observed master. Confirm current artwork clearance, brand approval and licensed embedded fonts before print release. No graphic shows a year, including the copyright line. Unresolved Trial-font licensing or an unapproved brand exception blocks release. Drafting can continue with those blockers reported.
 
 ## Locked specification
 

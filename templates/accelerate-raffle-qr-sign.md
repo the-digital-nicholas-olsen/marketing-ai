@@ -11,13 +11,15 @@ Don't redesign the sign, rebuild it in another tool, or change the copy. Every v
 
 - **The master PDF:** `Accelerate - Raffle Waiver QR Sign - Current Customers.pdf`, in the `Lumenis Vision US MKT - Graphic Templates` OneDrive folder with the other master graphics. This is the current customers version of the sign, headed "For current customers", and it replaces the earlier `Accelerate - Raffle Waiver QR Sign.pdf`. It stays outside Git because finished artwork doesn't belong in this repository and its QR opens a live form. Always start from the master, never from a previous event's sign.
 - **The new raffle waiver link:** the public link of the event's new waiver form (`https://form.jotform.com/<form ID>`), taken from the form as soon as it passes the clone procedure's read-back, or supplied by the team. If there's no link, stop. Don't reuse the last event's link or guess one. To make the form, follow [Accelerate raffle waiver clone](accelerate-raffle-waiver-clone.md).
-- **Node.js,** to run the script below.
+- **Node.js, the npm `qrcode` and `mupdf` packages, and `make-phone-ready.mjs`** from [Phone-ready QR signs](phone-ready-sign.md#script), to run the script below.
 
 Encode the link exactly as supplied. Don't add UTM tags or shorten it unless the person who supplied it asks. Keep the link and finished PDFs in the event's work folder, not in Git.
 
 ## Release checks
 
-The specification below describes one observed master. Confirm current artwork clearance, brand approval, licensed embedded fonts and the required year before print release. Unresolved Trial-font licensing or an unapproved brand exception blocks release. Drafting can continue with those blockers reported.
+The specification below describes one observed master. Confirm current artwork clearance, brand approval and licensed embedded fonts before print release. No graphic shows a year, including the copyright line. Unresolved Trial-font licensing or an unapproved brand exception blocks release. Drafting can continue with those blockers reported.
+
+Until 2026-12-01 the current customers master's added font (ABC Arizona Sans, used for "For current customers") had an invalid header value, so some PDF readers, including phone previewers, drew that line in a substitute font. The master in OneDrive was repaired that day, and the faulty original was removed. On the printer's proof, check that "For current customers" is in the same font family as the rest of the sign's sans-serif text. If it isn't, stop and tell Kaelyn.
 
 ## Locked specification
 
@@ -43,16 +45,16 @@ The sign's copy must stay exactly as follows:
 - Step 03: Submit. Add your details and sign to confirm your entry.
 - Labels: Point your phone camera here. Scan to enter.
 - Legal: No purchase or payment of any kind is necessary to enter or win. A purchase will not increase your chances of winning. Entrants must be 18 or older. Winners are selected at random in accordance with the Official Rules and are subject to eligibility and compliance review. Void where prohibited by law.
-- Footer: LUMENIS wordmark. ©2026.
+- Footer: LUMENIS wordmark. © Lumenis. No year.
 
 This procedure can't change anything but the QR code. If anything else needs to change, stop and ask Kaelyn, because that needs a new approved master.
 
 ## Procedure
 
-1. **Set up once.** In an empty folder, save the script below as `swap-raffle-qr.mjs`, then install the QR library:
+1. **Set up once.** In an empty folder, save the script below as `swap-raffle-qr.mjs` and [`make-phone-ready.mjs`](phone-ready-sign.md#script), then install the libraries:
 
    ```bash
-   npm install qrcode
+   npm install qrcode mupdf
    ```
 
 2. **Build the sign.** Copy the master into the same folder, then run:
@@ -64,6 +66,7 @@ This procedure can't change anything but the QR code. If anything else needs to 
 3. **Check the module size.** The script prints it. The QR code stays the same overall size, so a longer link means smaller modules. Below 3 pt per module (more than 57 x 57), ask for a shorter link.
 4. **Compare with the master.** Render both PDFs at 300 dpi and compare them. Only the QR area may differ: x 78-297 pt, y 402-621 pt.
 5. **Scan it.** Scan the QR code on the proof with a phone. It must open this event's raffle waiver form. A person does this; a successful build doesn't prove the link is right.
+6. **Send it.** The script saves the sign [phone-ready](phone-ready-sign.md): one PDF that works on phones and is also the print file. Send only that PDF. Don't make or send a second version.
 
 Stop if the script reports `QR block not found`. The input isn't the master PDF.
 
@@ -75,9 +78,11 @@ The script reads both plain PDFs and PDFs saved with compressed object streams, 
 
 ```js
 // Usage: node swap-raffle-qr.mjs <master.pdf> <output.pdf> <link>
+// Needs make-phone-ready.mjs in the same folder and: npm install qrcode mupdf
 import {readFileSync, writeFileSync} from 'node:fs';
 import {deflateSync, inflateSync} from 'node:zlib';
 import QRCode from 'qrcode';
+import {makePhoneReady} from './make-phone-ready.mjs';
 
 const [master, output, link] = process.argv.slice(2);
 if (!link) throw new Error('Missing link');
@@ -237,6 +242,7 @@ const id = trailer.match(/\/ID ?\[[^\]]*\]/)?.[0];
 push(Buffer.from(`${xref}trailer\n<< /Size ${max + 1} ${keep.join(' ')}${id ? ' ' + id : ''} >>\nstartxref\n${xrefAt}\n%%EOF\n`, 'latin1'));
 writeFileSync(output, Buffer.concat(parts));
 console.log(`${n}x${n} modules, ${(scale * 0.24).toFixed(3)} pt per module: ${output}`);
+console.log(makePhoneReady(output));
 ```
 
 ## Good result and common mistake
