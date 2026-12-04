@@ -14,7 +14,7 @@ Out of scope since 2026-11-19: the marketing team no longer handles agenda poste
 
 | Item | Qty | Vendor | Notes |
 |---|---|---|---|
-| Backup consent forms | Per clinical's count | Mimeo | Paper fallback if the clinical tablets fail. Clinical owns the digital form; the on-site QR version is printed at the venue. The [Vision consent QR sign](../../../templates/vis-consent-qr-sign.md) is a separate sign and does not replace the clinical-approved paper form |
+| Backup consent forms | Per clinical's count | Mimeo | Paper fallback if the clinical tablets fail. Clinical owns the digital form; the on-site QR version is printed at the venue. The [consent QR signs](../../../templates/consent-qr-sign.md) (Vision and Aesthetics) are separate signs and do not replace the clinical-approved paper form |
 | Lanyards, pens, journals | 200 each | Usual swag vendor | Use leftovers from the last show first |
 
 Raffle tickets and boxes travel with the service team's supplies; reorder only if they run out. The raffle happens in front of the audience and winners must be present.

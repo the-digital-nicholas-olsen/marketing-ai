@@ -3,7 +3,7 @@
 Owner: Kaelyn (event logistics).
 Status: draft procedure, written 2026-12-01 after the Scottsdale and Miami signs displayed incorrectly on phones. Review required.
 
-Every QR sign built from a master is saved phone-ready, automatically. This covers the [consent QR sign](vis-consent-qr-sign.md), the [OneTap registration QR sign](onetap-registration-qr-sign.md) and the [Accelerate raffle QR sign](accelerate-raffle-qr-sign.md). Each of those scripts imports `make-phone-ready.mjs` (below) and runs it on the sign it just built. The result is **one PDF per sign**, and it's the only copy: the same file goes to phones, Teams, email and the printer.
+Every QR sign built from a master is saved phone-ready, automatically. This covers the [consent QR signs](consent-qr-sign.md), the [OneTap registration QR sign](onetap-registration-qr-sign.md) and the [Accelerate raffle QR sign](accelerate-raffle-qr-sign.md). Each of those scripts imports `make-phone-ready.mjs` (below) and runs it on the sign it just built. The result is **one PDF per sign**, and it's the only copy: the same file goes to phones, Teams, email and the printer.
 
 ## Sending an updated sign
 
