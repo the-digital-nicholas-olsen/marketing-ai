@@ -146,7 +146,7 @@ Look reps up in the division's **sales org chart sheet**, not the PDF. Each is a
 | `Department` | `Vision Sales` or `AES Sales` |
 | `Reports To` | The rep's RSM; for an RSM, the VP |
 | `Manager Cost Center` | The `Reports To` person's cost center, typed from the chart |
-| `Status` | Formula (Vision sheet only; observed 2026-10-28, the AES sheet has no `Status` column) |
+| `Status` | Formula, if present. Observed on the Vision sheet only on 2026-10-28; neither sheet had it on 2026-12-02 |
 | `Email` | Column formula: `firstname.lastname@` the company domain, built from `Name` |
 | `Notes` | Caveats only, such as the Canada cost center, an open RSM region or a name that is easy to confuse |
 
@@ -166,7 +166,7 @@ Find the rep and use `Reports To` and `Manager Cost Center`.
 - **Interim or acting titles:** treat them as the manager, and mention them in the report.
 - **Same name on the other division's chart:** use only the sheet for the division being checked. Similar surnames are not the same person.
 - **Truncated or unusual names:** the `Email` formula can't be trusted until the email check passes. Flag it.
-- **Keeping it current:** org charts come out monthly. When a newer PDF arrives, update the division's sheet from its sales page, including each row's `Manager Cost Center` (or make a new sheet named for the new edition, in the format above), then verify its emails before running the check. Read the PDF only for that refresh or to confirm an open position.
+- **Keeping it current:** org charts come out monthly. When a newer PDF arrives, follow [org chart update](../../../.agents/skills/lumenis-org-chart-update/SKILL.md) to update the division's sheet from its sales page, including each row's `Manager Cost Center` (or make a new sheet named for the new edition, in the format above), then verify its emails before running the check. Read the PDF only for that refresh or to confirm an open position.
 
 ### Verify emails after every org chart change
 

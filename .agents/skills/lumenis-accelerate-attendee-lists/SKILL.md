@@ -61,7 +61,7 @@ These rules apply to the badge file (E12) only, on top of the Source, name and d
 
 1. **The approval sheet decides.** On VIS Rep Approval the person is Vision (V); on AES Rep Approval they are Aesthetics (A).
 2. **Registration-only people take their rep's division.** Read the Sales Rep field on the registration sheet and match it to a rep on this show's approval sheets.
-3. **Rep not on either approval sheet:** check the current division sales org chart in Smartsheet. Reps move between divisions, so older events' approval sheets are not reliable.
+3. **Rep not on either approval sheet:** check the current division sales org chart in Smartsheet (kept current by [org chart update](../lumenis-org-chart-update/SKILL.md)). Reps move between divisions, so older events' approval sheets are not reliable.
 4. **Ignore the Division column on the shared registration sheets.** It records which form was used and is often wrong (for example, Aesthetics guests who used the Vision form). Override it and flag each override.
 5. A practice whose name suggests the other division ("... Vision" on the AES sheet) still follows its rep and sheet.
 
