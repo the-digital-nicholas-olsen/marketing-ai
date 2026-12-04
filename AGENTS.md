@@ -16,7 +16,7 @@ Conflicting guidance needs the responsible subject owner. Keep actual internal d
 
 ## Execution
 
-Drafting does not authorize sending, publishing, activation, contact imports or print dispatch. Follow explicit task authorization already provided; do not ask again when it covers the action. Verify persisted state by reading it back. Use available authorized tools in the chosen client, and report unavailable capabilities accurately.
+Drafting does not authorize sending, publishing, activation, contact imports or print dispatch. Follow explicit task authorization; don't re-ask for covered actions. Verify persisted state by reading it back. Use authorized tools; route steps per integrations/ and never type file bytes into a browser. Report unavailable capabilities accurately.
 
 A hosted URL is not asset clearance. Check brand scope, intended use and rights evidence before publication. Do not expose restricted source material in public issues or pull requests.
 

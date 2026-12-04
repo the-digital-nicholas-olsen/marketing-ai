@@ -37,7 +37,7 @@ The badge carries the name the person goes by. The registration sheets' name fie
 3. **Spelling variants** of one name: take the registration sheet's spelling.
 4. **Two surnames on file:** if one contains the other it is a truncation, so use the fuller surname. If they share nothing, check whether either surname matches another attendee at the same practice - a match identifies the married or professional name, so use that one. With no match, use the registration sheet.
 5. **Omit middle names** from the badge file.
-6. **A missing surname does not block the list.** Leave it blank and report it.
+6. **A missing surname does not block the list.** First look it up online: the practice website's staff or doctor pages, or the person's LinkedIn profile, matched on first name and practice. Use it only when the source clearly shows that person, and say where it came from. If nothing turns up, leave it blank and report it; don't hold the list waiting for the owner.
 
 ### Duplicate resolution
 
@@ -61,7 +61,7 @@ These rules apply to the badge file (E12) only, on top of the Source, name and d
 
 1. **The approval sheet decides.** On VIS Rep Approval the person is Vision (V); on AES Rep Approval they are Aesthetics (A).
 2. **Registration-only people take their rep's division.** Read the Sales Rep field on the registration sheet and match it to a rep on this show's approval sheets.
-3. **Rep not on either approval sheet:** check the current division sales org chart in Smartsheet. Reps move between divisions, so older events' approval sheets are not reliable.
+3. **Rep not on either approval sheet:** check the current division sales org chart in Smartsheet (kept current by [org chart update](../lumenis-org-chart-update/SKILL.md)). Reps move between divisions, so older events' approval sheets are not reliable.
 4. **Ignore the Division column on the shared registration sheets.** It records which form was used and is often wrong (for example, Aesthetics guests who used the Vision form). Override it and flag each override.
 5. A practice whose name suggests the other division ("... Vision" on the AES sheet) still follows its rep and sheet.
 
@@ -77,7 +77,7 @@ These rules apply to the badge file (E12) only, on top of the Source, name and d
 
 1. **Nicknames:** use a nickname only when it is entered as the first name on the AES or VIS Rep Approval form. Do not switch to a nickname suggested only by an email address (for example, `drkate@` does not turn "Katherine" into "Kate").
 2. **Strip titles** such as "Dr" from name fields.
-3. **Missing or partial surname:** ask the owner for the name rather than leaving it blank, and flag it until it's supplied.
+3. **Missing or partial surname:** look it up online first, as in the source rules above (practice website, LinkedIn). If it can't be found, leave it blank and flag it; don't ask the owner. Subject owner's rule, 2026-11-20.
 4. **Shifted values** (a first name in the last-name field, a surname in the email field) can hide a second attendee. Flag any stray name found in an email or notes field.
 
 ### Possible typos
@@ -121,6 +121,10 @@ The badge vendor file (fields in the table below) is cut from this workbook.
 | D11 | T-4, Monday morning | Know Before You Go | Email, first name, last name, division | HubSpot static segment attached to Em2; set **Registered** in the Salesforce campaign |
 | L1 | T-1 | OneTap upload | As OneTap's import template requires | OneTap, after the archive step below |
 | P1 | T+3, Monday after | Attended | From OneTap check-ins | HubSpot segment for Em3 (sends Tuesday); set **Attended** in the Salesforce campaign |
+
+### OneTap sign-up link stays the same
+
+Since 2026-12-02 every show uses the same OneTap sign-up link, QR code and sign (agreed by EJ and Kaelyn), so nobody sends a new link before a show. The step that did this (E23) was removed from the Accelerate template. On show day, Kaelyn only makes sure the sign is displayed at the front desk (L7). If the standing link ever changes, EJ sends the new one to Kaelyn and the sign is rebuilt from the [OneTap registration QR sign template](../../../templates/onetap-registration-qr-sign.md).
 
 ### OneTap archive before upload (L1)
 

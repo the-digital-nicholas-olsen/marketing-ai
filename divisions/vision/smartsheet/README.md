@@ -12,6 +12,7 @@ Contents:
 - [Trade show PO-to-budget reconciliation](po-budget-reconciliation.md): finding missing POs and allocating trade show budget lines against shared PO pools, with a separate optional SAP balance check.
 - [KOL invoice filing](kol-invoice-filing.md) (draft): checking a KOL honorarium invoice against its requisition and PO, filing it, sending it to finance and updating actuals.
 - [Accelerate flight approval check](accelerate-flight-approval-check.md) (draft): matching Vision or Aesthetics travelers on the shared flight sheet against that division's rep approval sheet, requiring RSM approval, then filling rep, RSM and cost center details after review.
+- [Sales org chart update](../../../.agents/skills/lumenis-org-chart-update/SKILL.md) (draft): refreshing the Vision Sales and AES Sales org chart sheets from each monthly org chart PDF; runs whenever the PDF is shared, even with no message.
 - [BoomPop Know Before You Go](../../../.agents/skills/lumenis-boompop-kbyg/SKILL.md) (draft): building a trade show's guest page in BoomPop from the event schedule and show folder, then filing the invite link in Fast Facts.
 - [Trade show planner from a template](trade-show-planner.md) (draft): looking a show up on the event schedule, matching its tier to a template and duplicating that template folder into the right year's Trade Shows folder.
 - [Trade show invoice filing](trade-show-invoice-filing.md) (draft): filing a trade show invoice, linking it on the Master Budget and syncing actuals to the budget tracker.
@@ -19,5 +20,6 @@ Contents:
 - [Sprint intake](../../../.agents/skills/lumenis-sprint-intake/SKILL.md) (draft): turning a transcript, note or request into sprint plan rows, with context saved in OneDrive and one name across Smartsheet, OneDrive, HubSpot and Salesforce.
 - [Intake filing](../../../.agents/skills/lumenis-intake-filing/SKILL.md): creating OneDrive folders for new sprint plan projects and filing Daily Brief box requests into _Context; runs on any teammate's computer with OneDrive synced.
 - [Sprint plan setup](../../../.agents/skills/lumenis-sprint-plan-setup/SKILL.md) (draft): copying a campaign template onto Sprint Plan (Live) with real due dates.
-- [Sprint cleanup](../../../.agents/skills/lumenis-sprint-cleanup/SKILL.md) (draft): the Monday upkeep of the sprint plan, Backlog moves and archiving.
+- [Sprint cleanup](../../../.agents/skills/lumenis-sprint-cleanup/SKILL.md) (draft): the Monday upkeep of the sprint plan, placeholder-date flags and archiving.
 - [Daily brief](../../../.agents/skills/lumenis-daily-brief/SKILL.md) (draft): each teammate's day from the sprint plan, in chat or as the team brief page.
+- [Smartsheet working tips](smartsheet-working-tips.md) (draft): Agenda sheet formats and browser fixes for what the connector can't do (view switch, folder moves, column widths).
