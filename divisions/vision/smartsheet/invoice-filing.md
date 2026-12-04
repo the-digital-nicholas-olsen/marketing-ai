@@ -79,7 +79,7 @@ Find the existing matching line item on the budget from step 1. If multiple line
 
 ## 6. Check the total updated (trade shows)
 
-The Actual Cost on the **Estimated Total** row is a formula over a fixed range of rows, such as `=SUM([Actual Cost]1:[Actual Cost]8)`. A line item below that range isn't counted. If the row falls outside the range, hold the affected tracker sync and ask the subject owner before widening it; do not copy an incomplete total to the dashboard.
+The Actual Cost on the **Estimated Total** row (titled `Total` on some Master Budgets) is a formula over a fixed range of rows, such as `=SUM([Actual Cost]1:[Actual Cost]8)`. A line item below that range isn't counted. If the row falls outside the range, hold the affected tracker sync and ask the subject owner before widening it; do not copy an incomplete total to the dashboard.
 
 ## 7. Sync the Vision budget tracker
 
