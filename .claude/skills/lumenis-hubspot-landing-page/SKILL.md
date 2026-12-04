@@ -30,13 +30,14 @@ Run `node scripts/name.mjs <AES|VIS> "<campaign>" "<Qn YYYY>" <country-code>` fr
 8. **Verify before and after publishing.** Check desktop and mobile render before an authorized publication, then the public URL afterwards (see the verification section of the lessons).
 9. **Record the result** outside Git: object IDs, URLs, what was read back, open gaps and next actions.
 
-Check the tools actually available in the chosen client. If authorized page creation or cloning is supported, use it; otherwise give a precise manual handoff. Record required inputs and gaps rather than claim a page was built. Use the read-back checklist in [HubSpot access and verification](../../../integrations/hubspot/access-and-verification.md).
+Check the tools actually available in the chosen client, and pick each step's route from [choose the tool](../../../integrations/hubspot/access-and-verification.md#choose-the-tool-before-you-start) before starting: files go up with `hs filemanager upload`; page settings are set in a signed-in browser. If authorized page creation or cloning is supported, use it; otherwise give a precise manual handoff. Record required inputs and gaps rather than claim a page was built. Use the read-back checklist in [HubSpot access and verification](../../../integrations/hubspot/access-and-verification.md).
 
 Publishing follows AGENTS.md and existing task authorization. Never imply a draft is live.
 
 ## Mistakes to avoid
 
 - Base64 images or fonts inside the module.
+- Moving a local file into HubSpot by typing or pasting its contents into a browser. Upload it with `hs filemanager upload`.
 - Appending to the Custom HTML source instead of replacing it.
 - Editing global header or footer resources from a single page.
 - Hiding the legal footer without its approved replacement in place.
