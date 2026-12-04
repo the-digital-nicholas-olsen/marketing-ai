@@ -26,7 +26,7 @@ The devices brought to every show are standard. Copy the last show's list and as
 Usually staffed by back office (asked for at E4). Training covers:
 
 1. OneTap check-in on their phone.
-2. The self-registration QR code (reuse the last show's template) for walk-ups.
+2. The self-registration OneTap QR sign for walk-ups (the same sign at every show).
 3. The handheld Bluetooth badge printers: each printer pairs with a staff phone; staff type the name into the printer app and stick the label on a blank badge.
 4. A test print on site before doors open.
 
