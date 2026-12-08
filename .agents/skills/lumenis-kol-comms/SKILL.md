@@ -14,7 +14,7 @@ KOLs hear from several people on our team over two months. This skill keeps thos
 
 - **Campaign type and step.** The Smartsheet row says which message is due (its Step ID matches a template below) and who sends it.
 - **The campaign's rows in the live sprint plan:** KOL name, host (if any), date, title, links and PO number come from Key Info cells. Never fill a bracket from a past campaign.
-- **Template set:** [webinar emails](references/webinar-emails.md), [Accelerate emails](references/accelerate-emails.md) or [tradeshow emails](references/tradeshow-emails.md). Other campaign types add their own reference file here. Accelerate presenter briefings (sessions, decks, schedule) stay with [lumenis-accelerate-kbyg-emails](../lumenis-accelerate-kbyg-emails/SKILL.md).
+- **Template set:** [webinar emails](references/webinar-emails.md), [Accelerate emails](references/accelerate-emails.md), [tradeshow emails](references/tradeshow-emails.md) or [rep event emails](references/rep-event-emails.md). Other campaign types add their own reference file here. Accelerate presenter briefings (sessions, decks, schedule) stay with [lumenis-accelerate-kbyg-emails](../lumenis-accelerate-kbyg-emails/SKILL.md).
 
 ## Procedure
 
