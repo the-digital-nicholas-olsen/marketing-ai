@@ -12,7 +12,7 @@ Where each bracket comes from:
 - **[event name]:** the name the KOLs and attendees saw (flyer, registration page, KBYG email), for example "Accelerate Miami 2026" or the webinar's title. It can differ from the sprint plan's project name; for example, a "Clinical Day" in Smartsheet may have been promoted under another name. If the names disagree, ask the sender which one to use.
 - **[Last name]:** the KOL list in the event's Key Info (the Project row, or the KOL step such as K2). Always "Dr. [Last name]".
 - **[amount]:** the Valuation Price on the KOL's row in the division's PR tracking sheet (for Vision: *<year> - VIS PR Tracking*; the Header Text names the KOL and event). For an Accelerate this is honorarium plus T&E. Check it against the honorarium in Key Info; if they disagree, stop and ask. If Key Info has no amount, say the check couldn't be made.
-- **[PO number]:** the PO# on the KOL's row in the PR tracking sheet (for a webinar, also in K8 Key Info).
+- **[PO number]:** the PO# on the KOL's row in the PR tracking sheet.
 - **Payments contact:** always Derek, who processes KOL payments. Cc him on every invoice request.
 
 | Event type | Step | Timing | Sender |

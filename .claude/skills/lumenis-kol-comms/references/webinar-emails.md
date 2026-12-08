@@ -154,7 +154,7 @@ Ted
 
 ## P6 Invoice request
 
-Use the [thank-you and invoice request](thank-you-invoice-request.md) that every event type shares, cc'ing Derek. [event name] is the webinar's title. The prefilled invoice form's description is "Lumenis webinar, [date]", and its PO number is in K8 Key Info. If the PO isn't issued yet, follow that template's note: drop the PO sentence rather than holding the email.
+Use the [thank-you and invoice request](thank-you-invoice-request.md) that every event type shares, cc'ing Derek. [event name] is the webinar's title. The prefilled invoice form's description is "Lumenis webinar, [date]", and its PO number is on the KOL's row in the PR tracking sheet. If the PO isn't issued yet, follow that template's note: drop the PO sentence rather than holding the email.
 
 ## P5 Handwritten note
 
