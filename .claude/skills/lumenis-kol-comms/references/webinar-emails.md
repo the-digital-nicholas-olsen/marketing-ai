@@ -165,7 +165,7 @@ Thank you for leading our webinar on [topic] on [date]. To process your [honorar
 Thank you again,
 Kaelyn
 
-*Notes:* attach the prefilled invoice form from finance (Derek), with our side filled in: [honorarium], PO number from K8 Key Info, and "Lumenis webinar, [date]" as the description. It already asks the KOL for everything else, so the email doesn't list it. [honorarium] is always a bracket, never a typed amount, and must match the approved requisition; a missing PO blocks this message. This is the same form used for trade show speakers.
+*Notes:* attach the prefilled invoice form from finance (Derek), with our side filled in: [honorarium], PO number from the KOL's row in the PR tracking sheet, and "Lumenis webinar, [date]" as the description. It already asks the KOL for everything else, so the email doesn't list it. [honorarium] is always a bracket, never a typed amount, and must match the approved requisition. A missing PO doesn't block this message: if the PO isn't issued yet, leave the PO number off and note on the sprint plan row that Derek still needs it. This is the same form used for trade show speakers.
 
 ## P5 Handwritten note
 
