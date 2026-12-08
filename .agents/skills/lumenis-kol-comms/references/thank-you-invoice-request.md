@@ -17,7 +17,7 @@ Where each bracket comes from:
 
 | Event type | Step | Timing | Sender |
 |---|---|---|---|
-| Webinar | P6 | T+3 | Kaelyn |
+| Webinar | P6 | T+1 | Kaelyn |
 | Tradeshow | P7 | T+3 | Kaelyn |
 | Accelerate | P3 | T+3 | Kaelyn |
 | Rep event | none | The first business day or two after the event | Kaelyn |
