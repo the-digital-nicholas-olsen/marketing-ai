@@ -39,19 +39,20 @@ One lane is one treatment chair. A show has one, two or three lanes, and Kaelyn 
 Treatments are booked in **20-minute slots**, so every block starts and ends on :00, :20 or :40.
 
 - **First block of the day:** starts when the exhibit hall opens. If the hall opens at :30, start at :40. If it opens at any other time that isn't :00, :20 or :40, ask Kaelyn.
-- **Tier 2 and Tier 3:** blocks of at most 2 hours, with a 1-hour break between blocks. Clinical trainers are usually the only ones treating and need the break, so a block never runs longer than 2 hours. The last block of the day can be shorter so it ends when the hall closes.
-- **Tier 1:** several clinical trainers and KOLs share the treating, so there's no break: 2-hour blocks run back to back until the hall closes. The last block of the day can be shorter.
+- **Last treatment of the day:** ends 20 minutes before the exhibit hall closes, at every tier (hall closes at 5:00, treatments end at 4:40). The last block can be shorter to fit.
+- **Tier 2 and Tier 3:** blocks of at most 2 hours, with a 1-hour break between blocks. Clinical trainers are usually the only ones treating and need the break, so a block never runs longer than 2 hours.
+- **Tier 1:** several clinical trainers and KOLs share the treating, so there's no break: 2-hour blocks run back to back until 20 minutes before the hall closes.
 
 Fictional examples:
 
 | Tier | Hall hours | Treatment blocks |
 |---|---|---|
-| 2 or 3 | 9:30 AM–5:00 PM | 9:40–11:40, 12:40–2:40, 3:40–5:00 |
-| 2 or 3 | 12:00–5:00 PM | 12:00–2:00, 3:00–5:00 |
-| 1 | 9:30 AM–3:00 PM | 9:40–11:40, 11:40–1:40, 1:40–3:00 |
-| 1 | 3:00–6:00 PM | 3:00–5:00, 5:00–6:00 |
+| 2 or 3 | 9:30 AM–5:00 PM | 9:40–11:40, 12:40–2:40, 3:40–4:40 |
+| 2 or 3 | 12:00–5:00 PM | 12:00–2:00, 3:00–4:40 |
+| 1 | 9:30 AM–3:00 PM | 9:40–11:40, 11:40–1:40, 1:40–2:40 |
+| 1 | 3:00–6:00 PM | 3:00–5:00, 5:00–5:40 |
 
-Mistake: giving a Tier 2 or 3 show back-to-back blocks, or a block longer than 2 hours at any tier.
+Mistake: giving a Tier 2 or 3 show back-to-back blocks, a block longer than 2 hours at any tier, or treatments that run until the hall closes.
 
 ## E9 Lane plan (T-100 at Tier 1-2, T-75 at Tier 3)
 
