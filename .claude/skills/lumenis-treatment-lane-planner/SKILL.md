@@ -6,35 +6,63 @@ description: Plan a tradeshow booth's treatment capacity - how many lanes are op
 # Treatment lane planner
 
 Owner: Kaelyn, with Nicholas.
-Status: draft procedure, written 2026-11-03 from the Vision tradeshow planning session; not yet run. Review required.
+Status: draft procedure, written 2026-11-03 from the Vision tradeshow planning session. Lane, device and block rules added 2026-12-08 from Kaelyn, checked against the 2027 iDoc, SECO, ASCRS, Vision Expo and Vision Source Exchange agendas. Review required.
 
 ## Inputs
 
 - Show hours per day (exhibitor portal), and the booth layout and lane count: B2 at Tier 1, B3 at Tier 2. Tier 3 is one lane at a table.
+- From Kaelyn, per show: how many lanes (1, 2 or 3) and which devices are offered. If either is missing, ask; don't assume.
 - Clinical trainers attending, and how long each is willing to treat per day. At Tier 1-2 the lane plan (T-100) comes before attendance is confirmed (E1, T-75), so plan with the clinical trainers expected and update the plan when E1 confirms them. At Tier 3, E9 waits for E1.
 - The show's tier and type (R1): optometry or ophthalmology.
 
 ## Tier 2 and Tier 3 shows: KOLs don't treat
 
-At Tier 2 (small) and Tier 3 (tabletop) shows, KOLs are only at the booth or table to talk with customers (Meet the Expert). Only clinical trainers do treatments, and they cover each other's breaks; sales reps never treat. So for these tiers:
+At Tier 2 (small) and Tier 3 (tabletop) shows, KOLs are only at the booth or table to talk with customers (Meet the Expert). Only clinical trainers do treatments, and they are usually the only ones treating; sales reps never treat. So for these tiers:
 
-- Skip steps 4 and 5 below. Size the lanes to what clinical can cover; with one trainer, the lane closes during breaks. Don't plan KOL treatment hours.
+- Skip steps 4 and 5 below. Every lane runs 2-hour blocks with a 1-hour break between them (see [Treatment blocks](#treatment-blocks)). Don't plan KOL treatment hours.
 - At Tier 3, if no clinical trainer attends, there are no treatments: tell EJ so the Calendly schedule (D9) and sign-up QR (L3) are skipped.
 - Plan **KOL booth hours** instead: 1-2 hour blocks around peak traffic, recorded in E9 Key Info as "KOL booth hours" (Tier 3: "KOL table hours").
 - Marketing usually isn't on site, so the schedule (E7) names the booth captain or attending rep as the KOLs' on-site contact.
 
 Steps 4 and 5 apply to Tier 1 shows only.
 
+## Lanes and devices
+
+One lane is one treatment chair. A show has one, two or three lanes, and Kaelyn says how many. The devices offered are set per show too:
+
+- One lane, one device: only that device is offered at the show.
+- One lane, two devices: the attendee picks which device they get in that chair.
+- Two or three lanes: one device per lane, as Kaelyn assigns them.
+
+## Treatment blocks
+
+Treatments are booked in **20-minute slots**, so every block starts and ends on :00, :20 or :40.
+
+- **First block of the day:** starts when the exhibit hall opens. If the hall opens at :30, start at :40. If it opens at any other time that isn't :00, :20 or :40, ask Kaelyn.
+- **Tier 2 and Tier 3:** blocks of at most 2 hours, with a 1-hour break between blocks. Clinical trainers are usually the only ones treating and need the break, so a block never runs longer than 2 hours. The last block of the day can be shorter so it ends when the hall closes.
+- **Tier 1:** several clinical trainers and KOLs share the treating, so there's no break: 2-hour blocks run back to back until the hall closes. The last block of the day can be shorter.
+
+Fictional examples:
+
+| Tier | Hall hours | Treatment blocks |
+|---|---|---|
+| 2 or 3 | 9:30 AM–5:00 PM | 9:40–11:40, 12:40–2:40, 3:40–5:00 |
+| 2 or 3 | 12:00–5:00 PM | 12:00–2:00, 3:00–5:00 |
+| 1 | 9:30 AM–3:00 PM | 9:40–11:40, 11:40–1:40, 1:40–3:00 |
+| 1 | 3:00–6:00 PM | 3:00–5:00, 5:00–6:00 |
+
+Mistake: giving a Tier 2 or 3 show back-to-back blocks, or a block longer than 2 hours at any tier.
+
 ## E9 Lane plan (T-100 at Tier 1-2, T-75 at Tier 3)
 
-1. **Lanes.** With sales and clinical, decide how many lanes are open at once (usually 1-3).
-2. **Hours needed** = open lanes x show hours, per day.
+1. **Lanes.** Use the lane count and devices Kaelyn gave (see [Lanes and devices](#lanes-and-devices)).
+2. **Hours needed** = open lanes x treatment hours, per day, with the blocks laid out as in [Treatment blocks](#treatment-blocks).
 3. **Clinical coverage.** Hours each trainer treats per day, minus breaks. Clinical can't treat all day. Sales reps never treat, at any tier.
 4. **(Tier 1 only) KOL hours to fill** = hours needed - clinical coverage. Only LIFT-trained KOLs. No IPL at shows: it needs an enclosed space.
 5. **(Tier 1 only) KOL role.** Decide per show and write it in Key Info:
    - **Treat:** multi-lane optometry shows (Vision Expo, Vision Source Exchange), where trainers tire and KOLs can fire the device.
    - **Talk:** ophthalmology shows (AAO), where KOLs cost about $1,000/hour and don't treat in their own practices. Clinical treats; KOLs talk with customers, prospects and leadership (Hannah's recommendation).
-6. **Block length** follows the gap: up to 4-hour blocks at Vision Expo or Vision Source Exchange (Tier 1). At Tier 2/3 shows, KOL booth blocks are 1-2 hours.
+6. **Block length.** Treatment blocks are at most 2 hours at every tier, including KOL treatment blocks at Tier 1. At Tier 2/3 shows, KOL booth blocks (talking, not treating) are 1-2 hours.
 
 Output: one table per day (time slots x lanes, clinical or "KOL needed"), saved to the project folder; totals in E9 Key Info.
 
@@ -46,7 +74,7 @@ Build it from the E9 grid before the KOL invites go out (K2), so each invite off
 
 Owner: EJ. At Tier 1 and Tier 2, build it from the E9 lane plan in the show notes, not from E7, because the landing page form redirects to it from T-35. Tier 3 has no landing page: build one column from the E7 schedule.
 
-1. One bookable calendar per lane (or one event with as many slots per time as there are lanes), covering show hours only, with breaks blocked. Slots follow the clinical treatment hours, not KOL hours.
+1. One bookable calendar per lane (or one event with as many slots per time as there are lanes), with 20-minute slots inside the treatment blocks only; breaks between blocks are blocked. Slots follow the clinical treatment hours, not KOL hours.
 2. Required fields: name, email, practice, city and state, so on-site and pre-show bookings both come through complete.
 3. Test: book and cancel one slot; record the link in Key Info.
 4. On site, attendees book themselves from Calendly QR codes in stanchions at the booth (L3); no calendar exports are needed. Keep Calendly signed in and live through the show.
@@ -55,7 +83,7 @@ Owner: EJ. At Tier 1 and Tier 2, build it from the E9 lane plan in the show note
 
 Tier 1: two lanes, 8 hours a day for 2 days = 32 hours. Two trainers treat 6 hours a day each = 24 hours. KOL hours to fill = 8, offered as four 2-hour blocks.
 
-Tier 2/3: a one-lane show, 8 hours a day for 2 days. Two clinical trainers alternate so the lane is always covered (with one trainer, the lane closes during their breaks). KOLs are booked for two 2-hour booth blocks a day at peak traffic, to talk with customers.
+Tier 2/3: a one-lane show, 8 hours a day for 2 days. The lane runs 2-hour blocks with a 1-hour break between them. KOLs are booked for two 2-hour booth blocks a day at peak traffic, to talk with customers.
 
 ## Boundaries
 
