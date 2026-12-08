@@ -23,7 +23,7 @@ A content-hub request that selects Mimeo authorizes uploading the file and build
 
 ## Mimeo mapping at a glance
 
-| Content type | Print spec row | My Library folder | Marketplaces |
+| Content type | Print spec row | My Library folder (built document) | Marketplaces |
 |---|---|---|---|
 | Brochure (bound) | Brochure | `<Product line>/Brochures & Sell Sheets` | B2C: Customer + Employee; B2B: Employee |
 | Trifold brochure | Trifold Brochure | `<Product line>/Brochures & Sell Sheets` | B2C: Customer + Employee; B2B: Employee |
@@ -32,6 +32,8 @@ A content-hub request that selects Mimeo authorizes uploading the file and build
 | Equipment sales quote | Quote | `Quotes/US` or `Quotes/Canada` | **None. Quotes never go to any marketplace.** |
 | Form or consent | Ask (no spec row yet) | `<Product line>/Forms & Consents` | Ask |
 | Kit | Not built here | `<Product line>/Kits` | Ask |
+
+The folder column is where the **built document** is saved. The uploaded **print file** always goes in the top-level `Print Files` folder in My Library, which holds print files only (no subfolders).
 
 `<Product line>` is the product's existing library folder, such as `Dry Eye - OptiLight & OptiPLUS` or `OptiLIFT`. Company-wide pieces go in `General & Corporate`. Confirm the folder exists today before uploading. Marketplace categories follow the same product grouping.
 
@@ -55,10 +57,10 @@ A two-page letter PDF is a one-pager with two sides, not a mismatch: build it as
 ## 2. Upload and build in My Library
 
 1. **Check for an existing copy first.** Search the Content Library Catalog, the Mimeo Library sheet and Mimeo (My Library, then Folders Shared To Me) for the control ID and title. If the same revision is already built, reuse it and go to step 3. Never upload a duplicate.
-2. **Upload** the print-ready PDF (never the digital version) to the product folder's file-type subfolder, such as `<Product line>/Brochures & Sell Sheets` ([current structure](../../../../guides/mimeo-library-and-portal-cleanup.md#the-structure-we-landed-on)). Select that folder, then click **Upload**. Inspect today's folders; don't create new ones. Attaching a local file needs a browser that can upload files: Claude in Chrome can, but the Claude desktop app's built-in browser can't, so there the person attaches the file and the agent carries on once the upload shows **Upload Complete**.
+2. **Upload** the print-ready PDF (never the digital version) to the `Print Files` folder in My Library. Select that folder, then click **Upload**. The built document goes in the product folder's file-type subfolder (step 5). Inspect today's folders; don't create new ones. If the print file lands somewhere else, select it, click **Move/Copy**, choose `Print Files` and click **Move** (print files can be moved but not copied). Attaching a local file needs a browser that can upload files: Claude in Chrome can, but the Claude desktop app's built-in browser can't, so there the person attaches the file and the agent carries on once the upload shows **Upload Complete**.
 3. **Build the document** from the uploaded print file with **Create a Document Now** (Build A Document). Set every field from the spec row: document type, color, paper stock, single- or double-sided, bleed, binding and fold, and ship folded. Enter the codes in Special Instructions exactly as the sheet lists them, and also select any matching option the build screen offers, such as full bleed. A Single Sheet (Letter) row is the product **Flyers & Sell Sheets › Data Sheet or Flyer**. On that screen (2026-12-08) Paper Stock and **Print To Edge** are the settings to change. A two-page PDF prints front and back on one sheet automatically. There is no Special Instructions field on this screen; the "Print to edge (bleed)" instruction is met by Print To Edge **Enabled**.
 4. **Name it** with the content-hub [file name pattern](adding-content.md#file-names), without the extension: `<Product> <Piece> <Audience or market> <Control ID> Rev <X>`. Quotes use the quote name pattern in [Add to Mimeo](adding-content.md#add-to-mimeo). The name is set on the save screen (**Save As**), not in the builder's title bar, which keeps the uploaded file's name.
-5. **Save** the new document. On the save screen choose **Save To** (the same `<Product line>/Brochures & Sell Sheets` folder), **Save As** (the name) and a one-line **Description**. (The ordering guide's "never save from the editor" protects existing items; a new build has to be saved.) Reopen it, check every setting against the spec row, and leave with **Cancel**.
+5. **Save** the new document. On the save screen choose **Save To** (the product folder's file-type subfolder from the [mapping table](#mimeo-mapping-at-a-glance), such as `<Product line>/Brochures & Sell Sheets`; see the [current structure](../../../../guides/mimeo-library-and-portal-cleanup.md#the-structure-we-landed-on)), **Save As** (the name) and a one-line **Description**. (The ordering guide's "never save from the editor" protects existing items; a new build has to be saved.) Reopen it, check every setting against the spec row, and leave with **Cancel**.
 6. Copy the library item's link for the catalog: the item's link in the library list, `…/Builders/OpenStoreItemDocument.aspx?StoreItemId=<id>&section=library`. Keep the `StoreItemId` for step 4.
 
 ## 3. Choose the marketplaces
@@ -118,16 +120,17 @@ Good: "The specs sheet has no Poster row, so I uploaded the file but didn't buil
 
 Good: "Two-page B2B comparison one-pager: built from the print PDF only as a One Sheet, double-sided, 100 lb Glossy, Print To Edge on. Published to the Lumenis Employee Print Portal under OptiLIFT by opening the publish page directly. Active and read back; the category link and item name are on the catalog row."
 
-Avoid: publishing a B2B sales brochure to the Customer Marketplace, adding a quote to either marketplace, reusing the Brochure specs for a piece whose asset type isn't in the sheet, uploading the digital PDF to Mimeo, or asking the person to click Publish.
+Avoid: publishing a B2B sales brochure to the Customer Marketplace, adding a quote to either marketplace, reusing the Brochure specs for a piece whose asset type isn't in the sheet, uploading the digital PDF to Mimeo, leaving the print file in a product folder instead of `Print Files`, or asking the person to click Publish.
 
 ## Sources and open items
 
-Sources: the **Print Specs by Asset Type** sheet (Vision Marketing Events > Print Planner), read 2026-12-02; Mimeo's *Marketplace Administrator's Guide* and *Marketplace Publisher's Guide* v5.3 with the approval workflow addendum (a customer-supplied PDF, not stored here); Kaelyn Gray's audience rule for the two marketplaces; the October 2026 library and portal cleanup; Kaelyn Gray's print-only and two-page one-pager rules and her decision that the agent publishes without the person clicking (2026-12-08); and the end-to-end run on 2026-12-08, which observed the Data Sheet or Flyer build screen, the save screen, the direct publish page and the storefront settings.
+Sources: the **Print Specs by Asset Type** sheet (Vision Marketing Events > Print Planner), read 2026-12-02; Mimeo's *Marketplace Administrator's Guide* and *Marketplace Publisher's Guide* v5.3 with the approval workflow addendum (a customer-supplied PDF, not stored here); Kaelyn Gray's audience rule for the two marketplaces; the October 2026 library and portal cleanup; Kaelyn Gray's print-only, Print Files folder and two-page one-pager rules and her decision that the agent publishes without the person clicking (2026-12-08); and the end-to-end run on 2026-12-08, which observed the Data Sheet or Flyer build screen, the save screen, the direct publish page and the storefront settings.
 
 Open items:
 
 - Where the LUM-D and MIM-D finishing codes go on today's Build A Document screen hasn't been confirmed; Special Instructions is the assumption. The Data Sheet or Flyer screen has no such field.
 - The sheet had a Raffle Certificate row on 2026-11-09 that was gone by 2026-12-02. Confirm whether it should come back.
 - Trifold Brochure (double-sided) was inferred from its impression count when the sheet was set up. Confirm it. One Sheet was confirmed 2026-12-08: 1 page single-sided, 2 pages double-sided.
+- Print files were moved into `Print Files` with Move/Copy on 2026-12-08; uploading straight into that folder and building from there hasn't been run yet. Whether quote print files also go there is unconfirmed.
 - The Publisher's Guide screens are older than the current Mimeo site and may have moved.
 - Run end to end once on the Employee Marketplace only. The Customer Marketplace publish, bound documents and Aesthetics are untested.
