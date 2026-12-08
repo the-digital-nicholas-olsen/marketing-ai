@@ -102,18 +102,7 @@ Ted
 
 ## P7 Thank-you and invoice
 
-**Subject:** Thank you for [show]
-
-Hi Dr. [Last name],
-
-Thank you for joining us at [show]. [One personal line about their time at the booth or their presentation.]
-
-To process your honorarium, please fill in and return the attached invoice.
-
-Best,
-Kaelyn
-
-*Notes:* attach the prefilled invoice (amount, PO number and description from the record) and cc finance as the record says. The amount must match the approved requisition and PO. A handwritten card follows (P8).
+Use the [thank-you and invoice request](thank-you-invoice-request.md) that every event type shares, cc'ing Derek. [event name] is the show's name. A handwritten card follows (P8).
 
 ## P8a Request for custom card notes
 
