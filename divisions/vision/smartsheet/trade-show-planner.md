@@ -1,11 +1,11 @@
 # Trade show planner from a template
 
 - Division: US Vision Marketing only. Do not apply this procedure to Aesthetics or Hospital.
-- Scope: creating the planner folder for a trade show. Filling in show details is out of scope.
+- Scope: creating the planner folder for a trade show and filling in the event dates on its Fast Facts sheet. Filling in any other show details is out of scope.
 - System: Smartsheet, in the Vision Marketing Events workspace. Sheet links and IDs remain in the internal work system.
 - Subject owner: Kaelyn Gray; maintainer: @the-digital-nicholas-olsen.
 - Status: draft for review.
-- Source and review: Kaelyn Gray's working procedure, submitted 2026-10-30. Revalidate folder and template names before operational use.
+- Source and review: Kaelyn Gray's working procedure, submitted 2026-10-30. Template folder names and the event dates step updated 2026-12-09 (see Sources). Revalidate folder and template names before operational use.
 
 ## Use this when
 
@@ -19,14 +19,14 @@ Someone asks to make a planner for a show. Look the show up on the event schedul
 
 1. **The duplicate must match the template layout exactly.** Notification, sharing and linked-data safety overrides blindly preserving live recipients or external links. Every sheet, column, row, spacing, bold, italic, underline, color, indent, hierarchy, formula, dropdown and column width must match the template. Nothing added, nothing removed, nothing reformatted.
 2. **Don't edit the template.** The template folder is read-only. Only the new copy gets created.
-3. **Fill nothing in.** Making a planner only creates the copy. Don't enter show details, add rows or add fields.
+3. **Fill in only the event dates.** After the copy is checked, enter the show's dates in **Fast Facts** (step 6). Don't enter any other show details, add rows or add fields.
 4. **If anything is unclear, stop and ask:** the show isn't on the schedule, it's listed twice, it has no tier, or a folder with that name already exists.
 
 ## 1. Find the show on the event schedule
 
 1. In Smartsheet, open the **Vision Marketing Events** workspace.
 2. Open the **event schedule** for the show's year.
-3. Find the show. Note the **tier** it's listed under, the **month** it starts and the **year** it happens.
+3. Find the show. Note the **tier** it's listed under, its **dates** (the `DATES` column), the **month** it starts and the **year** it happens.
 
 ## 2. Match the tier to a template
 
@@ -34,9 +34,9 @@ Someone asks to make a planner for a show. Look the show up on the event schedul
 |---|---|---|
 | **Tier 1** | Large trade show | **Large Trade Show Template** |
 | **Tier 2** | Small trade show | **Small Trade Show Template** |
-| **Tier 3** | Table top trade show | **Tabletop Trade Show Template** |
+| **Tier 3** | Table top trade show | **Tabletop Show Template** |
 
-The template folders are in **Vision Marketing Events > Event Templates**.
+The template folders are in **Vision Marketing Events > Templates**.
 
 ## 3. Name the new folder
 
@@ -69,10 +69,28 @@ Compare each copied sheet to its template sheet:
 
 If anything doesn't match, fix the copy (not the template) and say what was fixed.
 
-## 6. Report back
+## 6. Fill in the event dates
 
-Say which show, its tier, the template used, the new folder's name and location, and the sheets created. Mention anything that didn't copy perfectly.
+In the new folder's **Fast Facts** sheet, find the row whose `Field` is **Event Dates** and put the dates in its `Details` cell. Every template has this sheet and row.
+
+Write the dates as the schedule's `DATES` text followed by a comma and the year: `<Mon D-D>, <YYYY>`.
+
+Fictional example: the schedule lists **Jul 8-11** for a 2027 show, so `Details` becomes **Jul 8-11, 2027**.
+
+If the schedule's dates are `TBD` or blank, leave the cell empty and say so in the report. If the Fast Facts sheet or its Event Dates row is missing, don't add it: say so in the report.
+
+## 7. Report back
+
+Say which show, its tier, the template used, the new folder's name and location, the sheets created and the event dates entered. Mention anything that didn't copy perfectly.
 
 ## Notes
 
-**If it's not in the template, don't add it.** The Tabletop template has no Agenda sheet, so a Tabletop planner gets no Agenda. Don't copy sheets in from other templates, and don't ask about it.
+**If it's not in the template, don't add it.** The Tabletop template has only Fast Facts and Master Budget, so a Tabletop planner gets no Agenda or Shipping sheet. Don't copy sheets in from other templates, and don't ask about it.
+
+**Connector fallback, observed.** On 2026-12-09 a Tier 1 planner was made with the connector: `create_folder`, then `create_sheet` `from_template` with each template **sheet** ID and `include` = data, filters and forms (rules, rule recipients, cell links, attachments and discussions left out). Columns, rows and cell text matched the template. The connector can't show formatting, column widths, indents or Grid vs Table view, so check those in the browser or use Save as New.
+
+## Sources
+
+- Kaelyn Gray's working procedure, submitted 2026-10-30.
+- Template folder names read from the Vision Marketing Events workspace on 2026-12-09: the folder is **Templates**, holding **Large Trade Show Template**, **Small Trade Show Template** and **Tabletop Show Template**; the sheets in each were listed the same day.
+- Event dates step: Kaelyn Gray's instruction, 2026-12-09. Date format follows existing Fast Facts sheets (for example `Oct 9-12, 2026`); not every older sheet uses it.
