@@ -20,8 +20,8 @@ Eight messages, in send order. Step IDs match the Vision *TEMPLATE - Webinar* sh
 | C10 | Flyer approval | T-38 | Ted |
 | C21 | Deck review, walkthrough request, social promo ask | T-17 | Ted |
 | L5 | Thank-you | T-0 night | Ted |
-| P6 | Invoice request | T+3 | Kaelyn |
-| P5 | Handwritten note | T+3 | Kaelyn, via note service |
+| P6 | Invoice request | T+1 | Kaelyn |
+| P5 | Handwritten note | T+2 | Kaelyn, via note service |
 
 ## K4 Recruitment
 
@@ -167,4 +167,4 @@ About 60 words, to fit the card.
 > With thanks,
 > The Lumenis Vision team
 
-*Notes:* a template only; personalize the middle line for each KOL. Sign as the company, never with names. **Address:** the KOL's practice address from a web search first; check Salesforce only if they have several offices (it often holds duplicate contacts), and ask Ted or Nicholas if it's still unclear. **Expense:** code the note-service charge to marketing operations.
+*Notes:* a template only; personalize the middle line for each KOL. The middle line comes from step P5a: by T+1, Nicholas or Ted emails Kaelyn one short, specific thank-you per KOL (something the KOL did or said in the webinar). If it hasn't arrived, ask for it rather than writing a generic line. Sign as the company, never with names. **Address:** the KOL's practice address from a web search first; check Salesforce only if they have several offices (it often holds duplicate contacts), and ask Ted or Nicholas if it's still unclear. **Expense:** code the note-service charge to marketing operations.
