@@ -71,7 +71,7 @@ Resolve division, product, audience, learning objective and the action viewers s
 1. Ask each owner, in one message, what broke, what was slow and what they did by hand that an agent should have done.
 2. Read the webinar's rows: steps finished late, steps skipped, blockers in Notes.
 3. Propose fixes in two places: edits to *TEMPLATE - Webinar* (timing, owners, instructions) and pull requests to the agents in this repository, through [contribution review](../lumenis-contribution-review/SKILL.md).
-4. **Archive only when nothing is open.** Once the retro is done and the attribution check (P14) is saved, check every row. Each must be Complete, Dropped (with the reason in Notes), or handed to another active tracker with an owner and a link in Notes; an unpaid invoice (P11, P12) is the usual one left. While any row is still open, keep the webinar in the live sprint plan and list the open rows with their owners. Only then move the rows to the team's archive.
+4. **Archive only when nothing is open.** Once the retro is done and the attribution check (P14) is saved, check every row. Each must be Complete, Dropped (with the reason in Notes), or handed to another active tracker with an owner and a link in Notes; an unpaid invoice (P11) is the usual one left. While any row is still open, keep the webinar in the live sprint plan and list the open rows with their owners. Only then move the rows to the team's archive.
 
 ## Example: running it twice (fictional)
 
