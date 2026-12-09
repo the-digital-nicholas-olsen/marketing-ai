@@ -6,7 +6,7 @@ description: Update the Vision Sales and AES Sales org chart sheets in the Visio
 # Sales org chart update
 
 Owner: Vision Marketing (Kaelyn Gray).
-Status: draft procedure, written 2026-12-02 from one completed run (December 2026 chart). Review required.
+Status: draft procedure, written 2026-12-02 from one completed run (December 2026 chart); checks added 2026-12-09 after a recheck of that edition and a run on the next one. Review required.
 
 HR sends a new North America org chart PDF about once a month. Marketing keeps the two sales divisions in Smartsheet so other procedures can look up a rep's division, RSM and cost center: the [attendee lists](../lumenis-accelerate-attendee-lists/SKILL.md#division) division rule, the RSM Name picklist check in [Accelerate Smartsheet setup](../lumenis-accelerate-campaign/references/smartsheet.md) and the [flight approval check](../../../divisions/vision/smartsheet/accelerate-flight-approval-check.md).
 
@@ -31,7 +31,7 @@ Read each sheet with all columns and check it isn't sampled (rows returned = row
 
 ### 3. Compare, person by person
 
-Group by RSM and compare both ways:
+Group by RSM and compare both ways. Do this even when both sheet names already carry the PDF's date: the same edition can be shared again, and the sheets may hold earlier errors. Report "no changes" only after the full comparison.
 
 | Finding | Action |
 |---|---|
@@ -46,7 +46,7 @@ Rules:
 - **OPEN boxes get no row.** When a whole RSM seat is open, the reps under it show `OPEN (RSM <Region>)` in Reports To.
 - **Keep the sheet's spelling of names** when the PDF only shortens or misspells them (Mike/Michael, Matt/Matthew, Joe/Joseph, a dropped letter). The sheet's names carry earlier [email check](../../../divisions/vision/smartsheet/accelerate-flight-approval-check.md#verify-emails-after-every-org-chart-change) corrections, and the Email formula builds the address from Name. Note each mismatch in the report instead.
 - **Reports To uses the short name shown on the PDF** (for example `Sam Lee` even when that RSM's own row says `Samuel Lee`), as existing rows already do.
-- **Manager Cost Center** is the RSM's number from the PDF. RSM rows take the VP's cost center. Leave existing Notes as they are (Canadian cost center notes, "Not <other person>" notes).
+- **Manager Cost Center** is the RSM's number from the PDF. RSM rows take the VP's cost center. Write it as text, digits only. A value with a trailing `.0` (seen 2026-12-09 on three RSM rows) counts as different: update it to the plain number, because the `.0` breaks lookups and gets copied onto flight sheets. Leave existing Notes as they are (Canadian cost center notes, "Not <other person>" notes).
 - **Don't write to Email.** It's a column formula: `first.last@lumenis.com`, blank for OPEN. Addresses for new people are a guess until someone checks them.
 - A person whose name is on the other division's page has moved. Delete them from one sheet and add them to the other.
 
@@ -58,7 +58,7 @@ Deleted rows can't be restored, so first record each deleted row's full values (
 
 ### 5. Read back
 
-Filter each sheet to the changed names and to anyone whose Reports To changed. Confirm the values, that the Email formula filled for new rows, that deleted names are gone, and that the row count is the old count plus adds minus deletes. Check that no rep still reports to an RSM placeholder that has been filled.
+Filter each sheet to the changed names and to anyone whose Reports To changed. Confirm the values, that the Email formula filled for new rows, that deleted names are gone, and that the row count is the old count plus adds minus deletes. Check that no rep still reports to an RSM placeholder that has been filled, and that every Manager Cost Center you wrote reads back as a plain number with no `.0`.
 
 ### 6. Hand off the manual steps
 
