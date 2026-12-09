@@ -1,19 +1,21 @@
 # Consent QR signs (Vision and Aesthetics)
 
 Owner: Kaelyn (event logistics).
-Status: draft procedure, written 2026-10-30 for Vision and extended 2026-12-01 to Aesthetics and the masters replaced on 2026-11-18. Review required.
+Status: draft procedure, written 2026-10-30 for Vision and extended 2026-12-01 to Aesthetics and the masters replaced on 2026-11-18. Vision TriLIFT and OptiLIGHT masters added 2026-12-09. Review required.
 
-Use this to make an event's consent signs: the Vision (OptiLIFT) sign, the Aesthetics sign, or both. Each sign sends patients to that division's informed consent form for the event. The design is fixed. The QR code is the only thing that changes.
+Use this to make an event's consent signs: a Vision sign (OptiLIFT, TriLIFT or OptiLIGHT), the Aesthetics sign, or both. Each sign sends patients to that division's informed consent form for the event. The design is fixed. The QR code is the only thing that changes.
 
 Don't redesign a sign, rebuild it in another tool, or change the copy. Every version is made by filling the master PDF's QR placeholder with a script, so the fonts, spacing and sizes can't drift.
 
 ## Inputs
 
 - **The master PDFs,** in the `Consent Forms` folder of the `Lumenis Vision US MKT - Graphic Templates` OneDrive folder:
-  - Vision: `VIS Accelerate - Consent QR Sign.pdf`
+  - Vision, OptiLIFT: `VIS Accelerate - Consent QR Sign.pdf`
+  - Vision, TriLIFT: `VIS TriLIFT - Consent QR Sign.pdf`
+  - Vision, OptiLIGHT: `VIS OptiLIGHT - Consent QR Sign.pdf`
   - Aesthetics: `AES Accelerate - Consent QR Sign.pdf`
 
-  Both are [QR placeholder masters](qr-placeholder-masters.md): where the code goes, each shows a dashed box marked "PLACE QR CODE HERE". They stay outside Git because finished artwork doesn't belong in this repository. Always start from the master, never from a previous event's sign.
+  All are [QR placeholder masters](qr-placeholder-masters.md): where the code goes, each shows a dashed box marked "PLACE QR CODE HERE". They stay outside Git because finished artwork doesn't belong in this repository. Always start from the master, never from a previous event's sign.
 - **The new consent link for each division,** supplied by the team for that event. The form's title names the division and event, for example "VIS Accelerate Miami" or "AES Accelerate Miami". If a link is missing, stop for that division. Don't reuse the last event's link or guess one. If you're given links without being told which is which, open each one and read the form's title.
 - **Node.js, the npm `qrcode` and `mupdf` packages, [`fill-qr-placeholders.mjs`](qr-placeholder-masters.md#script) and [`make-phone-ready.mjs`](phone-ready-sign.md#script).**
 
@@ -23,6 +25,25 @@ Encode each link exactly as supplied. Don't add UTM tags or shorten it unless th
 
 The Vision sign has no event line, so the same sign works for an Accelerate and a trade show. Don't add "VISION ACCELERATE BY LUMENIS" back (Kaelyn, 2026-12-01). The Aesthetics master carries the eyebrow "AESTHETICS ACCELERATE BY LUMENIS". It's for an Accelerate only; for a trade show, ask Kaelyn before building it.
 
+## Vision product signs
+
+Vision has one consent master per device treated. Use the master for the device on that treatment line: OptiLIFT, TriLIFT (TriLIFT 2.0) or OptiLIGHT. If a show treats with more than one device, build one sign per device, each with the consent link clinical gave for it. If you're not sure which device a link is for, open it and read the form's title. If clinical gives one form for every device, ask Kaelyn which sign to use.
+
+The TriLIFT and OptiLIGHT masters are the OptiLIFT master with only the brand changed. Layout, fonts, copy and the QR block are the same. Each uses the logo and graphic from that product's [Treatment sign-up sign](qr-placeholder-masters.md#treatment-sign-up-signs):
+
+| | OptiLIFT | TriLIFT | OptiLIGHT |
+|---|---|---|---|
+| Logo | OptiLIFT by Lumenis | triLIFT 2.0 by Lumenis | OptiLIGHT by Lumenis |
+| Top-right graphic | Purple sun rays | Rose Gold inverted triangle | OptiLIGHT Blue rays from the top-right corner, clear of all text |
+| Headline second half | Purple | Ink, same as the first half (Rose Gold is too light for text on white) | OptiLIGHT Blue `#578FFF` |
+| Panel | White with a light border | Rose Gold `#FABCAD`, the QR on a white tile (left 69.75 pt, top 423 pt, 209.25 pt square) | White with a light border |
+| Step numbers, "Point your phone camera here" | Purple | Ink | OptiLIGHT Deep Blue `#2F63D6` (outline in `#578FFF`) |
+| "Scan to begin" button | Purple, white text | Black, white text | OptiLIGHT Blue, white text |
+| Footer name | OptiLIFT by Lumenis | TriLIFT 2.0 by Lumenis | OptiLIGHT by Lumenis |
+| Script label | Vision consent | Vision TriLIFT consent | Vision OptiLIGHT consent |
+
+All three Vision masters follow the Vision column of the locked specification below, and the Vision copy except the logo and footer name.
+
 ## Release checks
 
 The specification below describes the masters observed on 2026-12-01. Confirm current artwork clearance, brand approval and licensed embedded fonts before print release. No graphic shows a year, including the copyright line. Unresolved Trial-font licensing or an unapproved brand exception blocks release. Drafting can continue with those blockers reported.
@@ -31,7 +52,7 @@ The specification below describes the masters observed on 2026-12-01. Confirm cu
 
 Check any finished sign against these. All measurements are from the top-left corner of the page.
 
-| Item | Vision | Aesthetics |
+| Item | Vision (all three masters) | Aesthetics |
 |---|---|---|
 | Page | One page, US Letter portrait, 612 x 792 pt | Same |
 | QR code position | Left 90.12 pt, top 443.37 pt | Left 93.03 pt, top 382.53 pt |
@@ -51,7 +72,7 @@ The Vision sign's copy must stay exactly as follows:
 - Step 3: Sign and submit. Sign the form, then check in with your Lumenis provider.
 - Labels: Point your phone camera here. Scan to begin.
 - Legal: For internal event use only. Complete one form per person before any treatment. Tell your provider about any change in your health, and ask any questions before you sign.
-- Footer: OptiLIFT by Lumenis. © Lumenis. No year.
+- Footer: OptiLIFT by Lumenis. © Lumenis. No year. On the TriLIFT and OptiLIGHT masters the logo and footer name are that product's instead (see [Vision product signs](#vision-product-signs)).
 
 The Aesthetics sign's copy must stay exactly as follows:
 
@@ -71,10 +92,12 @@ This procedure can't change the copy. If the copy needs to change, stop and ask 
 ## Procedure
 
 1. **Set up once.** In an empty folder, save [`fill-qr-placeholders.mjs`](qr-placeholder-masters.md#script) and [`make-phone-ready.mjs`](phone-ready-sign.md#script), then run `npm install qrcode mupdf`. Copy the masters into the same folder.
-2. **Build each sign.** The script prints which master it was given: "Vision consent" or "Aesthetics consent".
+2. **Build each sign.** The script prints which master it was given: "Vision consent" (OptiLIFT), "Vision TriLIFT consent", "Vision OptiLIGHT consent" or "Aesthetics consent".
 
    ```bash
    node fill-qr-placeholders.mjs "VIS Accelerate - Consent QR Sign.pdf" "<city>-vis-consent-qr-sign.pdf" "<Vision consent link>"
+   node fill-qr-placeholders.mjs "VIS TriLIFT - Consent QR Sign.pdf" "<city>-vis-trilift-consent-qr-sign.pdf" "<TriLIFT consent link>"
+   node fill-qr-placeholders.mjs "VIS OptiLIGHT - Consent QR Sign.pdf" "<city>-vis-optilight-consent-qr-sign.pdf" "<OptiLIGHT consent link>"
    node fill-qr-placeholders.mjs "AES Accelerate - Consent QR Sign.pdf" "<city>-aes-consent-qr-sign.pdf" "<Aesthetics consent link>"
    ```
 
@@ -96,8 +119,8 @@ Use the shared [fill-qr-placeholders.mjs](qr-placeholder-masters.md#script). It 
 
 Good: a pair of signs where a 300 dpi comparison with each master shows changes only in the QR area, each QR decodes to its own division's link, and phone scans open the right forms.
 
-Mistake: swapping the two links, which puts the Vision form on the Aesthetics sign. Mistake: rebuilding a sign in Canva, InDesign or HTML to change the QR code. It may look the same, but sizes and fonts will shift. Mistake: pasting a QR image over the placeholder, which leaves the dashed box in the file underneath.
+Mistake: swapping the links, which puts the Vision form on the Aesthetics sign, or the OptiLIFT form on the TriLIFT sign. Mistake: rebuilding a sign in Canva, InDesign or HTML to change the QR code. It may look the same, but sizes and fonts will shift. Mistake: pasting a QR image over the placeholder, which leaves the dashed box in the file underneath.
 
 ## Source and review
 
-Source: the approved Vision master, reviewed 2026-10-30, and both masters as replaced in OneDrive on 2026-11-18. The 2026-11-18 Vision master dropped the "VISION ACCELERATE BY LUMENIS" eyebrow and the year in the footer, and both masters encode at error correction H. On 2026-12-01 Kaelyn confirmed both changes: the Vision sign serves Accelerates and trade shows, and no graphic shows a year. The same day, at her request, the Aesthetics master's three circles were moved down 8.25 pt so they no longer touch the "T" of CONSENT; a 300 dpi comparison showed nothing else changed and the QR block is unaffected. On 2026-12-01 the script built the Miami Vision and Aesthetics signs from these masters. Each was 33 x 33 modules (5.093 pt per module Vision, 4.882 pt Aesthetics), a 300 dpi comparison with its master differed only inside the QR area, and each decoded to its own form's link. Given a raffle or OneTap master, or no link, it stopped. Later on 2026-12-01 both masters' QR codes were replaced with placeholders and the signs moved to the [shared script](qr-placeholder-masters.md). Test signs built that day decoded to their test links and sat within 0.2 pt of the positions and sizes above, and a 300 dpi comparison with each master differed only inside the QR tile. Proposed subject reviewer: Kaelyn. The 3 pt module limit is proposed guidance, not a brand or vendor rule. GitHub approval isn't clinical or regulatory approval of the signs or the consent forms; clinical owns the forms.
+Source: the approved Vision master, reviewed 2026-10-30, and both masters as replaced in OneDrive on 2026-11-18. The 2026-11-18 Vision master dropped the "VISION ACCELERATE BY LUMENIS" eyebrow and the year in the footer, and both masters encode at error correction H. On 2026-12-01 Kaelyn confirmed both changes: the Vision sign serves Accelerates and trade shows, and no graphic shows a year. The same day, at her request, the Aesthetics master's three circles were moved down 8.25 pt so they no longer touch the "T" of CONSENT; a 300 dpi comparison showed nothing else changed and the QR block is unaffected. On 2026-12-01 the script built the Miami Vision and Aesthetics signs from these masters. Each was 33 x 33 modules (5.093 pt per module Vision, 4.882 pt Aesthetics), a 300 dpi comparison with its master differed only inside the QR area, and each decoded to its own form's link. Given a raffle or OneTap master, or no link, it stopped. Later on 2026-12-01 both masters' QR codes were replaced with placeholders and the signs moved to the [shared script](qr-placeholder-masters.md). Test signs built that day decoded to their test links and sat within 0.2 pt of the positions and sizes above, and a 300 dpi comparison with each master differed only inside the QR tile. On 2026-12-09, at Kaelyn's request, the TriLIFT and OptiLIGHT masters were made from the Vision master for trade-show use. Only the brand changed: logos and graphics were taken from the matching Treatments masters, colors follow the [OptiLIGHT system](../assets/design-system/optilight/guidance.md) and the [triLift 2.0 module](../assets/design-system/lumenis-aesthetics/products/trilift-2.0/product.md), and the footer name was set in ABC Arizona Sans. Each kept the placeholder record. Filled with a public test link, each gave 37 x 37 modules at 4.54 pt and decoded to its link, and with no link the script stopped. Brand approval of the two new masters is pending. Proposed subject reviewer: Kaelyn. The 3 pt module limit is proposed guidance, not a brand or vendor rule. GitHub approval isn't clinical or regulatory approval of the signs or the consent forms; clinical owns the forms.

@@ -12,6 +12,8 @@ This covers these masters in the `Lumenis Vision US MKT - Graphic Templates` One
 | `Accelerate - OneTap Registration QR Sign.pdf` | [OneTap registration QR sign](onetap-registration-qr-sign.md) | Registration |
 | `Accelerate - Raffle Waiver QR Sign - Current Customers.pdf` | [Accelerate raffle QR sign](accelerate-raffle-qr-sign.md) | Raffle waiver |
 | `Consent Forms/VIS Accelerate - Consent QR Sign.pdf` | [Consent QR signs](consent-qr-sign.md) | Vision consent |
+| `Consent Forms/VIS TriLIFT - Consent QR Sign.pdf` | [Consent QR signs](consent-qr-sign.md) | Vision TriLIFT consent |
+| `Consent Forms/VIS OptiLIGHT - Consent QR Sign.pdf` | [Consent QR signs](consent-qr-sign.md) | Vision OptiLIGHT consent |
 | `Consent Forms/AES Accelerate - Consent QR Sign.pdf` | [Consent QR signs](consent-qr-sign.md) | Aesthetics consent |
 | `Agendas/LMAES-Scan-for-Schedule-5x7-TableTentCard.pdf` | [Accelerate agenda table tent](accelerate-agenda-table-tent.md) | Aesthetics agenda, Eye Care agenda |
 | `Agendas/LMAES-Poster-Scan-for-Schedule-24x36-V2-OPT2-BLEED.pdf` | [Assets and flyers](../.agents/skills/lumenis-accelerate-campaign/references/assets-and-flyers.md) | Aesthetics agenda, Eye Care agenda |
@@ -26,7 +28,7 @@ Inside each master, the page records where each QR code goes, its error correcti
 
 The OneTap master also stores the blue OneTap icon from the approved sign. The script draws that sign's rounded, joined modules and puts the icon back in the center, as before. Every other master gets plain black square modules.
 
-The filled sign keeps nothing of the placeholder: no dashed box, no label, no icon copy and no record. Signs on US Letter (OneTap, raffle, both consent signs and the four Treatment signs) are then saved [phone-ready](phone-ready-sign.md). The agenda pieces are print files with bleed and stay vector.
+The filled sign keeps nothing of the placeholder: no dashed box, no label, no icon copy and no record. Signs on US Letter (OneTap, raffle, the four consent signs and the four Treatment signs) are then saved [phone-ready](phone-ready-sign.md). The agenda pieces are print files with bleed and stay vector.
 
 ## Setup
 
