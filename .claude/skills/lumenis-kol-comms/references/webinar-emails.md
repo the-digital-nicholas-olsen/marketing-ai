@@ -20,8 +20,8 @@ Eight messages, in send order. Step IDs match the Vision *TEMPLATE - Webinar* sh
 | C10 | Flyer approval | T-38 | Ted |
 | C21 | Deck review, walkthrough request, social promo ask | T-17 | Ted |
 | L5 | Thank-you | T-0 night | Ted |
-| P6 | Invoice request | T+3 | Kaelyn |
-| P5 | Handwritten note | T+3 | Kaelyn, via note service |
+| P6 | Invoice request | T+1 | Kaelyn |
+| P5 | Handwritten note | T+2 | Kaelyn, via note service |
 
 ## K4 Recruitment
 
@@ -154,18 +154,7 @@ Ted
 
 ## P6 Invoice request
 
-**Subject:** Your [honorarium] honorarium for the [month] Lumenis webinar
-
-Hi Dr. [Last name],
-
-**Attachment:** the prefilled invoice form
-
-Thank you for leading our webinar on [topic] on [date]. To process your [honorarium] honorarium, please fill in and return the attached invoice. A PDF reply to this email is perfect.
-
-Thank you again,
-Kaelyn
-
-*Notes:* attach the prefilled invoice form from finance (Derek), with our side filled in: [honorarium], PO number from the KOL's row in the PR tracking sheet, and "Lumenis webinar, [date]" as the description. It already asks the KOL for everything else, so the email doesn't list it. [honorarium] is always a bracket, never a typed amount, and must match the approved requisition. A missing PO doesn't block this message: if the PO isn't issued yet, leave the PO number off and note on the sprint plan row that Derek still needs it. This is the same form used for trade show speakers.
+Use the [thank-you and invoice request](thank-you-invoice-request.md) that every event type shares, cc'ing Derek. [event name] is the webinar's title. The prefilled invoice form's description is "Lumenis webinar, [date]", and its PO number is on the KOL's row in the PR tracking sheet. If the PO isn't issued yet, follow that template's note: drop the PO sentence rather than holding the email.
 
 ## P5 Handwritten note
 
@@ -178,4 +167,4 @@ About 60 words, to fit the card.
 > With thanks,
 > The Lumenis Vision team
 
-*Notes:* a template only; personalize the middle line for each KOL. Sign as the company, never with names. **Address:** the KOL's practice address from a web search first; check Salesforce only if they have several offices (it often holds duplicate contacts), and ask Ted or Nicholas if it's still unclear. **Expense:** code the note-service charge to marketing operations.
+*Notes:* a template only; personalize the middle line for each KOL. The middle line comes from step P5a: by T+1, Nicholas or Ted emails Kaelyn one short, specific thank-you per KOL (something the KOL did or said in the webinar). If it hasn't arrived, ask for it rather than writing a generic line. Sign as the company, never with names. **Address:** the KOL's practice address from a web search first; check Salesforce only if they have several offices (it often holds duplicate contacts), and ask Ted or Nicholas if it's still unclear. **Expense:** code the note-service charge to marketing operations.

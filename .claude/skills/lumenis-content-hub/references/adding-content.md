@@ -51,14 +51,16 @@ Rules:
 
 An AI assistant can do this in a browser session the person is already signed in to. It must not create, move or delete folders, overwrite an existing file, or upload anything the person did not give it.
 
+If the person's computer syncs the library through a OneDrive shortcut to its folders, copying the file into the synced `<Division>/<Product>/<Folder>` folder is an accepted upload, and it needs no browser file picker. Check that no file of that name is already there, copy without overwriting, and compare checksums. The SharePoint link follows the library path. Record it as not yet opened until someone opens it in a browser.
+
 ## Add to Mimeo
 
 Follow [Build and publish in Mimeo](mimeo-publishing.md) for every print piece. In short:
 
-1. Look up the piece's asset type in the **Print Specs by Asset Type** sheet (Vision Marketing Events > Print Planner). Stop and ask if it has no row.
-2. In Mimeo **My Library**, upload the print file to the product's file-type folder and build the document to that spec. Equipment quotes go in `Quotes` (`US` or `Canada`).
+1. Look up the piece's asset type in the **Print Specs by Asset Type** sheet (Vision Marketing Events > Print Planner). Stop and ask if it has no row. A two-page letter PDF is a one-pager: One Sheet, double-sided.
+2. In Mimeo **My Library**, upload the print-ready PDF only (never the digital version) to the `Print Files` folder, build the document to that spec and save it in the product's file-type folder. Equipment quotes go in `Quotes` (`US` or `Canada`).
 3. Name quotes `<Product and configuration> <M.D.YY> (<deal number>)`, for example `OptiLIFT with Aesthetics 2.12.26 (123456789)` (fictional deal number), so the hub can read the date and deal reference.
-4. Publish to the marketplaces by audience: B2C pieces to the Customer and Employee Marketplaces, B2B pieces to the Employee Marketplace only. Quotes are never added to any marketplace.
+4. Publish to the marketplaces by audience: B2C pieces to the Customer and Employee Marketplaces, B2B pieces to the Employee Marketplace only. Quotes are never added to any marketplace. The agent publishes itself; it doesn't ask the person to click Publish ([how](mimeo-publishing.md#4-publish-and-configure-each-product)).
 5. Copy the library and marketplace links and log them.
 
 ## Verify selected platform copies
