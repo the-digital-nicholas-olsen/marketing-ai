@@ -154,18 +154,7 @@ Ted
 
 ## P6 Invoice request
 
-**Subject:** Your [honorarium] honorarium for the [month] Lumenis webinar
-
-Hi Dr. [Last name],
-
-**Attachment:** the prefilled invoice form
-
-Thank you for leading our webinar on [topic] on [date]. To process your [honorarium] honorarium, please fill in and return the attached invoice. A PDF reply to this email is perfect.
-
-Thank you again,
-Kaelyn
-
-*Notes:* attach the prefilled invoice form from finance (Derek), with our side filled in: [honorarium], PO number from K8 Key Info, and "Lumenis webinar, [date]" as the description. It already asks the KOL for everything else, so the email doesn't list it. [honorarium] is always a bracket, never a typed amount, and must match the approved requisition; a missing PO blocks this message. This is the same form used for trade show speakers.
+Use the [thank-you and invoice request](thank-you-invoice-request.md) that every event type shares, cc'ing Derek. [event name] is the webinar's title. The prefilled invoice form's description is "Lumenis webinar, [date]", and its PO number is on the KOL's row in the PR tracking sheet. If the PO isn't issued yet, follow that template's note: drop the PO sentence rather than holding the email.
 
 ## P5 Handwritten note
 

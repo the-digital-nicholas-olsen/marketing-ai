@@ -93,15 +93,4 @@ Kaelyn
 
 ## P3 Thank-you and invoice request
 
-**Subject:** Thank you for Accelerate [city]
-
-Hi Dr. [Last name],
-
-Thank you for presenting at Accelerate [city]. [One personal line about their session.]
-
-To process your honorarium and travel expenses, please fill in and return the attached invoice form with your receipts.
-
-Best,
-Kaelyn
-
-*Notes:* attach the prefilled invoice form from finance (honorarium, PO number and description filled in from the record). The amount must match the approved requisition and PO; never type it from memory.
+Use the [thank-you and invoice request](thank-you-invoice-request.md) that every event type shares, cc'ing Derek. [event name] is the name in the KOL's KBYG email (for example "Accelerate Miami 2026"). [amount] is the PR's Valuation Price, which covers the honorarium plus [T&E].
