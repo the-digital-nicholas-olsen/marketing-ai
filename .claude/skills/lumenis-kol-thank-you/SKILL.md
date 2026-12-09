@@ -41,6 +41,7 @@ Addresses, messages and order records stay in Handwrytten and the work folder. N
    - Handwriting: Executive Adam (`hwAdam`) unless the user picks another.
    - Set `dateSend` to a date after the event ends. Handwrytten may move it to the next available date; report the date it actually used.
    - Check the result with `basket_list`. To take a card out, `basket_remove` needs the basket item ID (`basket.id`), not the order ID.
+   - To change a staged card (wording, font, date or address), remove it with `basket_remove` and add it again with `basket_add_order`; the connector can't edit a basket item in place. Run `basket_list` afterwards to confirm the basket holds only the corrected cards and no leftover originals. Changed text needs the sender's approval again before re-staging.
 5. **Stop at the approval gate.** Show the staged batch as a table with columns for KOL, address, message and cost, using Handwrytten's current card and postage prices. Include the batch total, actual send date and any KOLs held back with their blockers. Text approval alone does not authorize submitting the order. Stop here until the user reviews and explicitly approves in chat.
 6. **Send the approved batch.**
    - Check the account with `get_user` first: credits, and whether it's in test mode. Tell the user what test mode means before submitting.
