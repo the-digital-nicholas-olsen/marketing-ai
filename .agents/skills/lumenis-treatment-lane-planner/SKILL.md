@@ -20,7 +20,7 @@ Status: draft procedure, written 2026-11-03 from the Vision tradeshow planning s
 At Tier 2 (small) and Tier 3 (tabletop) shows, KOLs are only at the booth or table to talk with customers (Meet the Expert). One clinical trainer attends and does every treatment; sales reps never treat. When the lane isn't covered, the trainer is on a break. So for these tiers:
 
 - Skip steps 4 and 5 below. Every lane runs 2-hour blocks with a 1-hour break between them (see [Treatment blocks](#treatment-blocks)). Don't plan KOL treatment hours.
-- At Tier 3, if no clinical trainer attends, there are no treatments: tell EJ so the Calendly schedule (D9) and sign-up QR (L3) are skipped.
+- At Tier 3, if no clinical trainer attends, there are no treatments: tell EJ so the Calendly schedule (D9) and the consent + sign-up graphic (E7a) are skipped.
 - Plan **KOL booth hours** instead: 1-2 hour blocks around peak traffic, recorded in E9 Key Info as "KOL booth hours" (Tier 3: "KOL table hours").
 - Marketing usually isn't on site, so the schedule (E7) names the booth captain or attending rep as the KOLs' on-site contact.
 
@@ -78,7 +78,7 @@ Owner: EJ. At Tier 1 and Tier 2, build it from the E9 lane plan in the show note
 1. One bookable calendar per lane (or one event with as many slots per time as there are lanes), with 20-minute slots inside the treatment blocks only; breaks between blocks are blocked. Slots follow the clinical treatment hours, not KOL hours.
 2. Required fields: name, email, practice, city and state, so on-site and pre-show bookings both come through complete.
 3. Test: book and cancel one slot; record the link in Key Info.
-4. On site, attendees book themselves from Calendly QR codes in stanchions at the booth (L3); no calendar exports are needed. Keep Calendly signed in and live through the show.
+4. On site, attendees book themselves from Calendly QR codes in stanchions at the booth (L3; at Tier 3, the E7a sign on the table); no calendar exports are needed. Keep Calendly signed in and live through the show.
 
 ## Example (fictional)
 

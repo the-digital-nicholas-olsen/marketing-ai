@@ -16,7 +16,7 @@ Status: draft procedure, written 2026-11-03 from the Vision tradeshow planning s
 |---|---|---|---|
 | P1 | Booth badge scans | EJ | Lead retrieval export; logins are in the show notes in Smartsheet (B10) |
 | P2 | Dinner check-ins | Kaelyn to EJ | OneTap (L7) |
-| P5 | Booth treatments | EJ | Clinical's Jotform consent submissions; the form's marketing opt-in line (checked at L3 and L4) covers marketing email |
+| P5 | Booth treatments | EJ | Clinical's Jotform consent submissions; the form's marketing opt-in line (checked at L3, or E7a at Tier 3, and at L4) covers marketing email |
 | P1 | Tier 2 and Tier 3 shows | EJ | The show's post-show attendee list (Tier 3 also has the pre-show list, F8) |
 
 ## P3-P4 Upload (Monday after the show + 2)
