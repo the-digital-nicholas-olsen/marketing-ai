@@ -81,6 +81,9 @@ h2 { font-family: var(--font-display); font-weight: 600; font-size: 0.8rem; text
 .chip.ai { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
 .chip.wait { color: var(--wait); background: var(--wait-soft); border-color: transparent; }
 .chip.late { color: var(--late); background: var(--late-soft); border-color: transparent; }
+.statussel { font: 0.74rem var(--font-body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 1px 6px; cursor: pointer; max-width: 100%; }
+.statussel.wait { color: var(--wait); background: var(--wait-soft); border-color: transparent; }
+.statussel:disabled { cursor: progress; opacity: .6; }
 .note { font-size: 0.85rem; color: var(--muted); margin: 0; overflow-wrap: anywhere; }
 .claude { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 0.82rem; }
 .claude code { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); overflow-wrap: anywhere; }
@@ -420,6 +423,7 @@ footer a { color: var(--accent); }
     opts = opts || {};
     var tickable = canTick(r, who, opts);
     var row = el("div", "item" + (tickable ? " check" : ""));
+    row.setAttribute("data-row", r.id);
     if (tickable) {
       var tk = el("label", "tick"), cb = el("input"); cb.type = "checkbox";
       cb.setAttribute("aria-label", "Mark done in Smartsheet: " + r.task);
@@ -434,7 +438,8 @@ footer a { color: var(--accent); }
     if (opts.showProject) meta.appendChild(el("span", null, r.project));
     var co = r.owners.filter(function (o) { return o !== who; });
     if (co.length) meta.appendChild(el("span", null, "with " + co.join(", ")));
-    if (flagged(r)) meta.appendChild(el("span", "chip wait", r.status));
+    if (tickable) meta.appendChild(statusPicker(r));
+    else if (flagged(r)) meta.appendChild(el("span", "chip wait", r.status));
     if (r.aiMode === "AI executes") meta.appendChild(el("span", "chip ai", "Claude can do this"));
     else if (r.aiMode === "AI drafts, human approves") meta.appendChild(el("span", "chip ai", "Claude can draft"));
     else if (r.aiMode === "Human only") meta.appendChild(el("span", "chip", "Needs you"));
@@ -481,6 +486,44 @@ footer a { color: var(--accent); }
     f.appendChild(ta); f.appendChild(dl); f.appendChild(row);
     d.appendChild(f);
     return d;
+  }
+  // Status menu on the viewer's own steps (same rule as the tick box): writes Status only, with Undo.
+  // Complete stays the tick box, because it also ticks Done and sets Date Completed.
+  var PICK_STATUSES = ["Not Started", "In Progress", "Waiting on Someone", "Blocked", "Ready for Review", "Dropped"];
+  function statusPicker(r) {
+    var s = el("select", "statussel" + (flagged(r) ? " wait" : ""));
+    s.setAttribute("aria-label", "Status in Smartsheet: " + r.task);
+    s.title = "Change the status in Smartsheet";
+    (PICK_STATUSES.indexOf(r.status) < 0 ? [r.status].concat(PICK_STATUSES) : PICK_STATUSES).forEach(function (v) {
+      var o = el("option", null, v); o.value = v; if (v === r.status) o.selected = true; s.appendChild(o);
+    });
+    s.addEventListener("change", function () { setStatus(r, s.value, s); });
+    return s;
+  }
+  function setStatus(r, status, sel) {
+    var prev = r.status; if (status === prev) return;
+    sel.disabled = true; banner(null);
+    writeStatus(r.id, status).then(function () {
+      if (status === "Dropped") { state.done[r.id] = { prev: prev, on: TODAY, at: Date.now() }; save("brief.done", state.done); }
+      else r.status = status;
+      render();
+      showToast("Status set to " + status + ": " + r.task, function () { undoStatus(r, prev, status); });
+      if (status === "Blocked" || status === "Waiting on Someone") openNote(r);
+    }, function (err) { sel.value = prev; sel.disabled = false; writeError(err, "change the status"); });
+  }
+  function undoStatus(r, prev, status) {
+    writeStatus(r.id, prev).then(function () {
+      if (status === "Dropped") { delete state.done[r.id]; save("brief.done", state.done); }
+      r.status = prev; render();
+      showToast("Put back to " + prev + ": " + r.task, null);
+    }, function (err) { document.getElementById("toast").hidden = true; writeError(err, "undo"); });
+  }
+  // After Blocked or Waiting on Someone, open the step's Add note so the viewer can say who or what it's waiting on.
+  function openNote(r) {
+    var d = document.querySelector('.item[data-row="' + r.id + '"] details.addnote'); if (!d) return;
+    d.open = true;
+    var t = d.querySelector("textarea");
+    if (t) { t.placeholder = "Who or what is this waiting on? When should you check back?"; t.focus(); }
   }
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
 
@@ -685,6 +728,16 @@ footer a { color: var(--accent); }
       return res;
     });
   }
+  function writeStatus(rowId, status) {
+    return getCols().then(function (c) {
+      return sheetsCall("write", "update_rows", { sheet_id: +CONFIG.sheetId, rows: [{ id: +rowId, cells: [{ columnId: c["Status"], value: status }] }] }, { cache: false });
+    }).then(function (res) {
+      var p = res && res.payload;
+      if (p && p.failedItems && p.failedItems.length) throw { code: "tool_error", message: "Smartsheet didn't accept the change for this row." };
+      if (state.mcp.invalidate) state.mcp.invalidate("Smartsheet", "get_sheet_summary").catch(function () {});
+      return res;
+    });
+  }
   var NOTES_READ = null; // set once live data starts: the read of open rows that have a note
   function saveNote(r, who, text, newDue) {
     banner(null);
@@ -721,12 +774,12 @@ footer a { color: var(--accent); }
   }
   function writeError(err, verb) {
     var code = err && err.code;
-    if (code === "approval_required") banner("To " + verb + ", allow this page to update Smartsheet when claude.ai asks, then tick the box again.");
+    if (code === "approval_required") banner("To " + verb + ", allow this page to update Smartsheet when claude.ai asks, then try again.");
     else if (code === "not_in_manifest" || code === "blocked_by_policy") banner("This page isn't allowed to update Smartsheet for you. Mark the step done in Smartsheet or ask Claude.");
     else if (code === "needs_reauth") banner("Reconnect Smartsheet in claude.ai Settings → Connectors, then try again.");
     else if (code === "server_not_connected" || code === "selection_required") banner("Add the Smartsheet connector in claude.ai Settings → Connectors to " + verb + " from this page.");
     else if (code === "missing_columns") banner("The sheet is missing a column this page writes to (Status, Done, Date Completed, Notes / Blocker or Due Date), so nothing was changed.");
-    else if (code === "tool_error") banner("Smartsheet refused the change: " + ((err && err.message) || "no reason given") + ". Nothing was marked done.");
+    else if (code === "tool_error") banner("Smartsheet refused the change: " + ((err && err.message) || "no reason given") + ". Nothing was changed.");
     else banner("Smartsheet didn't confirm the change. Open the row to check it before trying again.");
   }
   function showToast(text, onUndo) {
