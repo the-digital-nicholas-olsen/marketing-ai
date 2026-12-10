@@ -8,7 +8,7 @@ Read the supplied file or existing intake row. Reuse known choices and ask only 
 
 - Source file/link, division, product, audience, language and market.
 - Control ID and revision from the document itself, and what it replaces, if anything.
-- Optional destinations: Modus, PartnerZone and Mimeo. Ask in one question when they are unspecified. A destination may require only finding and linking an existing copy; do not equate selection with permission to publish an unapproved file.
+- Optional destinations: Modus, PartnerZone and Mimeo. Modus takes the digital PDF only, never the print-ready version; Mimeo takes the print-ready PDF only. Ask in one question when they are unspecified. A destination may require only finding and linking an existing copy; do not equate selection with permission to publish an unapproved file.
 
 OneDrive and the content library are required for every processed piece. Work within the user's existing authorization; do not ask again for a platform choice or action already authorized. Confirm approval evidence needed for the selected audience before publication. Filing or cataloguing does not establish brand, legal or regulatory approval. Drafts belong in `6 Source Files` and must not enter customer-ready views.
 
@@ -67,7 +67,7 @@ Follow [Build and publish in Mimeo](mimeo-publishing.md) for every print piece. 
 
 For **PartnerZone and Modus**, use the connected tool or supported browser session and the user's existing login. If authentication is needed, let the user sign in. If the client has no browser/platform capability, record that specific blocker; a login in an inaccessible browser is not a completed check.
 
-Search by control ID, then title/product. Open candidates and inspect the actual document's revision, language, market and content. Listing names can be stale. Capture the exact file/detail link that resolves to the verified asset, not a search result or generic portal home. Confirm suitability for the intended audience; an employee account's visibility does not establish customer permissions.
+Search by control ID, then title/product. Open candidates and inspect the actual document's revision, language, market and content. Listing names can be stale. Capture the exact file/detail link that resolves to the verified asset, not a search result or generic portal home. Confirm suitability for the intended audience; an employee account's visibility does not establish customer permissions. In Modus, upload and keep only the digital version; if a print-ready copy is found there, record it in `Needs Review` for removal rather than linking it.
 
 - **Exact current copy exists:** reuse its link and record the platform placement.
 - **Only an older revision exists:** record it as an older placement with its own revision. Do not put its link on the new-revision row as if it delivers the new file.

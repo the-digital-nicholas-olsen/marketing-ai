@@ -9,7 +9,7 @@ Applies to the **Vision Content Repository Hub** Smartsheet workspace and the **
 | OneDrive / SharePoint, Sales & Success Assets library | Every finished file and its source files, organised as below | Everyone with site access |
 | Mimeo (print portal) | Print-ready documents, print files, warehouse stock and equipment sales quotes | Print ordering, sales quotes |
 | PartnerZone | Lumenis global portal for distributors and partners | Downloading global material |
-| Modus | Rep-facing app content | Sales reps |
+| Modus | Rep-facing app content; digital PDF only, never the print-ready version | Sales reps |
 
 ### OneDrive folder scheme
 
