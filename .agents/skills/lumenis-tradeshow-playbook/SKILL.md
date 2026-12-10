@@ -53,7 +53,8 @@ Each tier has its own template, and the tier is recorded in R1 Key Info. Sprint 
 | Lane plan set (E9) | Booth KOL invites (K2), treatment schedule (E7) | Tier 1: lanes, clinical hours and KOL hours to fill in Key Info. Tier 2/3: lanes, clinical treatment hours and breaks, and KOL booth or table hours in Key Info; no KOL treatment hours |
 | Show and treatment schedule built (E7) | Booth or table KOL invites (K2) | Every KOL block in the schedule has a day and time; KOL names go in as they confirm (K4) |
 | Lane plan in the show notes (E9; Tier 1-2) | Calendly schedule (D9), and so the booth demo form (D4) | Lanes and show hours in Key Info |
-| Treatment schedule shared (E7; Tier 3) | Calendly slots (D9) | EJ and Hannah have confirmed it |
+| Treatment schedule shared and details sent to EJ (E7; Tier 3) | Calendly slots (D9), consent + sign-up graphic (E7a) | EJ and Hannah have confirmed it |
+| Consent + sign-up graphic created (E7a; Tier 3, T-5) | Sending the QR file to the rep and clinical (L3) | Both QR codes scan from the proof; file in the project folder |
 | BU filming answer (K5; Tier 1) | Booth and dinner KOL invites (K2, N6) | Yes or no in Key Info; a yes adds the filming line to both invites |
 | Talk brief set (C24; Tier 1) | Presenter interview (C17) or reuse of an existing deck | Presenter, length, audience, topic and new-or-reused in Key Info |
 
@@ -87,7 +88,7 @@ At shows with Canadian attendees, make it an unticked checkbox instead: Canadian
 | B11-B12 booth monitors | [lumenis-booth-video-loop](../lumenis-booth-video-loop/SKILL.md) |
 | E9, D9 Calendly, E7 | [lumenis-treatment-lane-planner](../lumenis-treatment-lane-planner/SKILL.md) |
 | E1-E6 roster, rooms, badges, KBYG | [lumenis-tradeshow-staffing](../lumenis-tradeshow-staffing/SKILL.md) |
-| F2-F4, L3 print and QR signs | [lumenis-tradeshow-print-kit](../lumenis-tradeshow-print-kit/SKILL.md) |
+| F2-F4, E7a (Tier 3), L3 print and QR signs | [lumenis-tradeshow-print-kit](../lumenis-tradeshow-print-kit/SKILL.md) |
 | P1-P5, P16 (Tier 1) leads | [lumenis-tradeshow-leads](../lumenis-tradeshow-leads/SKILL.md) |
 | P15 floor tracker | [lumenis-tradeshow-deal-attribution](../lumenis-tradeshow-deal-attribution/SKILL.md) |
 

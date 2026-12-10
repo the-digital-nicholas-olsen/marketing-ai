@@ -69,7 +69,7 @@ Output: one table per day (time slots x lanes, clinical or "KOL needed"), saved 
 
 ## E7 Show and treatment schedule (T-80 at Tier 1-2, T-65 at Tier 3)
 
-Build it from the E9 grid before the KOL invites go out (K2), so each invite offers a real time slot. Add the treatment blocks to the show's `Agenda` sheet in the lane row format in [Smartsheet working tips](../../../divisions/vision/smartsheet/smartsheet-working-tips.md#agenda-sheets). Mark each KOL block as open, then add every other item: Meet the Experts, dinner (N6), education sessions, wet labs. Fill in each KOL's name as they confirm (K4), and avoid KOL overlap. Send to everyone attending; EJ and Hannah confirm it works for clinical. At Tier 3, the Calendly slots (D9) are built from this schedule.
+Build it from the E9 grid before the KOL invites go out (K2), so each invite offers a real time slot. Add the treatment blocks to the show's `Agenda` sheet in the lane row format in [Smartsheet working tips](../../../divisions/vision/smartsheet/smartsheet-working-tips.md#agenda-sheets). Mark each KOL block as open, then add every other item: Meet the Experts, dinner (N6), education sessions, wet labs. Fill in each KOL's name as they confirm (K4), and avoid KOL overlap. Send to everyone attending; EJ and Hannah confirm it works for clinical. At Tier 3, send the schedule details (show hours, clinical treatment hours and breaks, KOL table hours) to EJ, who builds the Calendly slots (D9) from it. The consent + sign-up graphic isn't part of E7: it's its own step (E7a, T-5) in [lumenis-tradeshow-print-kit](../lumenis-tradeshow-print-kit/SKILL.md).
 
 ## D9 Calendly schedule (T-50 at Tier 1-2, T-37 at Tier 3)
 
