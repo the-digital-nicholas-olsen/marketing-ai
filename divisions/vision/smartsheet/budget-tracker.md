@@ -5,7 +5,7 @@
 - Systems: Smartsheet, Vision Marketing Events workspace. FY26 lives in the 2026 Budget Dashboard folder and FY27 in the 2027 Budget Dashboard folder. Each folder holds the tracker sheet, its dashboard and the chart reports. Sheet links and IDs stay in the internal work system.
 - Subject owner: Kaelyn Gray; maintainer: @the-digital-nicholas-olsen.
 - Status: draft for review.
-- Source and review: built with the subject owner 2026-10-26 to 2026-11-02 (FY26 tracker and dashboard, then the FY27 copy). Layout observed 2026-11-02; revalidate column and report names before changing anything.
+- Source and review: built with the subject owner 2026-10-26 to 2026-11-02 (FY26 tracker and dashboard, then the FY27 copy). Layout observed 2026-11-02. FY27 tracker restructured to the FY27 AOP budget categories with the subject owner 2026-12-10. Revalidate column and report names before changing anything.
 
 ## Use this when
 
@@ -28,11 +28,43 @@ To add PRs, refresh PO numbers or sync actuals, use the procedures instead:
 
 The tracker is a hierarchy: a **Category** row, its **Budget Line** rows, and **PR** rows under each Budget Line.
 
-- **Budget Line codes** start with `VIS-` and a category tag, for example `VIS-TS-` for trade shows and `VIS-WB-` for webinars, numbered in event date order. FY27 uses the same codes as FY26.
-- Each category has a zero-budget **Unassigned** line (`VIS-<tag>-UN`) for PRs that belong to the category but no specific line. A separate "no budget line" line holds PRs whose category is unclear.
+- **Budget Line codes** start with `VIS-` and a category tag, numbered in event date order. The tag decides the row's Category:
+
+  | Tag | Category | Years |
+  |---|---|---|
+  | `WS` | Workshops | FY26, FY27 |
+  | `WB` | Webinars | FY26, FY27 |
+  | `NP` | Network Partners | FY27 |
+  | `IND` | Industry Initiatives | FY26, FY27 |
+  | `DE` | Third-Party Digital Events | FY27 |
+  | `TS` | Tradeshows | FY26, FY27 |
+  | `KOL` | KOL and Content | FY27 |
+  | `CJ` | Customer Journey | FY27 |
+  | `OS` | Outsourced Services | FY26, FY27 |
+
+  FY27 follows the categories on the FY27 AOP budget slide, so its codes differ from FY26. A line that moves category gets a new code; a line that stays keeps its number, so FY27 numbering has gaps where FY26 lines were cut.
+- Each category has a zero-budget **Unassigned** line (`VIS-<tag>-UN`) for PRs that belong to the category but no specific line. A separate "no budget line" line holds PRs whose category is unclear. Unassigned labels are typed text, not formulas.
 - **Budget Item** on Category and Budget Line rows is a cell formula that builds the chart label, such as `Example Expo · Q4 · $X budget` (quarter left out when the event spans the year). Find rows by Budget Line, not by name. A new Budget Line row gets the same formula.
 - **Notes** on a trade show's Budget Line row hold only a "Master Budget" hyperlink to that show's Master Budget. Lines without a Master Budget keep a short note. Long explanations don't go in the cell.
 - **Duplicate PRs:** delete the duplicate row, unless the subject owner has accepted it and asked to keep it for visibility. Those stay, keep counting in Committed and aren't flagged again.
+
+### Load a new budget into the tracker
+
+When an approved or revised budget arrives (for example the AOP budget file), the tracker's plan follows it:
+
+1. Map every budget line to a tracker Budget Line by name, and list lines that are new, renamed, moved to another category or cut. Ask the subject owner how to handle any category the tracker doesn't have yet, and what to do with cut lines.
+2. Type Q1 to Q4 Plan on each Budget Line, Category and total row. FY Plan follows by formula. Check that the categories add up to the total.
+3. Renamed lines: update the Budget Line dropdown option and every row that uses it (Budget Line and PR rows), and the name inside the Budget Item formula.
+4. Cut lines: delete a line only if it has no PR rows and the subject owner agrees. A cut line with PRs needs the subject owner's decision (keep at $0 so it shows over plan, or remove it with its PRs).
+5. Check every Budget Item label shows the new amount. A label that kept the old amount was overwritten with typed text; put the formula back.
+6. If a Master Budget's US Budget row is part of the change, update it in the same task (see the [finals close-out](trade-show-finals-close-out.md) for where Master Budgets live).
+
+### Add a category
+
+1. Add the tag to the **Category** column formula, which maps each `VIS-<tag>` to its category name.
+2. Add the Category row (Row Type `Category`, Budget Item formula `="<Name>" + " · $" + …` copied from another Category row) at the right place, then its Budget Line rows and an Unassigned line as children.
+3. Add the new codes to the Budget Line dropdown.
+4. The By Category chart picks up the new Category row by itself. Create a "Chart Data" report for the category (same columns as the other per-category reports, filtered to Row Type = Budget Line and Category = the new name), then add its chart as described under [Rebuild or add a chart](#rebuild-or-add-a-chart).
 
 ## Columns
 
@@ -57,7 +89,7 @@ The subject owner removed these. Don't add them back or reference them in formul
 
 ## Dashboard
 
-Each fiscal year's dashboard is one column of full-width stacked bar charts built by the dashboard's native chart widget: By Category first, then one chart per category. FY27's order is By Category, Tradeshows (taller), Webinars, Workshops, Outsourced Services, Industry Initiatives. FY26 puts Workshops second.
+Each fiscal year's dashboard is one column of full-width stacked bar charts built by the dashboard's native chart widget: By Category first, then one chart per category. FY27's order is By Category, Tradeshows (taller), Webinars, Workshops, Outsourced Services, Network Partners, Third-Party Digital Events, KOL and Content, Customer Journey, Industry Initiatives. FY26 puts Workshops second.
 
 Each chart reads a "Chart Data" report in the same folder. The per-category reports carry an extra Budget Line column, so set each chart's included columns to Budget Item plus the five `Chart:` columns.
 
