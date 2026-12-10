@@ -1,6 +1,6 @@
 ---
 name: lumenis-tradeshow-leads
-description: Collect a tradeshow's leads from every source (lead retrieval badge scans, dinner check-ins, Jotform treatment consents, session lists, tabletop attendee lists), add show notes to Latest Lead Info, and import them into HubSpot so the workflow sets the Salesforce member status. Use from the Monday after the show (P1-P5) to the late session list (P16, Tier 1 only).
+description: Collect a tradeshow's leads from every source (lead retrieval badge scans, dinner check-ins, Jotform treatment consents, session lists, tabletop attendee lists), add show notes to Latest Lead Info, and import them into HubSpot so the workflow sets the Salesforce member status. Use from the first business day after the show (P1-P5) to the late session list (P16, Tier 1 only).
 ---
 
 # Tradeshow leads
@@ -8,9 +8,9 @@ description: Collect a tradeshow's leads from every source (lead retrieval badge
 Owner: EJ (download and import), Kaelyn (dinner list and session-list follow-up).
 Status: draft procedure, written 2026-11-03 from the Vision tradeshow planning session; timing and ownership updated 2026-11-04 from the content and digital operations session. Not yet run. Review required.
 
-**Monday after the show** means the first Monday after the last show day.
+**First business day after the show** means the first weekday (Monday to Friday) after the last show day, matching the Timing column in the tradeshow templates.
 
-## Collect (Monday after the show)
+## Collect (first business day after the show)
 
 | Step | Source | Who | Where |
 |---|---|---|---|
@@ -19,7 +19,7 @@ Status: draft procedure, written 2026-11-03 from the Vision tradeshow planning s
 | P5 | Booth treatments | EJ | Clinical's Jotform consent submissions; the form's marketing opt-in line (checked at L3 and L4) covers marketing email |
 | P1 | Tier 2 and Tier 3 shows | EJ | The show's post-show attendee list (Tier 3 also has the pre-show list, F8) |
 
-## P3-P4 Upload (Monday after the show + 2)
+## P3-P4 Upload (first business day after the show + 2)
 
 One file, one row per person: first name, last name, email, practice, city, state, source, show notes. Remove duplicates by email, keeping every source in one cell. As each lead is processed, write its show notes (who they spoke to, what they asked about, follow-up wanted) into **Latest Lead Info** so the rep sees them. Import into HubSpot; the show workflow ([lumenis-hubspot-workflow](../lumenis-hubspot-workflow/SKILL.md)) sets the Salesforce member status: Badge Scanned, Registered for Dinner or Received Treatment. Received Treatment replaces Signed Up for Treatment for anyone who booked ahead.
 
