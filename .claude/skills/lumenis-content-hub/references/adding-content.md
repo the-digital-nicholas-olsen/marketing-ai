@@ -59,7 +59,7 @@ Follow [Build and publish in Mimeo](mimeo-publishing.md) for every print piece. 
 
 1. Look up the piece's asset type in the **Print Specs by Asset Type** sheet (Vision Marketing Events > Print Planner). Stop and ask if it has no row. A two-page letter PDF is a one-pager: One Sheet, double-sided.
 2. In Mimeo **My Library**, upload the print-ready PDF only (never the digital version) to the `Print Files` folder, build the document to that spec and save it in the product's file-type folder. Equipment quotes go in `Quotes` (`US` or `Canada`).
-3. Name quotes `<Product and configuration> <M.D.YY> (<deal number>)`, for example `OptiLIFT with Aesthetics 2.12.26 (123456789)` (fictional deal number), so the hub can read the date and deal reference.
+3. Name quotes `<Product and configuration> <M.D.YY> (<deal number>)`, for example `OptiLIFT with Aesthetics 2.12.26 (123456789)` (fictional deal number), so the hub can read the date and deal reference. Canada quotes start with `Canada `, as every quote in `Quotes/Canada` does: `Canada AcuPulse 7.1.26 (123456789)` (fictional deal number). Use a two-digit year even when the supplied file name has four digits. Then add the quote's row to the **Mimeo Library** sheet (Kind `Equipment sales quote`, Product, Quote Date, Deal Reference, Mimeo Folder and the library link).
 4. Publish to the marketplaces by audience: B2C pieces to the Customer and Employee Marketplaces, B2B pieces to the Employee Marketplace only. Quotes are never added to any marketplace. The agent publishes itself; it doesn't ask the person to click Publish ([how](mimeo-publishing.md#4-publish-and-configure-each-product)).
 5. Copy the library and marketplace links and log them.
 
