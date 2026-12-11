@@ -41,14 +41,14 @@ For a KOL or luminary honorarium, at any event type, check before filing:
 | Check | Pass when |
 |---|---|
 | Payee | Matches the vendor on the purchase requisition (the KOL, or their practice) |
-| Amount | Equals the approved honorarium on the requisition and PO |
-| PO number | On the invoice, matching the PO on the budget line |
+| Amount | Doesn't exceed the approved honorarium (plus T&E, where the PR covers both) on the requisition and PO. A lower amount is fine; mention it in the report back. |
+| PO number | Not required on the invoice. If one is there, it matches the PO on the budget line. |
 | Description | Names the event and date |
 | Payment details | Present (remittance address or the details finance needs) |
 
-A mismatch stops filing: draft a short reply to the KOL asking for a corrected invoice, for Kaelyn to send.
+A failed check stops filing (subject owner's rules, 2026-12-11: a missing PO or a lower amount is not a failure): draft a short reply to the KOL asking for a corrected invoice, for Kaelyn to send.
 
-For any invoice, check existing files and budget records for the same vendor, invoice number, date and amount; report duplicates or corrections without counting them twice. Confirm the invoice matches the approved PR/PO and remaining authorized amount, or hold the affected financial update for review.
+For any invoice, check existing files and budget records for the same vendor, invoice number, date and amount; report duplicates or corrections without counting them twice. Confirm the invoice doesn't exceed the approved PR/PO and remaining authorized amount, or hold the affected financial update for review.
 
 ## 3. Convert Word documents to PDF
 
@@ -111,7 +111,8 @@ Had Dr. Example spoken at the Example City Accelerate instead, the same file wou
 ## Avoid
 
 - Filing an invoice under a guessed event.
-- Filing a KOL invoice whose amount or payee doesn't match the requisition and PO. Ask for a corrected invoice instead.
+- Filing a KOL invoice whose amount exceeds the requisition and PO, or whose payee doesn't match. Ask for a corrected invoice instead.
+- Holding a KOL invoice only because it has no PO number or is below the approved amount.
 - Linking the Master Budget to a Word file. The link text and URL both point to the PDF.
 - Stopping at the Master Budget. The dashboard stays out of date until the tracker is synced.
 - Widening the Estimated Total formula without asking.
