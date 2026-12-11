@@ -106,7 +106,7 @@ Say which event the invoice went to, the file name and folder, the line item upd
 
 An invoice from Dr. Example, dated 2027-02-14, arrives for the Example Eye Expo as a Word document. Payee, amount and PO match the requisition. It's converted to PDF and saved as `2027.02.14 - Example Luminary Invoice EEE.pdf` in the show's Invoices folder. The Dr. Example line on the Master Budget says "Invoice Requested", so Notes is replaced with the linked file name and Actual Cost is set to the invoice total. The Estimated Total updates, the same figures go on the tracker's Budget Line row and PR row, and the finance email is drafted for Kaelyn.
 
-Had Dr. Example spoken at the Example City Accelerate instead, the same file would go to that Accelerate's Invoices folder and be linked in the Notes of the Dr. Example Honorarium line on its Master Budget in Accelerate Marketing Events, next to the "Vision" tag.
+Had Dr. Example spoken at the Example City Accelerate instead, the same file would go to that Accelerate's Invoices folder and be linked in the Notes of the Dr. Example Honorarium and T&E lines on its Master Budget in Accelerate Marketing Events.
 
 ## Avoid
 
