@@ -5,7 +5,7 @@
 - Systems: the Vision shared work folder, and Smartsheet in the Vision Marketing Events workspace (trade shows) or the Accelerate Marketing Events workspace (Accelerates). Sheet links, IDs and folder links remain in the internal work system.
 - Subject owner: Kaelyn Gray; finance steps reviewed by the finance contact; maintainer: @the-digital-nicholas-olsen.
 - Status: draft for review.
-- Source and review: Kaelyn Gray's working procedure, submitted 2026-10-30, merged with the KOL invoice draft of 2026-10-27 on 2026-11-20 so trade show, KOL and Accelerate invoices follow the same steps. Accelerate Master Budget columns observed 2026-11-20. Revalidate folder, sheet and column names before operational use.
+- Source and review: Kaelyn Gray's working procedure, submitted 2026-10-30, merged with the KOL invoice draft of 2026-10-27 on 2026-11-20 so trade show, KOL and Accelerate invoices follow the same steps. Accelerate Master Budget columns observed 2026-11-20; Accelerate Invoices folders and Notes links updated from filing three Accelerates on 2026-12-11. Revalidate folder, sheet and column names before operational use.
 
 ## Use this when
 
@@ -56,7 +56,9 @@ If the invoice is a `.doc` or `.docx`, convert it to PDF and inspect the rendere
 
 ## 4. Save it to the event's Invoices folder
 
-Copy the PDF to the event's **Invoices** folder in the shared work folder (for trade shows, **Campaigns > <Show> <Year> > Invoices**; for webinars, the project folder's `Invoices/`). If the event has no Invoices folder, ask where it goes.
+Copy the PDF to the event's **Invoices** folder in the shared work folder (for trade shows, **Campaigns > <Show> <Year> > Invoices**; for Accelerates, **<Year>/Campaigns > Accelerate <Year> > <Accelerate folder> > Invoices**; for webinars, the project folder's `Invoices/`). If a trade show or webinar has no Invoices folder, ask where it goes. If an Accelerate's own folder has no `Invoices` subfolder, create one there (subject owner's decision, 2026-12-11). If the Accelerate's folder itself can't be identified, ask.
+
+Accelerate folder names are not uniform: some are `Accelerate - Q<n> <City> - <Year>`, others `Q<n> <City>`. Use the folder that already exists for that Accelerate; don't create a second one. For an Accelerate, `<EVENT>` in the file name is `Accelerate <City>`.
 
 KOL and luminary invoices, at every event type, are named `YYYY.MM.DD - <Name> Luminary Invoice <EVENT>.pdf`, using the invoice date. Add `-2` before `.pdf` for a corrected invoice. Other invoices copy the style of the files already in the folder, for example `<Line Item> - <invoice number>.pdf` for vendor installments, or `<Line Item> Receipt.pdf` for a card payment receipt.
 
@@ -75,7 +77,7 @@ Find the existing matching line item on the budget from step 1. If multiple line
 | **Notes** | The file name as text, hyperlinked to the file in SharePoint. The link must point to the PDF. If Notes says "Invoice Requested", replace that placeholder with the link; preserve other notes and earlier invoice links. Before linking, confirm the file exists at that URL. URL-encode spaces and `#` (`%23`). When two or more files back one line, link the Invoices folder instead. |
 | **Actual Cost** | Reconciled cumulative invoiced cost for this line, including prior distinct invoices and credits once. Do not overwrite prior actuals with the latest invoice alone. Flag ambiguous allocations. Vendors such as exhibition organizers bill in installments (downpayment, deposit, remainder), so a repeat amount is usually the next scheduled installment, not a duplicate: check the budget's installment lines first. A card payment's convenience fee is part of the actual cost. |
 
-**Accelerates:** the Master Budget has Line Item, Rate, PR/PO Number and Notes, and no Actual Cost column. In **Notes**, add the file name hyperlinked to the PDF in SharePoint, keeping the division tag already there (for example "Vision") and any earlier links. Leave Rate (the budgeted amount) and PR/PO Number as they are, and don't add columns. If the invoiced amount differs from Rate, say so in the report back.
+**Accelerates:** every Accelerate Master Budget has Line Item, Rate, PR/PO Number and Notes, and none has an Actual Cost column. Some also have Budget and Actual columns; leave them as they are. In **Notes**, put the file name hyperlinked to the PDF in SharePoint. A KOL invoice that covers honorarium and T&E is linked on both the Honorarium and the T&E lines; a line with nothing invoiced (for example a $0 T&E) keeps its Notes. A Smartsheet cell holds one hyperlink over its whole text, so the link text replaces what Notes held, including the division tag (for example "Vision"). This is how the subject owner's own links read (2026-11-30) and how the 2026-12-11 filings were done. Whether the tag should be kept some other way is an open decision (see below). Leave Rate (the budgeted amount) and PR/PO Number as they are, and don't add columns. If the invoiced amount differs from Rate, or Rate is blank, say so in the report back.
 
 ## 6. Check the total updated (trade shows)
 
@@ -117,7 +119,8 @@ Had Dr. Example spoken at the Example City Accelerate instead, the same file wou
 
 ## Missing information and decisions
 
-- Where Accelerate invoices are saved in the shared work folder; until confirmed, ask.
+- On Accelerate Master Budgets, whether the division tag in Notes should be kept somewhere else once the invoice link replaces it.
+- Whether a blank Rate on an invoiced Accelerate line should be filled with the invoiced amount, so the Grand Total and the tracker's Budget Line row include it.
 - Whether Accelerate actuals should be recorded anywhere on the Master Budget beyond the linked Notes.
 - After Derek, where the invoice goes in finance, and how long payment usually takes.
 - A naming pattern for invoices that aren't from KOLs or luminaries. Until one is agreed, copy the style of the files already in the folder, or ask.
