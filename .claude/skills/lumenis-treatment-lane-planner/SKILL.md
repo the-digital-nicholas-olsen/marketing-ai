@@ -73,11 +73,11 @@ Output: one table per day (time slots x lanes, clinical or "KOL needed"), saved 
 
 ### Schedule
 
-Build it from the lane plan grid before the KOL invites go out (K2), so each invite offers a real time slot. Add the treatment blocks to the show's `Agenda` sheet in the lane row format in [Smartsheet working tips](../../../divisions/vision/smartsheet/smartsheet-working-tips.md#agenda-sheets). Mark each KOL block as open, then add every other item: Meet the Experts, education sessions, wet labs, and (Tier 1) the dinner once the dinner KOLs accept (N6, which comes after E7). Fill in each KOL's name as they confirm (K4), and avoid KOL overlap. Send to everyone attending; EJ and Hannah confirm it works for clinical. At Tier 3, send the schedule details (show hours, clinical treatment hours and breaks, KOL booth hours) to EJ, who builds the Calendly slots (D9) from them.
+Build it from the lane plan grid before the KOL invites go out (K2), so each invite offers a real time slot. Add the treatment blocks to the show's `Agenda` sheet in the lane row format in [Smartsheet working tips](../../../divisions/vision/smartsheet/smartsheet-working-tips.md#agenda-sheets). Mark each KOL block as open, then add every other item: Meet the Experts, education sessions, wet labs, and (Tier 1) the dinner once the dinner KOLs accept (N6, which comes after E7). Fill in each KOL's name as they confirm (K4), and avoid KOL overlap. Send to everyone attending; EJ and Hannah confirm it works for clinical. At every tier, send the schedule details (show hours, clinical treatment hours and breaks, KOL hours) to EJ, who builds the Calendly slots (D9) from them.
 
 ## D9 Calendly schedule (T-50 at Tier 1-2, T-37 at Tier 3)
 
-Owner: EJ. Build it from the E7 lane plan and schedule in the show notes. At Tier 1 and Tier 2 the landing page form redirects to it from T-35. Tier 3 has no landing page: build one column.
+Owner: EJ. Build it from the E7 details sent to EJ (lane plan and schedule). At Tier 1 and Tier 2 the landing page form redirects to it from T-35. Tier 3 has no landing page: build one column.
 
 1. One bookable calendar per lane (or one event with as many slots per time as there are lanes), with 20-minute slots inside the treatment blocks only; breaks between blocks are blocked. Slots follow the clinical treatment hours, not KOL hours.
 2. Required fields: name, email, practice, city and state, so on-site and pre-show bookings both come through complete.
