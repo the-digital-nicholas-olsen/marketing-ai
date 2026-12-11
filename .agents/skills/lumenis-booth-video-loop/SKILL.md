@@ -10,7 +10,7 @@ Status: draft procedure, written 2026-11-04 from the Vision tradeshow content pl
 
 ## B11 Video plan (T-40)
 
-1. Get the monitor count and positions from the booth layout (B3).
+1. Get the monitor count and positions from the booth layout (B2).
 2. Draft one line per monitor: video title, length, product, and whether it loops alone or in a playlist. Start from the last Tier 1 show's plan. Patient testimonial videos have drawn compliments.
 3. Send the plan to Laarni for approval. She is particular about booth videos, so get her written approval before anything goes to the vendor.
 
