@@ -77,7 +77,7 @@ Find the existing matching line item on the budget from step 1. If multiple line
 | **Notes** | The file name as text, hyperlinked to the file in SharePoint. The link must point to the PDF. If Notes says "Invoice Requested", replace that placeholder with the link; preserve other notes and earlier invoice links. Before linking, confirm the file exists at that URL. URL-encode spaces and `#` (`%23`). When two or more files back one line, link the Invoices folder instead. |
 | **Actual Cost** | Reconciled cumulative invoiced cost for this line, including prior distinct invoices and credits once. Do not overwrite prior actuals with the latest invoice alone. Flag ambiguous allocations. Vendors such as exhibition organizers bill in installments (downpayment, deposit, remainder), so a repeat amount is usually the next scheduled installment, not a duplicate: check the budget's installment lines first. A card payment's convenience fee is part of the actual cost. |
 
-**Accelerates:** every Accelerate Master Budget has Line Item, Rate, PR/PO Number and Notes, and none has an Actual Cost column. Some also have Budget and Actual columns; leave them as they are. In **Notes**, put the file name hyperlinked to the PDF in SharePoint. A KOL invoice that covers honorarium and T&E is linked on both the Honorarium and the T&E lines; a line with nothing invoiced (for example a $0 T&E) keeps its Notes. A Smartsheet cell holds one hyperlink over its whole text, so the link text replaces what Notes held, including the division tag (for example "Vision"). This is how the subject owner's own links read (2026-11-30) and how the 2026-12-11 filings were done. Whether the tag should be kept some other way is an open decision (see below). Leave Rate (the budgeted amount) and PR/PO Number as they are, and don't add columns. If the invoiced amount differs from Rate, or Rate is blank, say so in the report back.
+**Accelerates:** every Accelerate Master Budget has Line Item, Rate, PR/PO Number and Notes, and none has an Actual Cost column. Some also have Budget and Actual columns; leave them as they are. In **Notes**, put the file name hyperlinked to the PDF in SharePoint. A KOL invoice that covers honorarium and T&E is linked on both the Honorarium and the T&E lines; a line with nothing invoiced (for example a $0 T&E) keeps its Notes. A Smartsheet cell holds one hyperlink over its whole text, so the link text replaces what Notes held, including the division tag (for example "Vision"). Keep the division by prefixing the line's **Line Item** with `VIS: `, for example `VIS: Dr. Example, OD - Honorarium` (subject owner's decision, 2026-12-11). Add the prefix only if it isn't there already. Leave Rate (the budgeted amount) and PR/PO Number as they are, and don't add columns. If the invoiced amount differs from Rate, or Rate is blank, say so in the report back.
 
 ## 6. Check the total updated (trade shows)
 
@@ -106,7 +106,7 @@ Say which event the invoice went to, the file name and folder, the line item upd
 
 An invoice from Dr. Example, dated 2027-02-14, arrives for the Example Eye Expo as a Word document. Payee, amount and PO match the requisition. It's converted to PDF and saved as `2027.02.14 - Example Luminary Invoice EEE.pdf` in the show's Invoices folder. The Dr. Example line on the Master Budget says "Invoice Requested", so Notes is replaced with the linked file name and Actual Cost is set to the invoice total. The Estimated Total updates, the same figures go on the tracker's Budget Line row and PR row, and the finance email is drafted for Kaelyn.
 
-Had Dr. Example spoken at the Example City Accelerate instead, the same file would go to that Accelerate's Invoices folder and be linked in the Notes of the Dr. Example Honorarium and T&E lines on its Master Budget in Accelerate Marketing Events.
+Had Dr. Example spoken at the Example City Accelerate instead, the same file would go to that Accelerate's Invoices folder and be linked in the Notes of the Dr. Example Honorarium and T&E lines on its Master Budget in Accelerate Marketing Events, and those lines renamed `VIS: Dr. Example, OD - Honorarium` and `VIS: Dr. Example, OD - T&E`.
 
 ## Avoid
 
@@ -120,7 +120,6 @@ Had Dr. Example spoken at the Example City Accelerate instead, the same file wou
 
 ## Missing information and decisions
 
-- On Accelerate Master Budgets, whether the division tag in Notes should be kept somewhere else once the invoice link replaces it.
 - Whether a blank Rate on an invoiced Accelerate line should be filled with the invoiced amount, so the Grand Total and the tracker's Budget Line row include it.
 - Whether Accelerate actuals should be recorded anywhere on the Master Budget beyond the linked Notes.
 - After Derek, where the invoice goes in finance, and how long payment usually takes.
