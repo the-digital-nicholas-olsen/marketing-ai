@@ -23,13 +23,12 @@ Status: draft procedure, written 2026-11-03 from the Vision tradeshow planning s
 
 Send the show name, dates, booth number, size and location as soon as R7 is locked. At B3, share the layout from B2 with the vendor and Kevin (Demo Systems).
 
-## B6 Artwork timeline (T-80)
+## B6 Artwork timeline and BU artwork request (T-78)
 
-Record the vendor's artwork due date in Key Info. **Internal due date = vendor date minus 10-14 days**, so there's room for edits. Sprint plan setup uses the vendor date for B8.
+One step, merged from the former B6 (artwork timeline) and B7 (BU artwork request) on 2026-12-11; Tier 1 only.
 
-## B7 BU artwork request (T-78)
-
-Send the BU every panel's dimensions from the graphics map, the internal due date, and this request: "Please send the original Adobe Illustrator files along with the PDFs, so the vendor can make adjustments and check print quality." Booth artwork is the BU's; all other promotional material for US shows is the US team's.
+1. Get the graphics map and the vendor's artwork due date, and record the date in Key Info. **Internal due date = vendor date minus 10-14 days**, so there's room for edits. Sprint plan setup uses the vendor date for B8.
+2. Send the BU every panel's dimensions from the graphics map, the internal due date, and this request: "Please send the original Adobe Illustrator files along with the PDFs, so the vendor can make adjustments and check print quality." Booth artwork is the BU's; all other promotional material for US shows is the US team's.
 
 ## Boundaries
 
