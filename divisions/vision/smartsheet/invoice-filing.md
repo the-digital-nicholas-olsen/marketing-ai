@@ -90,6 +90,15 @@ The budget dashboard reads from the tracker's **`_Master Budget Actual`** column
 
 Read back each changed cell. Then confirm the tracker's Actuals column and the dashboard reports recalculated. Use existing confirmed Budget Line and PR rows only. If a row is missing, propose it and obtain the budget owner's authorization; never invent a budget line or change formulas to force a match.
 
+### Events with no Master Budget
+
+Some events, such as a users meeting, have no Master Budget. Don't create one (subject owner's instruction, 2026-12-11). File the invoice (steps 1 to 4), skip steps 5 and 6, and then update the tracker:
+
+- **PR row:** set `_Master Budget Actual` to the invoiced amount for that PR, so the row's Actuals shows it. This is how Accelerate KOL invoices are already recorded on the tracker.
+- **Budget Line row:** leave `_Master Budget Actual` blank. While it is blank, the line's Actuals adds up its PR rows whose PR Status says the invoice was received or paid. The invoice shows on the line once the PR Status snapshot is refreshed from the PR tracking sheet. Don't change PR Status from the invoice to make the line update sooner.
+
+In the report back, say that the Budget Line total updates with the next PR status refresh.
+
 ## 8. Finance handoff (KOL honoraria)
 
 Draft an email to Derek and the finance contact with the invoice attached, the PR and PO numbers, the amount and the event. Kaelyn sends it. Submitting for payment stays with Derek.
