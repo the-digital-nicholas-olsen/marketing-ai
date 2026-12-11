@@ -16,8 +16,8 @@ Status: draft procedure, written 2026-11-03 from the Vision tradeshow planning s
 |---|---|
 | Registration | R5 |
 | Sponsorships (Tier 1-2) | R8 |
-| Booth build (Tier 1-2) | B5 |
-| Show services (Brex) | B5 (Tier 3: F5) |
+| Booth build (Tier 1-2) | B4 |
+| Show services (Brex) | B4 (Tier 3: F5) |
 | Print (Mimeo) | F4 |
 | Dinner venue, food, decor (Tier 1) | N3, N8, N9 |
 | KOL honoraria | K3 |
