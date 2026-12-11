@@ -1,6 +1,6 @@
 ---
 title: KOL thank-you and invoice request (every event type)
-status: draft, added 2026-12-08 from the template Kaelyn used after a Vision rep-led clinical day; made the one invoice request for every event type on 2026-12-08 at Kaelyn's request; reviewed against what was sent before it becomes approved
+status: draft, added 2026-12-08 from the template Kaelyn used after a Vision rep-led clinical day; made the one invoice request for every event type on 2026-12-08 at Kaelyn's request; amount breakdown added 2026-12-11 at her request; reviewed against what was sent before it becomes approved
 owner: Kaelyn (post-event)
 ---
 # KOL thank-you and invoice request
@@ -12,6 +12,7 @@ Where each bracket comes from:
 - **[event name]:** the name the KOLs and attendees saw (flyer, registration page, KBYG email), for example "Accelerate Miami 2026" or the webinar's title. It can differ from the sprint plan's project name; for example, a "Clinical Day" in Smartsheet may have been promoted under another name. If the names disagree, ask the sender which one to use.
 - **[Last name]:** the KOL list in the event's Key Info (the Project row, or the KOL step such as K2). Always "Dr. [Last name]".
 - **[amount]:** the Valuation Price on the KOL's row in the division's PR tracking sheet (for Vision: *<year> - VIS PR Tracking*; the Header Text names the KOL and event). For an Accelerate this is honorarium plus T&E. Check it against the honorarium in Key Info; if they disagree, stop and ask. If Key Info has no amount, say the check couldn't be made.
+- **[breakdown]:** what makes up [amount], in brackets right after it: the honorarium (Key Info) and, where the KOL has one, the T&E budget (Key Info or the event's Master Budget), for example "($3,500 honorarium + $1,500 T&E)". With no T&E (most webinars and show dinners), the amount is the honorarium alone: leave [breakdown] out, so the line reads "for $2,000 to Derek". The parts must add up to [amount]; if they don't, or a part can't be found, stop and ask rather than guess.
 - **[PO number]:** the PO# on the KOL's row in the PR tracking sheet.
 - **Payments contact:** always Derek, who processes KOL payments. Cc him on every invoice request.
 
@@ -31,7 +32,7 @@ Hi Dr. [Last name],
 
 Thank you for joining us at [event name]. We truly appreciate your time, expertise, and partnership.
 
-Please send back the attached invoice for [amount] to Derek (CCed here), who will process payment. Derek, please use PO: [PO number]
+Please send back the attached invoice for [amount] [breakdown] to Derek (CCed here), who will process payment. Derek, please use PO: [PO number]
 
 If you have any questions, feel free to reach out. Thank you again — we always value the opportunity to work together.
 
@@ -47,4 +48,6 @@ Kaelyn
 
 ## Example (fictional)
 
-Two KOLs presented at a rep-led demo day promoted as "Spring Workshop". Dr. Example's PR row shows "PO Created, Pending Invoice" with a PO number, so the email keeps the PO sentence. Dr. Sample's PR row is still "PR Entered, Pending Approval", so that email drops the sentence, and the sprint plan note says Derek still needs the PO when it's issued.
+A KOL spoke at "Accelerate Example City" with a $3,500 honorarium and a $1,500 T&E budget, and the PR's Valuation Price is $5,000. The invoice line reads: "Please send back the attached invoice for $5,000 ($3,500 honorarium + $1,500 T&E) to Derek (CCed here), who will process payment."
+
+Two KOLs presented at a rep-led demo day promoted as "Spring Workshop". Neither has T&E, so each email gives the amount with no breakdown, for example "for $2,000 to Derek". Dr. Example's PR row shows "PO Created, Pending Invoice" with a PO number, so the email keeps the PO sentence. Dr. Sample's PR row is still "PR Entered, Pending Approval", so that email drops the sentence, and the sprint plan note says Derek still needs the PO when it's issued.

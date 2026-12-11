@@ -93,4 +93,4 @@ Kaelyn
 
 ## P3 Thank-you and invoice request
 
-Use the [thank-you and invoice request](thank-you-invoice-request.md) that every event type shares, cc'ing Derek. [event name] is the name in the KOL's KBYG email (for example "Accelerate Miami 2026"). [amount] is the PR's Valuation Price, which covers the honorarium plus [T&E].
+Use the [thank-you and invoice request](thank-you-invoice-request.md) that every event type shares, cc'ing Derek. [event name] is the name in the KOL's KBYG email (for example "Accelerate Miami 2026"). [amount] is the PR's Valuation Price, which covers the honorarium plus [T&E], and [breakdown] splits it into those two, for example "$5,000 ($3,500 honorarium + $1,500 T&E)".
