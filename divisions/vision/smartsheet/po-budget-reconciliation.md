@@ -5,7 +5,7 @@
 - System: Smartsheet PR tracking sheets (one for 2026, one for 2027), trade show Master Budgets and the Vision budget trackers (FY26 in the 2026 Budget Dashboard folder, FY27 in the 2027 Budget Dashboard folder). Actual PO/PR numbers, amounts, payees, identifiers, links and audit findings remain in the internal work system.
 - Subject owner: Kaelyn Gray; maintainer: @the-digital-nicholas-olsen.
 - Status: reviewed Vision workflow guidance.
-- Source and review: working rules and layouts observed 2026-10-01, with read-only follow-up on 2026-10-05. Allocation order and trade-show-only scope reviewed 2026-10-06. Both tracking sheets, every PO status, the per-PO-only check and the reverse tracker check added 2026-10-21 to 2026-10-23. Budget tracker, ready-PO and report rules added 2026-10-27 and 2026-10-30 from Kaelyn's working rules. Separate FY26 and FY27 trackers, the Category / SAP Category split and the `Unassigned` lines added 2026-11-02. Restricted confirmation evidence stays internal.
+- Source and review: working rules and layouts observed 2026-10-01, with read-only follow-up on 2026-10-05. Allocation order and trade-show-only scope reviewed 2026-10-06. Both tracking sheets, every PO status, the per-PO-only check and the reverse tracker check added 2026-10-21 to 2026-10-23. Budget tracker, ready-PO and report rules added 2026-10-27 and 2026-10-30 from Kaelyn's working rules. Separate FY26 and FY27 trackers, the Category / SAP Category split and the `Unassigned` lines added 2026-11-02. Tracker scope widened on 2026-12-11 by the subject owner from event PRs to every PR on the Vision Marketing cost center, and only that cost center. Restricted confirmation evidence stays internal.
 
 ## Use this when
 
@@ -120,7 +120,7 @@ Section 6 swaps `PR In` for the PO once the PR has one.
 
 ## 8. Update the Vision budget tracker (every run)
 
-Each fiscal year has its own tracker and dashboard: FY26 in the 2026 Budget Dashboard folder, FY27 in the 2027 Budget Dashboard folder. Each tracker feeds its dashboard, so this step is what carries a PR and its PO onto the dashboard. It covers each Vision PR, with or without a PO, whose event has a folder in the Vision events workspace, plus Accelerate PRs, which go under the Accelerate's workshop budget line. Skip PRs on any cost center other than Vision Marketing: no row, no note and no Done marker, and say in the report which were skipped. A PR whose tracking-sheet cost center is a known typo, confirmed by the subject owner, is treated as Vision Marketing. Skip PRs whose quarter code has an `A` instead of a `V` (such as `Q426A`). They aren't Vision budget items, so they aren't tracked. Use the tracker for the event's fiscal year, from the quarter code (`Q426V` = FY26, `Q127V` = FY27). Both trackers use the same Budget Line codes.
+Each fiscal year has its own tracker and dashboard: FY26 in the 2026 Budget Dashboard folder, FY27 in the 2027 Budget Dashboard folder. Each tracker feeds its dashboard, so this step is what carries a PR and its PO onto the dashboard. It covers **every** PR on the Vision Marketing cost center, with or without a PO, whether or not it belongs to an event. Event PRs go under the event's budget line; Accelerate PRs go under the Accelerate's workshop budget line. Non-event PRs, such as KOL consulting, training or video work, subscriptions and outside services, go under the budget line that fits their purpose (see step 5). Skip PRs on any cost center other than Vision Marketing: no row, no note and no Done marker, and say in the report which were skipped. A PR whose tracking-sheet cost center is a known typo, confirmed by the subject owner, is treated as Vision Marketing. Skip PRs whose quarter code has an `A` instead of a `V` (such as `Q426A`). They aren't Vision budget items, so they aren't tracked. Use the tracker for the PR's fiscal year, from the quarter code (`Q426V` = FY26, `Q127V` = FY27). Both trackers use the same Budget Line codes.
 
 Two category columns:
 
@@ -134,19 +134,20 @@ Each primary category has a $0 `Unassigned` budget line for PRs that belong to t
    - Never blank a filled PO#.
    - If a filled PO# differs from the tracking sheet, or the two tracking sheets show different PO#s for one PR, leave it and ask.
 3. **`PR` row with a blank PR#:** that row was added at submission, before the PR had a number. If its Budget Line and amount match and its Budget Item matches the description, fill in PR#, PO#, PR Status and `_PR Amount` from the tracking sheet instead of adding a row. If the match isn't clear, list both and ask. A new PR can take a while to reach the tracking sheet, so list a blank-PR# row with no match only if it's still unmatched on the next run.
-4. **Otherwise add a row** as a child of the event's budget line, matching the existing `PR` rows:
+4. **Otherwise add a row** as a child of the PR's budget line, matching the existing `PR` rows:
 
 | Column | Value |
 |---|---|
 | Budget Item | The tracking sheet's description, as written |
 | Row Type | `PR` |
-| Budget Line | The event's budget line on that year's tracker |
+| Budget Line | The PR's budget line on that year's tracker |
+| SAP Category | The tracking sheet's category |
 | Event Quarter | From the quarter code, such as `Q426` |
 | PR# / PO# | From the tracking sheet (PO# blank if none yet) |
 | PR Status | The tracking sheet's status |
 | _PR Amount | `Valuation Price` |
 
-5. **Event has a folder but no budget line on the tracker:** don't create one. If its category is clear, add the PR under that category's `Unassigned` line and list it in the report. Otherwise list the PR in the report and ask.
+5. **Choosing the budget line for a PR with no event line:** don't create a budget line. First look at where earlier PRs of the same kind sit on the tracker (same vendor or KOL, or the same kind of work) and use that line. A non-event KOL consulting, training or video PR usually goes under the Industry Initiatives `Unassigned` line, and a recurring outside service under its Outsourced Services line. If there's no precedent but the category is clear, use that category's `Unassigned` line. The same applies to an event with a folder but no budget line. List each PR placed this way in the report. If the category is unclear, list the PR and ask.
 
 Leave the formula columns, the Plan columns and `_Master Budget Actual` alone. Committed and the chart columns recalculate from these rows. Actuals only moves on its own when the line's `_Master Budget Actual` is blank, and Plan is fixed. In the report, mention any line whose Committed now goes over its plan.
 
