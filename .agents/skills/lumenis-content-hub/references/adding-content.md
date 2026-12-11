@@ -93,6 +93,18 @@ For new audit records, use the live Intake fields: `Asset Name`, `Division`, `Pr
 
 Report the canonical asset and final Catalog link, its format/platform destinations, catalog completion, and any remaining verification/publication or mirror-sync work separately. Say “catalogued; platform verification pending” when that is the actual result, not “fully verified.” Keep actual files, URLs, operational paths/IDs and completion evidence in the private work system, not GitHub.
 
+## Mimeo kits and bundles
+
+A Mimeo kit or bundle groups existing print items, such as a product closing folder (quotes, brochures and pocket folders) or a Tradeshow in a Box. It has no PDF of its own, so OneDrive filing doesn't apply. Catalog it this way:
+
+1. **Read what's in it.** Open the kit's library link to see its contents in the builder. It's view-only reading: never click **Save** or **Save As New**, and close the tab instead. The builder is a frame the page text can't read and shows only a few rows at a time, so make the browser window tall (about 2,200 px) and take one screenshot of the whole list. Note each item's exact name and quantity.
+2. **One Catalog row for the kit itself.** Use `Content Role` `Bundle / Kit` and `Mimeo Kind` `Kit or bundle`. Put the `Mimeo` library link, Mimeo created and modified dates, and `Status` `Print-only (Mimeo)` on it. File it under the product's `5 Sales` folder when it mixes quotes or B2B pieces with patient pieces. A Tradeshow in a Box goes under `Shared`. Leave `Audience` as `Needs Review` unless the owner says otherwise.
+3. **List the contents in `Notes`,** with the date read and each item's name and quantity. Link each item to its own Catalog row where one exists. Don't create rows for items just because they're in a kit, and don't extend a review of one item to the whole kit.
+4. **One Placements row and one Mimeo Library row** for the kit, with `Mimeo Type` `Kit` or `Bundle` and the folder it's in now.
+5. **When a kit changes,** read its contents again and compare them with the last list in `Notes`. Add a dated note naming what was added or removed, and update the item count, modified date and Mimeo folder on all three sheets. Keep the earlier notes.
+
+A kit that contains a quote never goes to either marketplace, the same as the quote itself.
+
 ## Retire an old version
 
 A verified new revision may supersede an older edition; a format or language difference alone does not. Update lifecycle and latest-revision relationships in the final Catalog and synchronize maintained inventory copies where available. Preserve old files. Move, rename or retire shared OneDrive/Mimeo/portal items only within explicit authorization, recording the action and verifying the destination. Do not delete files as part of intake processing.
