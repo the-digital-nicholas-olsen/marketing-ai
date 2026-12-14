@@ -6,7 +6,7 @@ description: Plan a tradeshow booth's treatment capacity - how many lanes are op
 # Treatment lane planner
 
 Owner: Kaelyn, with Nicholas.
-Status: draft procedure, written 2026-11-03 from the Vision tradeshow planning session. Lane, device and block rules added 2026-12-08 from Kaelyn, checked against the 2027 iDoc, SECO, ASCRS, Vision Expo and Vision Source Exchange agendas. Review required.
+Status: draft procedure, written 2026-11-03 from the Vision tradeshow planning session. Lane, device and block rules added 2026-12-08 from Kaelyn, checked against the 2027 iDoc, SECO, ASCRS, Vision Expo and Vision Source Exchange agendas. Closing time not on :00, :20 or :40 added 2026-12-14 from the 2027 AAO agenda. Review required.
 
 ## Inputs
 
@@ -39,7 +39,7 @@ One lane is one treatment chair. A show has one, two or three lanes, and Kaelyn 
 Treatments are booked in **20-minute slots**, so every block starts and ends on :00, :20 or :40.
 
 - **First block of the day:** starts when the exhibit hall opens. If the hall opens at :30, start at :40. If it opens at any other time that isn't :00, :20 or :40, ask Kaelyn.
-- **Last treatment of the day:** ends 20 minutes before the exhibit hall closes, at every tier (hall closes at 5:00, treatments end at 4:40). The last block can be shorter to fit.
+- **Last treatment of the day:** ends 20 minutes before the exhibit hall closes, at every tier (hall closes at 5:00, treatments end at 4:40). The last block can be shorter to fit. If the hall closes at a time that isn't :00, :20 or :40, end at the latest :00, :20 or :40 that is at least 20 minutes before close (hall closes at 3:30, treatments end at 3:00, not 3:10).
 - **Tier 2 and Tier 3:** blocks of at most 2 hours, with a 1-hour break between blocks. The show has one clinical trainer, and the break is their break, so the lane is closed then. A block never runs longer than 2 hours.
 - **Tier 1:** several clinical trainers and KOLs share the treating, so there's no break: 2-hour blocks run back to back until 20 minutes before the hall closes. Never plan a 4-hour block by default. A longer KOL block goes in only when it's requested manually, for example when a KOL asks for one.
 
@@ -51,6 +51,7 @@ Fictional examples:
 | 2 or 3 | 12:00–5:00 PM | 12:00–2:00, 3:00–4:40 |
 | 1 | 9:30 AM–3:00 PM | 9:40–11:40, 11:40–1:40, 1:40–2:40 |
 | 1 | 3:00–6:00 PM | 3:00–5:00, 5:00–5:40 |
+| 1 | 9:00 AM–3:30 PM | 9:00–11:00, 11:00–1:00, 1:00–3:00 |
 
 Mistake: giving a Tier 2 or 3 show back-to-back blocks, a block longer than 2 hours that nobody requested, or treatments that run until the hall closes.
 
