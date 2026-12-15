@@ -1,0 +1,156 @@
+{
+  "event": "Accelerate Example City",
+  "event_short": "Example City",
+  "dates": "Mar 6–8, 2027",
+  "pipeline_source": "Mar 5 VP update",
+  "pipeline": {
+    "Aesthetics": {
+      "open": 2000000,
+      "expected_value": 300000
+    },
+    "Vision": {
+      "open": 1500000,
+      "expected_value": 250000
+    }
+  },
+  "attendance": {
+    "Aesthetics": {
+      "people": {
+        "prospect": 40,
+        "rep_only": 10,
+        "checked_in": 30
+      },
+      "accounts": {
+        "prospect": 22,
+        "rep_only": 6,
+        "checked_in": 18
+      }
+    },
+    "Vision": {
+      "people": {
+        "prospect": 50,
+        "rep_only": 15,
+        "checked_in": 40
+      },
+      "accounts": {
+        "prospect": 28,
+        "rep_only": 8,
+        "checked_in": 24
+      }
+    }
+  },
+  "attendance_note": "Prospect registered = filled in the flight or non-flight form. Rep registered only = on the rep approval sheet with no form. Checked in = pre-registered people on the check-in list. Cancellations and HubSpot-form-only sign-ups are left out.",
+  "deals": [
+    {
+      "division": "Aesthetics",
+      "account": "Example Med Spa A",
+      "product": "Stellar M22",
+      "amount": 65000,
+      "kind": "capital",
+      "attended": "checked-in",
+      "rep": "Rep One",
+      "close_date": "Mar 7",
+      "found_in": [
+        "Tracker",
+        "AES campaign"
+      ],
+      "note": "Checked in Mar 7"
+    },
+    {
+      "division": "Aesthetics",
+      "account": "Example Dermatology B",
+      "product": "UltraPulse Alpha",
+      "amount": 150000,
+      "kind": "capital",
+      "attended": "rep-reported",
+      "rep": "Rep Two",
+      "close_date": "Mar 9",
+      "found_in": [
+        "Tracker",
+        "AES campaign",
+        "Rep email"
+      ],
+      "note": "Rep-reported; not on check-in or pre-show lists"
+    },
+    {
+      "division": "Aesthetics",
+      "account": "Example Laser C",
+      "product": "AcuPulse",
+      "amount": 60000,
+      "kind": "capital",
+      "attended": "no",
+      "rep": "Rep Three",
+      "close_date": "Mar 10",
+      "found_in": [
+        "Tracker",
+        "AES campaign"
+      ]
+    },
+    {
+      "division": "Vision",
+      "account": "Example Eye Care D",
+      "product": "OptiLIFT",
+      "amount": 70000,
+      "kind": "capital",
+      "attended": "checked-in",
+      "rep": "Rep Four",
+      "close_date": "Mar 8",
+      "found_in": [
+        "Account sweep only",
+        "no campaign"
+      ],
+      "note": "Checked in Mar 6 (2 people)"
+    },
+    {
+      "division": "Vision",
+      "account": "Example Optometry E",
+      "product": "OptiLIGHT",
+      "amount": 72000,
+      "kind": "capital",
+      "attended": "no",
+      "rep": "Rep Five",
+      "close_date": "Mar 7",
+      "found_in": [
+        "Tracker",
+        "VIS campaign"
+      ]
+    },
+    {
+      "division": "Vision",
+      "account": "Example Vision F",
+      "product": "Service contract",
+      "amount": 20000,
+      "kind": "service",
+      "attended": "checked-in",
+      "rep": "Rep Six",
+      "close_date": "Mar 9",
+      "found_in": [
+        "Account sweep only",
+        "no campaign"
+      ]
+    }
+  ],
+  "division_notes": {
+    "Aesthetics": "Amounts are as entered in Salesforce. Example Dermatology B is $150,000 in Salesforce and $155,000 on the floor tracker.",
+    "Vision": "Example Eye Care D was found by the account sweep: Won on a new opportunity that was on no show campaign."
+  },
+  "comparison": {
+    "event": "Previous City",
+    "window_note": "Previous City = 2 weeks after the show; Example City = 1 week",
+    "capital": {
+      "Aesthetics": {
+        "deals": 4,
+        "amount": 300000
+      },
+      "Vision": {
+        "deals": 3,
+        "amount": 200000
+      }
+    }
+  },
+  "takeaways": [
+    "<b>Invented example:</b> replace every value with the show's verified figures."
+  ],
+  "footnote": "Conversion = sales ÷ pre-show pipeline; lift = sales ÷ expected value − 1; ASP = sales ÷ purchases. Deals = Won in Salesforce at the Salesforce amount, from the tracker, both show campaigns and an account-level sweep.",
+  "appendix_note": "Not counted (not Won in Salesforce on the run date): Example Spa G ($90,000, 6 – In House). Closed before the show, not counted: Example Clinic H."
+}

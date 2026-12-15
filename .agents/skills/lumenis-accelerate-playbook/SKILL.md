@@ -39,6 +39,7 @@ Steps without an agent of their own use the reference here:
 |---|---|---|
 | E1, E2, E13, E14 | Room map, device list, arrival and huddles, registration desk | [Standard show setup](references/standard-show-setup.md) |
 | L0, L2 | Launch day; T-1 pre-flight | [Launch day and pre-flight](references/launch-and-preflight.md) |
+| Post-show | Results summary: verified deals, attended versus leadership-reported sales | [Results summary](../lumenis-accelerate-results-summary/SKILL.md) |
 
 ## Gates
 
