@@ -37,6 +37,8 @@ The folder column is where the **built document** is saved. The uploaded **print
 
 `<Product line>` is the product's existing library folder, such as `Dry Eye - OptiLight & OptiPLUS` or `OptiLIFT`. Company-wide pieces go in `General & Corporate`. Confirm the folder exists today before uploading. Marketplace categories follow the same product grouping.
 
+Not every product folder has file-type subfolders. On 2026-12-15 `Duet-Trio` had none: its brochures, clinical book and ROI piece sit directly in it. Where the subfolder doesn't exist, save in the product folder itself and don't create it.
+
 ## 1. Look up the print spec
 
 Read the specs sheet live and find the row whose **Asset Type** matches the piece. Use every column: Document Type, Color, Impressions, Sheets, Paper Stock, Printing, Full Bleed, Binding, Fold, Ship Folded and Special Instructions.
@@ -63,6 +65,8 @@ A two-page letter PDF is a one-pager with two sides, not a mismatch: build it as
 5. **Save** the new document. On the save screen choose **Save To** (the product folder's file-type subfolder from the [mapping table](#mimeo-mapping-at-a-glance), such as `<Product line>/Brochures & Sell Sheets`; see the [current structure](../../../../guides/mimeo-library-and-portal-cleanup.md#the-structure-we-landed-on)), **Save As** (the name) and a one-line **Description**. (The ordering guide's "never save from the editor" protects existing items; a new build has to be saved.) Reopen it, check every setting against the spec row, and leave with **Cancel**.
 6. Copy the library item's link for the catalog: the item's link in the library list, `…/Builders/OpenStoreItemDocument.aspx?StoreItemId=<id>&section=library`. Keep the `StoreItemId` for step 4.
 
+**Trifold Brochure** (observed 2026-12-15, a 2-page letter landscape print PDF): **Create** next to the uploaded file, then the **Brochures** product group, opens the builder as a flat Single Sheet / Flyer on 28 lb paper. Change **Product Type** to **Landscape › 3 Panel Letter Fold Brochure** (Ship becomes **Folded**), **Paper Stock** to **100 lb Glossy White Paper** and **Print To Edge** to **Enabled**. Both pages print front and back on one sheet. This confirms the Trifold Brochure row as double-sided.
+
 ## 3. Choose the marketplaces
 
 | Piece | Customer Marketplace | Employee Marketplace |
@@ -80,6 +84,12 @@ Take B2C or B2B from the catalog's `Audience` for the piece. If it isn't recorde
 
 1. **Open the publish page yourself; the agent publishes, not the person.** In My Library, **Publish** opens the marketplace in a new tab, which a browser driven by an agent may block. Instead, open `https://marketplace.mimeo.com/PublishNewCatalogItems.aspx?StoreItemId=<id>&` in the same tab, using the `StoreItemId` from step 2.6. It's the same **Publish Products** page; opening it publishes nothing. Don't ask the person to click Publish. Use Publish only to create a new marketplace item; to recategorize an existing one, use the storefront item editor ([portal mechanics](../../../../guides/mimeo-library-and-portal-cleanup.md#portal-mechanics)), or a duplicate is created.
 2. Tick the marketplaces from step 3, choose each one's category in its row, and click **Publish To All Checked**. On this page the Employee Marketplace is listed as **Lumenis Employee Print Portal** and the Customer Marketplace as **Lumenis Vision Customer Print Portal**. Leave **Lumenis** and **Lumenis Distributor Portal** unticked.
+
+   **No matching category in a marketplace.** If a marketplace's category list has nothing for the product (on 2026-12-15 the Customer Marketplace had no Digital Duet category), don't publish that marketplace under another product's category. Stop and ask the person; adding a category is a portal admin change ([Authorization](#authorization)). With their OK:
+   1. In Marketplace administration (`marketplace.mimeo.com/AdminConsole.aspx`), click **Edit** on that marketplace, then **Categories**.
+   2. In **Category Name**, use the name the other marketplace already uses for the product (for example `Digital Duet & Digital Trio`), with **Parent Category** None. The name field opens a **Model Editor** that saves `&` as the text `&amp;`; after its **Save**, correct the field to the plain name before clicking **Save »**.
+   3. A new category lands at the bottom of **Current Hierarchy**. Move it into alphabetical place with **Up**, as in the other marketplace, then click **Save & Publish**. Nothing goes live until then.
+   4. Reopen the publish page. The new category is now in that marketplace's row. Publishing one marketplace at a time is fine.
 3. Mimeo then opens each product's settings on its storefront. Each marketplace gets its own Product Settings screen; configure each one you published to.
 4. Set:
 
@@ -87,7 +97,7 @@ Take B2C or B2B from the catalog's `Audience` for the piece. If it isn't recorde
 |---|---|
 | Display Name | The catalog's plain asset name, such as `OptiLIGHT Patient Brochure US`. No control ID or file extension. |
 | Status | Active, with no date range unless the piece expires. |
-| Categories | The product's existing category and, where it has one, the matching sub-category. Wait for the checkboxes to load before ticking. Don't add or rename categories here. |
+| Categories | The product's existing category and, where it has one, the matching sub-category. Wait for the checkboxes to load before ticking. Don't add or rename categories here; a missing category is added in portal admin (step 2). |
 | Tags | Control ID, product name and the 9-digit product code if there is one. |
 | Product Description | One line on what the piece is and who it's for. |
 | Document Preview | Mimeo-generated preview. |
@@ -104,7 +114,7 @@ Take B2C or B2B from the catalog's `Audience` for the piece. If it isn't recorde
 Do this in the same run as the content-hub catalog update:
 
 - **Catalog row:** `Mimeo` gets the library item link. The customer print-order field gets the Customer Marketplace Product Details Link, and only when the piece was published there and read back. An Employee Marketplace or library link is never a customer print link.
-- **Placements:** one row each for the library item and each marketplace product.
+- **Placements:** one row each for the library item and each marketplace product. Platform is `Mimeo` for the library item, `Mimeo Employee Print Portal` or `Mimeo Vision Customer Print Portal` for a product. Source ID is `mimeo:<StoreItemId>` for the library item, `mimeo-employee:<item id>` or `mimeo-customer:<item id>` for a product. The item ID is the GUID in the product thumbnail's `ItemId=` on the storefront. The Link holds the labeled category link when there's no stable product link.
 - **Mimeo Library sheet:** add or update the item's row.
 - Record anything not finished on the catalog row, such as "Customer Marketplace publish pending: approval".
 
@@ -134,3 +144,4 @@ Open items:
 - Print files were moved into `Print Files` with Move/Copy on 2026-12-08; uploading straight into that folder and building from there hasn't been run yet. Whether quote print files also go there is unconfirmed.
 - The Publisher's Guide screens are older than the current Mimeo site and may have moved.
 - Run end to end once on the Employee Marketplace only. The Customer Marketplace publish, bound documents and Aesthetics are untested.
+- 2026-12-15: a B2C trifold (Digital Duet SLT Patient Brochure, PB-00076030 Rev B) was built and published to both marketplaces. Adding the missing Customer Marketplace category followed Kaelyn Gray's OK for that piece. The Customer Marketplace's settings screen and storefront behaved like the Employee one, again with no stable product link. Folding the earlier "Employee Marketplace only" and "Trifold inferred" notes into the status line is left to the open Canada-quotes branch, which edits those lines.
