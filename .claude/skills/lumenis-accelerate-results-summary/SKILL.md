@@ -1,6 +1,6 @@
 ---
 name: lumenis-accelerate-results-summary
-description: After an Accelerate, verify what was sold and who attended, then build the three-page results summary (Aesthetics, Vision, combined) with leadership-reported versus attended sales, pipeline conversion, lift, ASP and products. Checks every deal against live Salesforce, sweeps every registered account for Won deals nobody reported, cross-checks rep or leadership claims, notes rep-reported attendance on the attendance sheet and drafts the reply to whoever sent the claims. Use about a week after the show and again whenever someone sends updated results. Reads Salesforce; writes only notes and rep-reported rows on the attendance Smartsheet.
+description: After an Accelerate, verify what was sold and who attended, then build the results summary (Aesthetics, Vision and combined pages plus an appendix listing every deal and how it was counted) with leadership-reported versus attended sales, pipeline conversion, lift, ASP and products. Checks every deal against live Salesforce, sweeps every registered account for Won deals nobody reported, cross-checks rep or leadership claims, notes rep-reported attendance on the attendance sheet and drafts the reply to whoever sent the claims. Use about a week after the show and again whenever someone sends updated results. Reads Salesforce; writes only notes and rep-reported rows on the attendance Smartsheet.
 ---
 
 # Accelerate results summary
@@ -84,13 +84,15 @@ python3 scripts/build-accelerate-results-summary.py <show>-results.json <show>-r
 
 On Windows use `msedge --headless --print-to-pdf=...`. The script prints each division's leadership and attended totals; compare them with your own count from step 2.
 
-**The PDF must be exactly three pages.** Count `/Type /Page` objects in the file. If it runs over, shorten the division notes, takeaways or footnote; don't shrink the type.
+**The PDF must be exactly four pages:** Aesthetics, Vision, combined, and the deal appendix. Count `/Type /Page` objects in the file. If it runs over, shorten the division notes, takeaways, footnote or the appendix `note` text; don't shrink the type.
 
-Look at each page before sending it: KPI blocks, the products table, and on page 3 the leadership-versus-attended table, comparison and takeaways.
+Look at each page before sending it: KPI blocks, the products table, on page 3 the leadership-versus-attended table, comparison and takeaways, and on page 4 that every counted deal is listed with its checks.
+
+**The appendix** lists every counted deal by division: account, rep, product, close date, Salesforce amount, a ✓ for leadership reported, a ✓ for attended (✓* when only the rep reports attendance) and how it was counted (where it was found, then the attendance basis). Division totals at the bottom must equal pages 1 and 2. Use `appendix_note` to list deals that were claimed but not counted (still open, closed before the show), with their Salesforce stage and amount, so a reader can see what was left out and why.
 
 ### 7. Report back and draft the reply
 
-Give the user the PDF and, in a short table, each place a claim and Salesforce differ (claim, Salesforce, what the report uses and why). Then list:
+Give the user the PDF and the show file (keep the show file next to the PDF so the next update starts from it) and, in a short table, each place a claim and Salesforce differ (claim, Salesforce, what the report uses and why). Then list:
 
 - Deals found only by the sweep.
 - Campaign gaps (a Won deal on no show campaign or on the other division's campaign). The fix is in [tradeshow deal attribution](../lumenis-tradeshow-deal-attribution/SKILL.md); this agent doesn't change Salesforce.
@@ -114,6 +116,8 @@ If the run started from someone's email, draft a reply in the user's voice: Sale
 An invented example: [references/results-example.json](references/results-example.json).
 
 - `deals`: one entry per Won opportunity. `division` is `Aesthetics` or `Vision`; `kind` is `capital` or `service`; `amount` is a number (Salesforce amount); `attended` is `checked-in`, `rep-reported` or `no`; `product` is the products-table line the deal belongs to (deals with the same text are grouped).
+- Appendix fields on each deal: `rep`, `product_detail` (the specific product, if different from `product`), `close_date` (for example `Dec 8`), `found_in` (list: `Tracker`, `AES campaign`, `VIS campaign (wrong division)`, `Rep email`, `Account sweep only`, `no campaign`...) and `note` (the attendance basis, for example `Checked in Dec 5 (4 people)`; defaults to checked in / rep-reported / did not check in).
+- `appendix_note`: deals claimed but not counted, with Salesforce stage and amount.
 - `pipeline`: open pipeline and expected value per division; `pipeline_source` names where they came from.
 - `attendance`: per division, `people` and `accounts`, each with `prospect`, `rep_only` and `checked_in`.
 - `attendance_note`, `division_notes`, `footnote`: plain text. `division_notes` carries the Salesforce-versus-claim corrections for that division.

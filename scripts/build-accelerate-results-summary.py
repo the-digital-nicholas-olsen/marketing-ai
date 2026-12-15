@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the post-show Accelerate results summary (one page per division plus a combined page).
+"""Build the post-show Accelerate results summary (one page per division, a combined page and a deal appendix).
 
     python3 scripts/build-accelerate-results-summary.py <show>-results.json <show>-results.html
 
@@ -211,7 +211,38 @@ def page(show, div):
     return h + '</div>'
 
 
+ATTENDED_TEXT = {'checked-in': 'Checked in', 'rep-reported': 'Rep-reported (not checked in)', 'no': 'Did not check in'}
+
+
+def appendix(show):
+    """Every counted deal, by division: where it was found and how it was counted."""
+    h = (f'<div class="page"><div class="title" style="background:#111;color:#fff">Appendix: every deal counted ({e(show["event_short"])})</div>'
+         '<div class="def"><b>Leadership reported</b> ✓ = counted in leadership-reported sales (Won in Salesforce, closed on or after show day). '
+         '<b>Attended</b> ✓ = counted in attended (on-site + pull-through) sales; ✓* = the rep reports the customer was at the show but nobody from the account checked in. '
+         '<b>How it was counted</b> = where the deal was reported or found (tracker, show campaign, rep email, account sweep), then the attendance basis. Amounts are always the Salesforce amount.</div>')
+    for div in DIVISIONS:
+        bg, fg = COLORS[div]
+        ds = sorted([d for d in show['deals'] if d['division'] == div], key=lambda d: (d['kind'] == 'service', -d['amount']))
+        if not ds:
+            continue
+        h += (f'<h3>{div}</h3><table class="ap"><tr style="background:{bg};color:{fg}"><th>Account</th><th>Rep</th><th>Product</th>'
+              '<th class="n">Closed</th><th class="n">Amount</th><th class="c">Leadership reported</th><th class="c">Attended</th><th>How it was counted</th></tr>')
+        for d in ds:
+            mark = {'checked-in': '✓', 'rep-reported': '✓*', 'no': ''}[d['attended']]
+            how = '; '.join(x for x in (', '.join(d.get('found_in', [])), d.get('note') or ATTENDED_TEXT[d['attended']]) if x)
+            h += (f'<tr><td>{e(d["account"])}</td><td>{e(d.get("rep", ""))}</td><td>{e(d.get("product_detail") or d.get("product", ""))}</td>'
+                  f'<td class="n">{e(d.get("close_date", ""))}</td><td class="n">{money(d["amount"])}</td><td class="c">✓</td><td class="c">{mark}</td><td>{e(how)}</td></tr>')
+        v, n = totals(ds)
+        av, an = totals([d for d in ds if is_att(d)])
+        h += (f'<tr class="tot"><td colspan="4">Total ({plural(n, "deal", "deals")}; attended {an})</td><td class="n">{money(v)}</td>'
+              f'<td class="c">{money(v)}</td><td class="c">{money(av)}</td><td></td></tr></table>')
+    if show.get('appendix_note'):
+        h += f'<p class="note">{e(show["appendix_note"])}</p>'
+    return h + '</div>'
+
+
 CSS = '''@page{size:Letter;margin:0.45in 0.55in}
+table.ap td,table.ap th{font-size:8pt;padding:1.5px 4px;line-height:1.15}.c{text-align:center}
 body{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;color:#1d1d1d;font-size:10.5pt;margin:0}
 .page{page-break-after:always}.page:last-child{page-break-after:auto}
 .title{font-size:19pt;font-weight:700;padding:3px 6px;margin-bottom:10px}
@@ -240,7 +271,7 @@ def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     show = load(sys.argv[1])
-    body = ''.join(page(show, d) for d in (*DIVISIONS, 'Combined'))
+    body = ''.join(page(show, d) for d in (*DIVISIONS, 'Combined')) + appendix(show)
     doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{e(show["event"])} Results Summary</title><style>{CSS}</style></head><body>{body}</body></html>'
     open(sys.argv[2], 'w').write(doc)
     for div in (*DIVISIONS, 'Combined'):
