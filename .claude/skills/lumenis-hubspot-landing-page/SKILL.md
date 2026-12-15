@@ -39,6 +39,7 @@ Publishing follows AGENTS.md and existing task authorization. Never imply a draf
 - Base64 images or fonts inside the module.
 - Moving a local file into HubSpot by typing or pasting its contents into a browser. Upload it with `hs filemanager upload`.
 - Appending to the Custom HTML source instead of replacing it.
+- `{#`, `{{` or `{%` anywhere in the module, including compact CSS like `{#id`. HubSpot reads them as HubL and silently cuts the page off ([details](references/editor-and-css.md#template-and-css-lessons)).
 - Editing global header or footer resources from a single page.
 - Hiding the legal footer without its approved replacement in place.
 - Two editors open on the same page.
