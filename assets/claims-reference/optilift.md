@@ -15,7 +15,7 @@ Source materials reviewed for the first pass (2026-09-09), kept for the rows tha
 Source materials reviewed or re-read on 2026-10-08 (current revisions):
 
 - **Patient brochure, newer revision** — "OptiLIFT - Patient Brochure" (PB-00088980, Rev B), 2-page press layout. Page numbers below follow the extracted text order (p.1 carries the Indication for Use and reference list; p.2 carries the headline statistics).
-- **Practice brochure** — "OptiLIFT Brochures - B2B" (PB-00086630, Rev A, © 2025), 6-page digital layout (four identical copies on file).
+- **Practice brochure** — "OptiLIFT Brochures - B2B" (PB-00086630, Rev A, © 2025), 6-page digital layout and 2-page print layout. Four copies are on file: a digital and a print export from 6 Feb 2025, and a digital and a print export from 30 Mar 2025. All four print the same control ID and revision. The text of each February copy matches its March copy except for one word on the first page, where the February copies misspell the product as "OptLIFT" ("OptLIFT, an innovative, non-invasive device…"). Use the 30 Mar 2025 copies (checked 2026-12-15).
 - **Clinical-study one-pager** — "OptiLIFT Clinical study One-Pager" (PB-00087480, Rev A), 1 page.
 - **Clinical in-service deck** — "OptiLIFT Clinical In Service Presentation" (PB-00087460, Rev A), 75 slides as extracted. **This file contains no study-result slides and none of the citations the unmerged branch listed for slides 18-36** (see Notes OL-N8).
 - **Quick Reference Guide** — PB-00094762, Rev A, 8 pages.
