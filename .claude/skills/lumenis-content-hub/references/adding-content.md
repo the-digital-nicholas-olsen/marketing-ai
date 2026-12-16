@@ -91,11 +91,11 @@ The final searchable sheet is **Content Library Catalog**. The similarly named *
 
 For new audit records, use the live Intake fields: `Asset Name`, `Division`, `Product`, `Folder`, `Platform`, `Link`, `File Name`, `Control ID`, `Revision`, `Replaces`, `Notes`, `Intake Status`, `Added By`, and `Added On`. Store missing-platform requirements and check outcomes in `Notes` if there is no dedicated field; do not invent picklist statuses. The same agent completes final-sheet writes as part of this task.
 
-## Check the trade show kiosk (brochures)
+## Check the trade show kiosk (brochure revisions)
 
-For every brochure update, a new revision or a new brochure for a product, check whether the offline trade show kiosk needs it. The kiosk holds its own copies and isn't in the Catalog or Placements, so a catalog update alone won't flag it. Look in the kiosk's `products.js` for the product: if it lists an older revision, or has no brochure for that audience (B2B or B2C) and the new piece should be there, swap or add it with [trade show brochure kiosk](tradeshow-kiosk.md#add-a-brochure-or-swap-in-a-new-revision). If you can't reach the kiosk folder, record the kiosk swap as a remaining action on the Catalog row.
+For every new revision of a brochure, check whether the offline trade show kiosk holds the older revision. A brand-new brochure doesn't need this check. The kiosk holds its own copies and isn't in the Catalog or Placements, so a catalog update alone won't flag it. Look in the kiosk's `products.js` for the product: if it lists an older revision, swap in the new one with [trade show brochure kiosk](tradeshow-kiosk.md#add-a-brochure-or-swap-in-a-new-revision). If you can't reach the kiosk folder, record the kiosk swap as a remaining action on the Catalog row.
 
-Report the canonical asset and final Catalog link, its format/platform destinations, the kiosk result for a brochure (updated, swap pending, or not on the kiosk), catalog completion, and any remaining verification/publication or mirror-sync work separately. Say “catalogued; platform verification pending” when that is the actual result, not “fully verified.” Keep actual files, URLs, operational paths/IDs and completion evidence in the private work system, not GitHub.
+Report the canonical asset and final Catalog link, its format/platform destinations, the kiosk result for a brochure revision (updated, swap pending, or not on the kiosk), catalog completion, and any remaining verification/publication or mirror-sync work separately. Say “catalogued; platform verification pending” when that is the actual result, not “fully verified.” Keep actual files, URLs, operational paths/IDs and completion evidence in the private work system, not GitHub.
 
 ## Retire an old version
 
