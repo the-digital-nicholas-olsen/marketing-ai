@@ -44,6 +44,8 @@ If any of these is missing or unclear, stop and ask.
 
 The names are close, so pick from the full name. Search again each order, because bundles can be added or renamed. If the request could mean more than one bundle, stop and ask.
 
+What each bundle contains is listed on its row in the Content Library Catalog. When a bundle's contents change in Mimeo, update the catalog as described in [Mimeo kits and bundles](../.agents/skills/lumenis-content-hub/references/adding-content.md#mimeo-kits-and-bundles).
+
 ## 2. Add it to the cart
 
 1. Tick the bundle's row and click **Add to Cart** in the toolbar. It always adds a quantity of 1.
