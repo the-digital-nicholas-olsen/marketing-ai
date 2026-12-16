@@ -39,7 +39,18 @@ The kiosk holds its own copies of the brochures, so it is one more place to upda
    - It retries when OneDrive briefly locks a PDF while syncing, which can make `pdfinfo` return nothing.
 5. Open the kiosk and check the brochure: it opens in the zoom viewer (with the **− / Fit / +** buttons), the pages sit side by side as expected, and it is the new revision.
 6. Get the change onto every kiosk computer (see [Put the kiosk on another computer](#put-the-kiosk-on-another-computer)). A computer with the shared OneDrive folder picks it up by itself when it next has internet. A computer with its own copy (for example `C:\Kiosk`) needs the whole updated folder copied over it, including `pages`.
-7. If the brochure PDFs have been uploaded to HubSpot for the phone download, replace the file there too, so a visitor gets the same revision they saw on the kiosk.
+7. Put the same PDF in HubSpot for the phone download, so a visitor gets the revision they saw on the kiosk (see [The phone download](#the-phone-download-hubspot)). Upload it with `hs filemanager upload` to the `vision-tradeshow-kiosk-brochures` folder. Fetch it back and compare checksums, and check that its public `hubfs` address opens the PDF. For a new revision, change the file name in the page source's `BROCHURES` list, paste the whole source into the page's Custom HTML module, and publish.
+
+## The phone download (HubSpot)
+
+Each QR code opens one HubSpot landing page, built with the `lumenis-hubspot-landing-page` skill. The visitor fills in a short form, and the page then shows a **Download brochure** button for that product's PDF.
+
+- **Evergreen, on purpose.** The page, its form and its address carry no show or quarter: `information.lumenis.com/vis-us-tradeshow-kiosk-brochure-download`, and every QR link carries `utm_campaign=vis-us-tradeshow-kiosk-brochure-download`. The kiosk works at any show without changes, and the printed or on-screen QR codes never point at a dead page. This is an exception to the `VIS-US-<campaign>-<Qn YYYY>` naming in `scripts/name.mjs`, decided by Kaelyn on 2026-12-15. Don't clone a new page per show.
+- **Which PDF.** The QR link sends the product as `utm_content` (the product `id` in the kiosk's `products.js`) and the audience as `utm_term` (`b2b` for practices, `b2c` for patients). The page source's `BROCHURES` list maps each product `id` to a B2B and a B2C file name in the `vision-tradeshow-kiosk-brochures` File Manager folder. Keep the `id` values the same in both places.
+- **Show tagging is optional.** `showName` in `products.js` fills the hidden Event Name field when it is set. Left blank, leads are tagged only by the evergreen campaign.
+- **HubL:** `{#` anywhere in the Custom HTML source starts a HubL comment and cuts the module off. Keep a space after `{` in CSS.
+- **Pasting the source:** the module's code box takes the whole file. Read it back from the editor and compare a checksum with the local file before publishing.
+- **Check after a change:** open the live page once for each product and audience with the kiosk's own link, and check that the heading and the download button match. Then scan the codes on the kiosk screen with a phone.
 
 ## Put the kiosk on another computer
 
@@ -72,7 +83,8 @@ That is the plain-PDF fallback: the kiosk found no page images for that file.
 
 ## Open items
 
-- 2026-12-15: the brochure PDFs aren't in HubSpot yet, so step 7 has not been run. The HubSpot page also needs a practice (B2B) link for triLIFT 2.0, which now has a practice brochure on the kiosk.
+- 2026-12-15: all 11 kiosk brochures are in HubSpot and the page is live. All 12 links (6 products, practice and patient) were checked on the live page. The QR codes as drawn on the kiosk screen haven't been scanned with a phone yet, and no test submission has been made (waiting on marketing operations, so a test lead notifies no one).
+- 2026-12-15: the form has no reCAPTCHA, data-permission or privacy-policy text, like the form it was cloned from. Confirm the consent wording with marketing operations.
 - 2026-12-15: the triLIFT practice brochure on the kiosk is the print PDF (no digital version exists yet). Swap in the digital PDF when there is one.
 - Pinch-to-zoom was built for touch screens but tested only with a mouse; check it on the kiosk's touch screen before a show.
 - 2026-12-15: the idle reload was tested in a browser on the editor's computer, not on a kiosk computer. Sharing the kiosk through a synced OneDrive folder hasn't been tried on a kiosk computer yet, and it isn't confirmed whether "Anyone with the link" sharing is allowed.
