@@ -99,6 +99,30 @@ That is the plain-PDF fallback: the kiosk found no page images for that file.
 - **Kiosk computer's own copy is out of date:** copy the folder over again, including `pages`.
 - **Opened in an AI client's built-in browser pane as a local file:** that pane doesn't load the kiosk's local scripts, so neither the product list nor the page images load. Test in Edge or Chrome, or through a local web server.
 
+## Ideas to improve it (not built)
+
+Suggested 2026-12-15, after the first phone test. None of these are on the kiosk or the page yet. Most useful first.
+
+**For the visitor**
+
+1. **Email the brochures after the form.** A HubSpot follow-up email with every download link avoids the press-and-hold step, and the visitor can open the files later, away from weak show-floor signal. The same workflow can alert the rep and tag the lead for the show. Marketing operations approves the email and who is notified.
+2. **Shorten the form.** It asks for 9 fields (name, email, phone, country, practice, position, specialty, postal code). Confirm with marketing operations which ones Salesforce routing needs, and let HubSpot skip fields it already knows for a returning contact.
+3. **Match the submit button to the brand.** The form's button is blue with rounded corners; the corporate brand system calls for black, square-cornered, all-caps buttons. Change it in the form's Style settings, not the page code.
+4. **Use smaller PDFs.** The UltraPulse Alpha practice brochure is about 8.5 MB, and the triLIFT practice brochure is the print file (about 3.4 MB). Smaller digital versions download faster on a busy show floor.
+
+**At the booth**
+
+5. **Put up a printed backup sign.** One QR code to the same page works when the kiosk screen is busy or down. Use the QR sign masters and fill script in [QR placeholder masters](../../../../templates/qr-placeholder-masters.md).
+6. **Set `showName` at each show.** It costs nothing and shows which show each lead came from; without it every lead is tagged only as the kiosk.
+
+**Upkeep**
+
+7. **Keep one brochure list.** The kiosk's `products.js` and the page source's `BROCHURES` list the same files, so a new revision means two edits and a paste. A small script could build the page's list from `products.js`.
+8. **Publish the page without copy and paste.** The page is one Custom HTML module, so every change is pasted by hand. As a coded HubSpot module uploaded with `hs upload`, updates can be published directly, and the brochure list could become module fields anyone edits in HubSpot.
+9. **Let the remembered visit expire.** After one submission a phone skips the form for good, so a booth tablet used once for a test never shows the form again. An expiry of about 30 days avoids that.
+
+Also: [brochure-tap tracking](#optional-track-brochure-taps-not-built) above, and the open items below.
+
 ## Open items
 
 - 2026-12-15: all 11 kiosk brochures are in HubSpot and the page is live. All 12 links (6 products, practice and patient) were checked on the live page, and a phone test passed: QR scanned, form submitted, brochure list shown and a brochure saved to the phone. Still to check: whether the submission reaches Salesforce with the right product and show values (ask marketing operations before more test submissions, so a test lead notifies no one).
