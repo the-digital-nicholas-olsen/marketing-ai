@@ -110,7 +110,7 @@ Do this in the same run as the content-hub catalog update:
 
 ## New revision of an existing piece
 
-Build and publish the new revision as above. Set the older revision's marketplace products to **Inactive** only when the person authorizes retiring it, and don't delete them or the library item. Update the catalog lifecycle as in [Retire an old version](adding-content.md#retire-an-old-version). For Vision, also put the new revision in every Mimeo closing folder and Tradeshow in a Box that held the old one, and update the Print Planner's Internal Draft and Mimeo Cart sheets. Then archive the old Mimeo document; don't delete it. See [swap a revision everywhere it's ordered](adding-content.md#swap-a-revision-everywhere-its-ordered-vision).
+Build and publish the new revision as above. Set the older revision's marketplace products to **Inactive** only when the person authorizes retiring it, and don't delete them or the library item. Update the catalog lifecycle as in [Retire an old version](adding-content.md#retire-an-old-version). For Vision, also put the new revision in every Mimeo closing folder, Tradeshow in a Box and rep kit that held the old one, and update the Print Planner's Internal Draft and Mimeo Cart sheets. Then archive the old Mimeo document; don't delete it. See [swap a revision everywhere it's ordered](adding-content.md#swap-a-revision-everywhere-its-ordered-vision).
 
 ## Examples
 
