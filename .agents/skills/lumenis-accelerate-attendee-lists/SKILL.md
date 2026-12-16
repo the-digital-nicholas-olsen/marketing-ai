@@ -124,7 +124,7 @@ The badge vendor file (fields in the table below) is cut from this workbook.
 
 ### OneTap sign-up link stays the same
 
-Since 2026-12-02 every show uses the same OneTap sign-up link, QR code and sign (agreed by EJ and Kaelyn), so nobody sends a new link before a show. The step that did this (E23) was removed from the Accelerate template. On show day, Kaelyn only makes sure the sign is displayed at the front desk (L7). If the standing link ever changes, EJ sends the new one to Kaelyn and the sign is rebuilt from the [OneTap registration QR sign template](../../../templates/onetap-registration-qr-sign.md).
+Since 2026-12-02 every show uses the same OneTap sign-up link, QR code and sign (agreed by EJ and Kaelyn), so nobody sends a new link before a show. The step that did this (E23) was removed from the Accelerate template. On show day, the assigned marketer (the onsite marketing logistics role; see [Show Days owners](../lumenis-accelerate-playbook/SKILL.md#show-days-owners)) only makes sure the sign is displayed at the front desk (L7). If the standing link ever changes, EJ sends the new one to Kaelyn and the sign is rebuilt from the [OneTap registration QR sign template](../../../templates/onetap-registration-qr-sign.md).
 
 ### OneTap archive before upload (L1)
 
