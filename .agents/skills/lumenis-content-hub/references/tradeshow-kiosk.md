@@ -60,6 +60,16 @@ Each QR code opens one HubSpot landing page, built with the `lumenis-hubspot-lan
 - **Pasting the source:** the module's code box takes the whole file. Read it back from the editor and compare a checksum with the local file before publishing.
 - **Check after a change:** open the live page once for each product and audience with the kiosk's own link, and check the heading and that the scanned brochure comes first in the list. Then scan a code on the kiosk screen with a phone, submit the form and download a brochure. In a desktop browser, clear the site's stored data (or use a private window) to see the form again.
 
+### Optional: track brochure taps (not built)
+
+Not on the page today. Considered 2026-12-15 and left for later. If the team wants to know which brochures each visitor takes, the page could record each button tap:
+
+- **Per person, in HubSpot:** an event on the contact's activity timeline with the product, practice or patient, and device type. HubSpot custom behavioral events need Marketing Hub Enterprise; on Professional, a tracked page view per tap gives a similar timeline entry. Later scans still count toward the same contact, because the phone is remembered after the first form.
+- **Totals, in Google Analytics:** a "brochure tap" event with the same details, sent through the page's existing Google Tag Manager setup.
+- **Device on the contact:** a hidden form field filled with the device type. This needs a contact property, created by marketing operations so it doesn't duplicate an existing one.
+
+What it can't tell: the exact phone model (phones no longer share it with websites), and whether a file actually saved, because press and hold, then Download Linked File, happens in the phone's own menu. It counts taps, not saved files. Visitors who decline cookies in the privacy banner aren't tracked, so counts run low.
+
 ## Put the kiosk on another computer
 
 The kiosk is a whole folder, about 50 MB, not one file: `index.html` alone opens to an empty menu. That is too big to email, so share it one of two ways. Which one depends on whether the kiosk computer can sign in to OneDrive with a Lumenis account.
