@@ -49,7 +49,7 @@ Read [how the hub is organised](references/hub-structure.md) before the first se
 Short version (full rules in [adding and retiring content](references/adding-content.md)):
 
 1. Read the supplied file or existing intake row and search the catalog for its control ID and title. Confirm revision, language, market, audience and replacement relationship.
-2. Reuse platform choices already supplied. Ask once for unresolved destinations: Modus, PartnerZone and/or Mimeo. Always include OneDrive and the content library. Distinguish checking an existing platform copy from publishing a new one.
+2. Reuse platform choices already supplied. Ask once for unresolved destinations: Modus, PartnerZone and/or Mimeo. Always include OneDrive and the content library. If the piece is a verified new revision, ask in the same question whether to archive the old one (OneDrive `7 Archive`; Mimeo active folders and marketplace products), even if nobody mentioned it; see [retire an old version](references/adding-content.md#retire-an-old-version). Distinguish checking an existing platform copy from publishing a new one.
 3. Verify the file in its correct OneDrive folder, uploading only if needed and authorized. Do not duplicate a correctly filed copy.
 4. Check each selected platform for the exact asset and revision. Inspect the actual file, not only the listing title. Record verified links; keep older revisions separate. Complete authorized uploads where supported, or record the specific remaining platform action. For Mimeo, build the piece from the print-ready PDF only (never the digital version) to its print spec and publish it to the right marketplaces with [Build and publish in Mimeo](references/mimeo-publishing.md): B2C pieces go to the Customer and Employee Marketplaces, B2B pieces to the Employee Marketplace only, and quotes to neither.
 5. Create or update the final Content Library Catalog row and associated Placements now, with one name and separate format/platform links; read them back. Record any unfinished platform check visibly on the final row. Update existing Intake records to `Catalogued` once the catalog and placements are saved, without implying that every platform check is complete. Synchronize maintained inventory copies in the same run where accessible; never defer final cataloging solely to a later inventory refresh.
@@ -73,7 +73,7 @@ Check before sending: the asset passed its check (for a webinar flyer, [lumenis-
 ## Do not
 
 - Replace live catalog data with a historical export or defer a known asset solely because an offline inventory is unavailable. Apply targeted catalog/placement updates and preserve them in future refreshes as described in [adding content](references/adding-content.md#update-the-library-and-close-intake).
-- Delete, move or rename files in OneDrive or Mimeo that other people use. Ask Nicholas.
+- Delete, move or rename files in OneDrive or Mimeo that other people use. Ask Nicholas. The exception is archiving a superseded revision after the requester says yes to the archive question; never delete.
 - Put files, file links, sheet links or sheet IDs in this repository. This repository is public; the hub and the files stay in Smartsheet, SharePoint and Mimeo.
 - Treat a file's presence in the hub as approval to use it. Check the claims and regulatory references, brand review and the piece's own revision.
 
