@@ -1,11 +1,11 @@
 ---
 title: KOL thank-you and invoice request (every event type)
-status: draft, added 2026-12-08 from the template Kaelyn used after a Vision rep-led clinical day; made the one invoice request for every event type on 2026-12-08 at Kaelyn's request; reviewed against what was sent before it becomes approved
+status: draft, added 2026-12-08 from the template Kaelyn used after a Vision rep-led clinical day; made the one invoice request for every event type on 2026-12-08 at Kaelyn's request; evergreen invoice (no per-KOL form) corrected 2026-12-16 at Kaelyn's request; reviewed against what was sent before it becomes approved
 owner: Kaelyn (post-event)
 ---
 # KOL thank-you and invoice request
 
-Every event type uses this one message for the KOL's thank-you and invoice request: webinars (P6), tradeshows (P7), Accelerates (P3) and rep events (clinical days, demo days, dinners, lunch-and-learns; see [naming](../../lumenis-sprint-intake/references/naming.md)). Rep events have no campaign template or step IDs; their sprint plan step reads "Every KOL has a thank-you email with a pre-filled invoice to complete and return." Fill the brackets from the event's rows in the live sprint plan and from the PR tracking sheet, never from a past event.
+Every event type uses this one message for the KOL's thank-you and invoice request: webinars (P6), tradeshows (P7), Accelerates (P3) and rep events (clinical days, demo days, dinners, lunch-and-learns; see [naming](../../lumenis-sprint-intake/references/naming.md)). Rep events have no campaign template or step IDs; their sprint plan step reads "Every KOL has a thank-you email with the invoice to complete and return." Fill the brackets from the event's rows in the live sprint plan and from the PR tracking sheet, never from a past event.
 
 Where each bracket comes from:
 
@@ -40,7 +40,7 @@ Kaelyn
 
 *Notes:*
 
-- **Attachment:** the KOL's prefilled invoice form, with our side filled in (amount and description). Without it, the draft is blocked: ask the sender for the form and don't send.
+- **Invoice:** Kaelyn keeps one standing invoice email template with an evergreen invoice attached. It lists only Lumenis's business name and address; the KOL fills in the rest (amount, PO, description, their own details). She opens that template and pastes this email's text in, so the amount and PO number appear only in the email body. No per-KOL form from finance is needed, and a missing invoice never blocks the draft.
 - **PO not issued yet:** if the KOL's row in the PR tracking sheet has no PO# (Status "PR Entered, Pending Approval" or "PR Approved, PO Creation Pending"), drop the sentence "Derek, please use PO: [PO number]" and send the rest unchanged. Note on the sprint plan row that Derek still needs the PO once it is issued.
 - Write one email per KOL, since each has their own invoice and PO.
 - A handwritten card also goes to each KOL ([lumenis-kol-thank-you](../../lumenis-kol-thank-you/SKILL.md)); this email doesn't mention it.
