@@ -22,7 +22,7 @@ The kiosk shows page images, not the PDFs, so it can zoom smoothly with no PDF v
 
 ## The kiosk counts as a copy of a brochure
 
-The kiosk holds its own copies of the brochures, so it is one more place to update when a brochure changes. Each product has at most one practice (B2B) and one patient (B2C) brochure, copied from the Eye Care library.
+The kiosk holds its own copies of the brochures, so it is one more place to update when a brochure changes. Every brochure update processed through the content hub checks the kiosk: is the product on it with an older revision, or missing a brochure for that audience? Because the kiosk isn't in the Catalog, this check is the only thing that catches a stale kiosk copy. Each product has at most one practice (B2B) and one patient (B2C) brochure, copied from the Eye Care library.
 
 - Use the **digital** PDF when one exists. The kiosk shows it on a screen, and the visitor downloads it.
 - If a piece has no digital version, the print PDF may go on the kiosk when the person asking approves it. The page build trims its bleed and crop marks. Record the exception on the Catalog row, as for Modus.
