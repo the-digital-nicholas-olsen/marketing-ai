@@ -6,7 +6,7 @@ description: Update the Vision Sales and AES Sales org chart sheets in the Visio
 # Sales org chart update
 
 Owner: Vision Marketing (Kaelyn Gray).
-Status: draft procedure, written 2026-12-02 from one completed run (December 2026 chart); checks added 2026-12-09 after a recheck of that edition and a run on the next one. Review required.
+Status: draft procedure, written 2026-12-02 from one completed run (December 2026 chart); checks added 2026-12-09 after a recheck of that edition and a run on the next one; edition date moved from the sheet names to the Notes header 2026-12-16. Review required.
 
 HR sends a new North America org chart PDF about once a month. Marketing keeps the two sales divisions in Smartsheet so other procedures can look up a rep's division, RSM and cost center: the [attendee lists](../lumenis-accelerate-attendee-lists/SKILL.md#division) division rule, the RSM Name picklist check in [Accelerate Smartsheet setup](../lumenis-accelerate-campaign/references/smartsheet.md) and the [flight approval check](../../../divisions/vision/smartsheet/accelerate-flight-approval-check.md).
 
@@ -15,9 +15,9 @@ HR sends a new North America org chart PDF about once a month. Marketing keeps t
 ## Inputs
 
 - **The org chart PDF.** It has a cover page, then one page per team. Only two pages are used: **Vision Sales** and **Aesthetic Sales**. The other pages (leadership, marketing, finance, service and so on) are not tracked in Smartsheet.
-- **Two sheets** in the **Vision Marketing Events** workspace: `Vision Sales Org Chart (<date>)` and `AES Sales Org Chart (<date>)`. Find them with Smartsheet search ("org chart"). If either is missing, or more than one matches, stop and ask.
+- **Two sheets** in the **Vision Marketing Events** workspace: `Vision Sales Org Chart` and `AES Sales Org Chart` (no date in the name since 2026-12-16; before that they were named `<Team> Sales Org Chart (YYYY.MM.DD)`). Find them with Smartsheet search ("org chart"). Search can show an old name for a while after a rename, so take each sheet's current name from `get_sheet_summary`. If either is missing, or more than one matches, stop and ask.
 
-The sheet layout (columns, no vacancy rows, naming, interim titles) is defined once in [Reading the org chart](../../../divisions/vision/smartsheet/accelerate-flight-approval-check.md#reading-the-org-chart). Follow it; this skill adds only the monthly refresh steps. Observed 2026-12-02: both sheets have Name, Title, Territory / Region, Department, Reports To, Manager Cost Center, Email (column formula) and Notes.
+The sheet layout (columns, no vacancy rows, naming, interim titles) is defined once in [Reading the org chart](../../../divisions/vision/smartsheet/accelerate-flight-approval-check.md#reading-the-org-chart). Follow it; this skill adds only the monthly refresh steps. Observed 2026-12-02: both sheets have Name, Title, Territory / Region, Department, Reports To, Manager Cost Center, Email (column formula) and Notes. Since 2026-12-16 the Notes header carries the edition date: `Notes (Last updated YYYY.MM.DD)`.
 
 ## Procedure
 
@@ -27,11 +27,11 @@ Read every page and find the two sales pages. For each person write down: name, 
 
 ### 2. Read both sheets in full
 
-Read each sheet with all columns and check it isn't sampled (rows returned = rows in sheet). Fetch column IDs with `get_columns`; never reuse IDs from an earlier run.
+Read each sheet with all columns and check it isn't sampled (rows returned = rows in sheet). Fetch column IDs and exact titles with `get_columns`; never reuse IDs or the Notes title from an earlier run, because the Notes title changes each month.
 
 ### 3. Compare, person by person
 
-Group by RSM and compare both ways. Do this even when both sheet names already carry the PDF's date: the same edition can be shared again, and the sheets may hold earlier errors. Report "no changes" only after the full comparison.
+Group by RSM and compare both ways. Do this even when both Notes headers already carry the PDF's date: the same edition can be shared again, and the sheets may hold earlier errors. Report "no changes" only after the full comparison.
 
 | Finding | Action |
 |---|---|
@@ -56,18 +56,23 @@ Don't stop for a yes. Sharing the PDF is standing approval to apply every add, u
 
 Deleted rows can't be restored, so first record each deleted row's full values (Name, Title, Territory / Region, Reports To, Manager Cost Center, Notes) for the report. Then on each sheet: `update_rows` for the changes, `add_rows` (Department set to the sheet's picklist value, Email left out) and `delete_rows` (10 IDs per call at most). Report any failed call; never say done when one errored.
 
-### 5. Read back
+### 5. Stamp the edition date
 
-Filter each sheet to the changed names and to anyone whose Reports To changed. Confirm the values, that the Email formula filled for new rows, that deleted names are gone, and that the row count is the old count plus adds minus deletes. Check that no rep still reports to an RSM placeholder that has been filled, and that every Manager Cost Center you wrote reads back as a plain number with no `.0`.
+On each sheet, rename the Notes column to `Notes (Last updated YYYY.MM.DD)` with the PDF's date: `update_column` with only `title`, using the Notes column ID from step 2. Do this even when no rows changed, so the header shows the latest edition checked. Change only the title; the cells and other columns stay as they are.
 
-### 6. Hand off the manual steps
+Don't put the date anywhere else. A column description only shows when someone hovers over the header (the user couldn't find one on 2026-12-16), and a date row would get an Email formula value and be read as a person. Sheets aren't renamed: the connector's `rename_sheet` returned "not available" on 2026-12-16, which is why the date moved out of the sheet name.
 
-- **Rename:** the Smartsheet connector can't rename a sheet. Ask the user to change the date in both sheet names to the PDF's date, `(YYYY.MM.DD)`.
+### 6. Read back
+
+Filter each sheet to the changed names and to anyone whose Reports To changed. Confirm the values, that the Email formula filled for new rows, that deleted names are gone, and that the row count is the old count plus adds minus deletes. Check that no rep still reports to an RSM placeholder that has been filled, that every Manager Cost Center you wrote reads back as a plain number with no `.0`, and that the Notes header shows the new date.
+
+### 7. Hand off the manual step
+
 - **Email check:** the sheets changed, so a person must run the [email check](../../../divisions/vision/smartsheet/accelerate-flight-approval-check.md#verify-emails-after-every-org-chart-change) before the emails are used to fill flight sheets. An agent can't do it. Name the new people whose addresses are only formula guesses.
 
 ## Output
 
-After the read-back, in chat: links to both sheets; per sheet, a table of every add, update (old → new) and delete made, with the deleted rows' recorded values, and the old and new row counts; name spellings left as they were; and the rename and email check reminders.
+After the read-back, in chat: links to both sheets; per sheet, a table of every add, update (old → new) and delete made, with the deleted rows' recorded values, and the old and new row counts; name spellings left as they were; the new Notes header; and the email check reminder.
 
 **Missing input:** if the PDF has no Vision Sales or Aesthetic Sales page, or a page can't be read, stop for that sheet and say which page. If one sheet can't be found or written, finish the other and report what's left.
 
