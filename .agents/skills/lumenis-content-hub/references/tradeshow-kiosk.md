@@ -43,10 +43,12 @@ The kiosk holds its own copies of the brochures, so it is one more place to upda
 
 ## The phone download (HubSpot)
 
-Each QR code opens one HubSpot landing page, built with the `lumenis-hubspot-landing-page` skill. The visitor fills in a short form, and the page then shows a **Download brochure** button for that product's PDF.
+Each QR code opens one HubSpot landing page, built with the `lumenis-hubspot-landing-page` skill. The visitor fills in a short form once, and the page then lists every brochure on the kiosk, each product with a **For practices** and a **For patients** download button. The product they scanned comes first. The phone remembers the visit, so a later scan on the same phone goes straight to the list; that second scan makes no new form submission.
 
 - **Evergreen, on purpose.** The page, its form and its address carry no show or quarter: `information.lumenis.com/vis-us-tradeshow-kiosk-brochure-download`, and every QR link carries `utm_campaign=vis-us-tradeshow-kiosk-brochure-download`. The kiosk works at any show without changes, and the printed or on-screen QR codes never point at a dead page. This is an exception to the `VIS-US-<campaign>-<Qn YYYY>` naming in `scripts/name.mjs`, decided by Kaelyn on 2026-12-15. Don't clone a new page per show.
-- **Which PDF.** The QR link sends the product as `utm_content` (the product `id` in the kiosk's `products.js`) and the audience as `utm_term` (`b2b` for practices, `b2c` for patients). The page source's `BROCHURES` list maps each product `id` to a B2B and a B2C file name in the `vision-tradeshow-kiosk-brochures` File Manager folder. Keep the `id` values the same in both places.
+- **Which PDF.** The QR link sends the product as `utm_content` (the product `id` in the kiosk's `products.js`) and the audience as `utm_term` (`b2b` for practices, `b2c` for patients); the page uses them for the heading, the colour and the order of the list. The page source's `BROCHURES` list maps each product `id` to a B2B and a B2C file name in the `vision-tradeshow-kiosk-brochures` File Manager folder. Keep the `id` values the same in both places, and keep `BROCHURES` matching the kiosk's brochures.
+- **Page wording.** Before submit: "Enter your information once to download any Lumenis Vision brochure to your phone." After submit: "Thank you. Tap a brochure below to download it to your phone." Written to the corporate brand voice (second person, sentence case, one short line) and the `copy-clarity-gate` skill.
+- **New-editor form.** The form was built in HubSpot's new form editor. It runs in its own frame, and the old embed's `onFormSubmitted` callback never runs for it, so the page never learns the form was sent. Embed it with the portal's `forms/embed/<portal>.js` script and an `hs-form-frame` element, and listen on `window` for `hs-form-event:on-submission:success` (the embed fires it on the frame's container and it bubbles up). Found 2026-12-15 when a phone test submitted the form but no download appeared.
 - **Show tagging is optional.** `showName` in `products.js` fills the hidden Event Name field when it is set. Left blank, leads are tagged only by the evergreen campaign.
 - **Consent text.** The page shows this, word for word, in small type right under the form's submit button. It is hidden after submit, with the rest of the form. "Lumenis Privacy Policy" links to the Lumenis privacy statement, as the page footer does:
 
@@ -55,7 +57,7 @@ Each QR code opens one HubSpot landing page, built with the `lumenis-hubspot-lan
   Wording set by Kaelyn on 2026-12-15. A brochure page has no treatment, so the treatment sign-up version's sentence "My consent is not a condition of receiving a demonstration treatment." is left out.
 - **HubL:** `{#` anywhere in the Custom HTML source starts a HubL comment and cuts the module off. Keep a space after `{` in CSS.
 - **Pasting the source:** the module's code box takes the whole file. Read it back from the editor and compare a checksum with the local file before publishing.
-- **Check after a change:** open the live page once for each product and audience with the kiosk's own link, and check that the heading and the download button match. Then scan the codes on the kiosk screen with a phone.
+- **Check after a change:** open the live page once for each product and audience with the kiosk's own link, and check the heading and that the scanned brochure comes first in the list. Then scan a code on the kiosk screen with a phone, submit the form and download a brochure. In a desktop browser, clear the site's stored data (or use a private window) to see the form again.
 
 ## Put the kiosk on another computer
 
