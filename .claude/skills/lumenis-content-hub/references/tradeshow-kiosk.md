@@ -48,6 +48,11 @@ Each QR code opens one HubSpot landing page, built with the `lumenis-hubspot-lan
 - **Evergreen, on purpose.** The page, its form and its address carry no show or quarter: `information.lumenis.com/vis-us-tradeshow-kiosk-brochure-download`, and every QR link carries `utm_campaign=vis-us-tradeshow-kiosk-brochure-download`. The kiosk works at any show without changes, and the printed or on-screen QR codes never point at a dead page. This is an exception to the `VIS-US-<campaign>-<Qn YYYY>` naming in `scripts/name.mjs`, decided by Kaelyn on 2026-12-15. Don't clone a new page per show.
 - **Which PDF.** The QR link sends the product as `utm_content` (the product `id` in the kiosk's `products.js`) and the audience as `utm_term` (`b2b` for practices, `b2c` for patients). The page source's `BROCHURES` list maps each product `id` to a B2B and a B2C file name in the `vision-tradeshow-kiosk-brochures` File Manager folder. Keep the `id` values the same in both places.
 - **Show tagging is optional.** `showName` in `products.js` fills the hidden Event Name field when it is set. Left blank, leads are tagged only by the evergreen campaign.
+- **Consent text.** The page shows this, word for word, in small type right under the form's submit button. It is hidden after submit, with the rest of the form. "Lumenis Privacy Policy" links to the Lumenis privacy statement, as the page footer does:
+
+  > By submitting this form, I agree that Lumenis and its affiliates may send me marketing and promotional communications, including email, about their products, services and events. I may withdraw my consent at any time by using the unsubscribe link in any email or by contacting Lumenis. My information will be handled in accordance with the Lumenis Privacy Policy.
+
+  Wording set by Kaelyn on 2026-12-15. A brochure page has no treatment, so the treatment sign-up version's sentence "My consent is not a condition of receiving a demonstration treatment." is left out.
 - **HubL:** `{#` anywhere in the Custom HTML source starts a HubL comment and cuts the module off. Keep a space after `{` in CSS.
 - **Pasting the source:** the module's code box takes the whole file. Read it back from the editor and compare a checksum with the local file before publishing.
 - **Check after a change:** open the live page once for each product and audience with the kiosk's own link, and check that the heading and the download button match. Then scan the codes on the kiosk screen with a phone.
@@ -84,7 +89,7 @@ That is the plain-PDF fallback: the kiosk found no page images for that file.
 ## Open items
 
 - 2026-12-15: all 11 kiosk brochures are in HubSpot and the page is live. All 12 links (6 products, practice and patient) were checked on the live page. The QR codes as drawn on the kiosk screen haven't been scanned with a phone yet, and no test submission has been made (waiting on marketing operations, so a test lead notifies no one).
-- 2026-12-15: the form has no reCAPTCHA, data-permission or privacy-policy text, like the form it was cloned from. Confirm the consent wording with marketing operations.
+- 2026-12-15: the consent text above is on the page, but the HubSpot form itself still has no reCAPTCHA, consent checkbox or privacy-policy setting, like the form it was cloned from, so HubSpot shows review warnings. Confirm with marketing operations whether the page text is enough.
 - 2026-12-15: the triLIFT practice brochure on the kiosk is the print PDF (no digital version exists yet). Swap in the digital PDF when there is one.
 - Pinch-to-zoom was built for touch screens but tested only with a mouse; check it on the kiosk's touch screen before a show.
 - 2026-12-15: the idle reload was tested in a browser on the editor's computer, not on a kiosk computer. Sharing the kiosk through a synced OneDrive folder hasn't been tried on a kiosk computer yet, and it isn't confirmed whether "Anyone with the link" sharing is allowed.
