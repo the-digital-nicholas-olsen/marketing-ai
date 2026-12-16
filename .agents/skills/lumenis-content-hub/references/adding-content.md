@@ -100,3 +100,16 @@ Report the canonical asset and final Catalog link, its format/platform destinati
 ## Retire an old version
 
 A verified new revision may supersede an older edition; a format or language difference alone does not. Update lifecycle and latest-revision relationships in the final Catalog and synchronize maintained inventory copies where available. Preserve old files. Move, rename or retire shared OneDrive/Mimeo/portal items only within explicit authorization, recording the action and verifying the destination. Do not delete files as part of intake processing. If the old revision is on the trade show brochure kiosk, swap it there too: [trade show brochure kiosk](tradeshow-kiosk.md).
+
+## Swap a revision everywhere it's ordered (Vision)
+
+Every revision of existing material replaces the old one wherever print orders are built from it, not just in the library. Kaelyn Gray set this rule on 2026-12-16. It applies to any revision of an existing piece. A brand-new piece doesn't need it.
+
+1. **Print Planner sheets.** In the **Vision Marketing Events** Smartsheet workspace, under **Print Planner**, find the old revision in the **Internal Draft** and **Mimeo Cart** sheets. Search both sheets for the old title and the control ID, because a row may carry either one. Change each row to the new revision, so the next order uses it. Read each changed row back.
+2. **Mimeo closing folders and Tradeshow in a Box kits.** In Mimeo, find each closing folder and each TSIAB that contains the old revision, and replace it with the new revision's Mimeo document. For the kit names, see [Tradeshow in a Box ordering](../../../../guides/mimeo-order-tsiab.md). Open the folder or kit afterwards and check that it now holds the new revision.
+3. **Archive the old version in Mimeo.** Once nothing points to the old revision any more, archive its Mimeo document. Don't delete it. To retire the older revision's marketplace products, follow [Build and publish in Mimeo](mimeo-publishing.md).
+4. **Report each place.** List each sheet row, closing folder and kit that you swapped, and say whether the old version was archived. If you can't finish a place (for example, no Mimeo access), record it as a remaining action on the Catalog row.
+
+Example: the OptiLIGHT practice brochure moves from the older print build to PB-00029930BE Rev C. Its rows in Internal Draft and Mimeo Cart change to Rev C. Each Dry Eye TSIAB and closing folder that held the old build gets the Rev C document. The old Mimeo document is archived.
+
+Avoid: updating the Catalog and Mimeo publishing, then leaving the old title in Mimeo Cart. The next event order would print the outdated version.
