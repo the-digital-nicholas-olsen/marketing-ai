@@ -91,7 +91,7 @@ That is the plain-PDF fallback: the kiosk found no page images for that file.
 
 ## Open items
 
-- 2026-12-15: all 11 kiosk brochures are in HubSpot and the page is live. All 12 links (6 products, practice and patient) were checked on the live page. The QR codes as drawn on the kiosk screen haven't been scanned with a phone yet, and no test submission has been made (waiting on marketing operations, so a test lead notifies no one).
+- 2026-12-15: all 11 kiosk brochures are in HubSpot and the page is live. All 12 links (6 products, practice and patient) were checked on the live page, and a phone test passed: QR scanned, form submitted, brochure list shown and a brochure saved to the phone. Still to check: whether the submission reaches Salesforce with the right product and show values (ask marketing operations before more test submissions, so a test lead notifies no one).
 - 2026-12-15: the consent text above is on the page, but the HubSpot form itself still has no reCAPTCHA, consent checkbox or privacy-policy setting, like the form it was cloned from, so HubSpot shows review warnings. Confirm with marketing operations whether the page text is enough.
 - 2026-12-15: the triLIFT practice brochure on the kiosk is the print PDF (no digital version exists yet). Swap in the digital PDF when there is one.
 - Pinch-to-zoom was built for touch screens but tested only with a mouse; check it on the kiosk's touch screen before a show.
