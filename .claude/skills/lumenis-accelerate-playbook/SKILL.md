@@ -14,6 +14,12 @@ An Accelerate is about 80 steps from the annual plan to T+30, owned by five peop
 
 The [daily brief](../lumenis-daily-brief/SKILL.md) is per person across all campaigns. This skill is per show across all people.
 
+### Show Days owners
+
+The on-site logistics rows in Show Days (L4 to L16: front desk setup, raffle waiver form and raffle boxes, raffle vouchers to Jeff Thompson, badges, lanyards, parking stickers, journals and pens, on-site quote reprints, pack-up) belong to whoever holds the **onsite marketing logistics role** for that show. It changes from show to show: Kaelyn may be in the KOL role or not on site. So *TEMPLATE - Accelerate* leaves Owner blank on these rows, and their task text says "the assigned marketer" rather than a name. Once the role is named for a show, set that person as Owner on these rows in the live sprint plan. Until then, list the rows as unassigned in the status view; don't guess an owner.
+
+The KOL thank-you note row P10a (a custom note for each KOL's handwritten card, due T+3) belongs to the **onsite KOL marketer**, which also changes from show to show. The template leaves its Owner blank. If Kaelyn is the onsite KOL marketer, she writes the notes herself and sends the cards (P10), so remove P10a from that show's rows, set P10's Depends On to L3 and move P10 to T+3. Otherwise keep P10a, assign it to the onsite KOL marketer, and leave P10 at T+5.
+
 ## Inputs
 
 - Which show: city and quarter. Find its Project row in the live sprint plan.

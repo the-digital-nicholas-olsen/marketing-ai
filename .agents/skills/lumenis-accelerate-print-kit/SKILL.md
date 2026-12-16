@@ -41,7 +41,7 @@ Confirm with the hotel in writing: the name boxes are held under, the first and 
 
 ### L15 On-site quotes and plain-paper items (T-0)
 
-Blank sales quotes travel in the accordion folder with the sales print materials (L8). On show day, Kaelyn checks the folder against the blank quote sets and prints any missing quotes on site with the venue printer, then files them in the folder. She also checks the stock of NDAs and any other item printed on basic white paper, and prints more on site if they're running low.
+Blank sales quotes travel in the accordion folder with the sales print materials (L8). On show day, the assigned marketer (whoever holds the onsite marketing logistics role for that show; see [Show Days owners](../lumenis-accelerate-playbook/SKILL.md#show-days-owners)) checks the folder against the blank quote sets and prints any missing quotes on site with the venue printer, then files them in the folder. They also check the stock of NDAs and any other item printed on basic white paper, and print more on site if they're running low.
 
 - **Canada:** the `Canadian Blank Quotes` folder.
 - **US Vision:** the `US Vision Blank Quotes` folder.
