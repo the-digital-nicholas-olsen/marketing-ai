@@ -96,3 +96,16 @@ Report the canonical asset and final Catalog link, its format/platform destinati
 ## Retire an old version
 
 A verified new revision may supersede an older edition; a format or language difference alone does not. Update lifecycle and latest-revision relationships in the final Catalog and synchronize maintained inventory copies where available. Preserve old files. Move, rename or retire shared OneDrive/Mimeo/portal items only within explicit authorization, recording the action and verifying the destination. Do not delete files as part of intake processing.
+
+## Archive a file with no newer version
+
+Use this when someone asks to archive a named file that is legacy, outdated or an old draft, and no new revision replaces it. Archiving changes where a file lives and how the catalog labels it. It does not delete anything or approve anything.
+
+1. **Find the file.** Locate it by its exact name in the synced `<Division>/<Product>/<Folder>` folders of the library. If more than one file matches, or none does, stop and ask. Don't archive a file on a similar name.
+2. **Move it to `7 Archive`.** Move it into the same product's `7 Archive` folder, with its name and contents unchanged. Check first that no file with that name is already there. If one is, stop and ask; never overwrite it. Confirm afterwards that the file is in `7 Archive` and gone from its old folder. OneDrive may lock a file while it syncs: retry the move once, and if it still fails, report it and leave the catalog alone.
+3. **Update the Catalog row(s).** Search the live Content Library Catalog by file name and asset name. On each matching row, set `Lifecycle` to `Archive`, `Folder` to `7 Archive`, `Library Path` to `<Division>/<Product>/7 Archive`, point `OneDrive Folder` at the `7 Archive` folder, and set `Last Checked` to today. Add a dated line at the start of `Notes` saying what was moved, from where and to where, and keep the earlier notes after it.
+4. **Update the Placements row(s).** On every Content Library Placements row for that OneDrive file, set `Source Folder` to the new path and point `Link` at the file in `7 Archive`. A file can have more than one placement row (for example from earlier source locations); update all of them. Add a dated line to `Notes` saying the link has been updated but not yet opened in a browser, until someone opens it.
+5. **Leave history alone.** Don't edit the older views (Content Asset Catalog, Source Inventory and Reconciliation). If an offline mirror path such as `SSD Path` still shows the old location, leave it and record in `Notes` that the mirror still needs syncing.
+6. **Read back and report.** Read the changed Catalog and Placements rows back and confirm the new values saved. Report the files moved, the rows updated, and anything left open: links not yet opened, mirror sync, rows not found.
+
+If a file to be archived is also on Mimeo, PartnerZone or Modus, list those copies and ask before retiring them there; moving the OneDrive file doesn't change other platforms.
