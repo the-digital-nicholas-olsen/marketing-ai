@@ -9,7 +9,7 @@ Status: draft procedure; one-pass cataloging revision requested by the subject o
 
 The **Vision Content Repository Hub** catalogs Lumenis content for Eye Care and Aesthetics and records its copies in OneDrive (SharePoint), Mimeo, PartnerZone and Modus. Use this single entry point to find content or process a new piece from intake through verified library updates. OneDrive and the final Content Library Catalog are required; other platforms depend on the requested distribution. The same agent that accepts new content writes the final searchable catalog entry in that run. Intake is an audit/work record, not a separate handoff queue.
 
-Read [how the hub is organised](references/hub-structure.md) before the first search in a session. For adding content, read [adding and retiring content](references/adding-content.md), and for a print piece going to Mimeo, [build and publish in Mimeo](references/mimeo-publishing.md). When a brochure on the trade show kiosk gets a new revision, see [trade show brochure kiosk](references/tradeshow-kiosk.md).
+Read [how the hub is organised](references/hub-structure.md) before the first search in a session. For adding content, read [adding and retiring content](references/adding-content.md), and for a print piece going to Mimeo, [build and publish in Mimeo](references/mimeo-publishing.md). When a brochure is added to the trade show kiosk or gets a new revision there, or a kiosk brochure shows without zoom, see [trade show brochure kiosk](references/tradeshow-kiosk.md).
 
 ## Prerequisites
 
