@@ -38,15 +38,35 @@ The kiosk holds its own copies of the brochures, so it is one more place to upda
    - It builds into `pages.new` and swaps it in at the end, so it is safe to run while the kiosk is open. If it stops with an error, the old `pages` folder is untouched.
    - It retries when OneDrive briefly locks a PDF while syncing, which can make `pdfinfo` return nothing.
 5. Open the kiosk and check the brochure: it opens in the zoom viewer (with the **− / Fit / +** buttons), the pages sit side by side as expected, and it is the new revision.
-6. If the kiosk computer has its own copy of the folder (for example `C:\Kiosk`), copy the updated folder over it, including `pages`. That copy doesn't update itself.
+6. Get the change onto every kiosk computer (see [Put the kiosk on another computer](#put-the-kiosk-on-another-computer)). A computer with the shared OneDrive folder picks it up by itself when it next has internet. A computer with its own copy (for example `C:\Kiosk`) needs the whole updated folder copied over it, including `pages`.
 7. If the brochure PDFs have been uploaded to HubSpot for the phone download, replace the file there too, so a visitor gets the same revision they saw on the kiosk.
+
+## Put the kiosk on another computer
+
+The kiosk is a whole folder, about 50 MB, not one file: `index.html` alone opens to an empty menu. That is too big to email, so share it one of two ways. Which one depends on whether the kiosk computer can sign in to OneDrive with a Lumenis account.
+
+**If it can sign in: share the OneDrive folder (updates arrive by themselves).**
+
+1. On the editor's computer, right-click the `Lumenis Vision Kiosk` folder, choose **Share**, and give the kiosk's account **Can view**. Only the editor changes brochures or `products.js`.
+2. On the kiosk computer, open OneDrive on the web, go to **Shared**, and choose **Add shortcut to My files** on the folder.
+3. In File Explorer, right-click the folder and choose **Always keep on this device**. Without this, OneDrive may keep only placeholders and the kiosk breaks once Wi-Fi is off.
+4. Start the kiosk from that folder, not from a copy (the kiosk-mode command is in the folder's `README.md`).
+
+Changes reach the kiosk computer within a minute or so whenever it is online. Offline, it keeps the last version it received. The open kiosk picks up changes on its own: after 2 minutes without a touch (`idleSeconds` in `products.js`) it reloads to the menu, which re-reads the brochures and settings. After a rebuild, let OneDrive finish syncing before anyone uses that kiosk, or a brochure may briefly show as a plain PDF.
+
+**If it can't sign in: send a copy (update it by hand).**
+
+- **Download link:** share the folder with **Anyone with the link can view** and send the link. On the kiosk computer, download it as a zip and extract it to its own drive, for example `C:\Kiosk`. This option exists only if the organization allows "Anyone" links.
+- **USB stick:** copy the folder to the kiosk computer's own drive.
+
+This copy never updates itself. After each change, send it again and replace the whole folder, including `pages`.
 
 ## If a brochure shows without zoom, or too close
 
 That is the plain-PDF fallback: the kiosk found no page images for that file.
 
 - **Page images not built,** or `products.js` names a file the last build didn't include: run `node build-pages.js` again.
-- **Kiosk window open from before a rebuild:** the kiosk re-reads the image list once before falling back, but closing and reopening `index.html` (or F5) is the sure fix.
+- **Kiosk window open from before a rebuild:** the kiosk re-reads the image list once before falling back, and reloads itself after 2 minutes without a touch. To fix it at once, press F5 or close and reopen `index.html`.
 - **Kiosk computer's own copy is out of date:** copy the folder over again, including `pages`.
 - **Opened in an AI client's built-in browser pane as a local file:** that pane doesn't load the kiosk's local scripts, so neither the product list nor the page images load. Test in Edge or Chrome, or through a local web server.
 
@@ -55,3 +75,4 @@ That is the plain-PDF fallback: the kiosk found no page images for that file.
 - 2026-12-15: the brochure PDFs aren't in HubSpot yet, so step 7 has not been run. The HubSpot page also needs a practice (B2B) link for triLIFT 2.0, which now has a practice brochure on the kiosk.
 - 2026-12-15: the triLIFT practice brochure on the kiosk is the print PDF (no digital version exists yet). Swap in the digital PDF when there is one.
 - Pinch-to-zoom was built for touch screens but tested only with a mouse; check it on the kiosk's touch screen before a show.
+- 2026-12-15: the idle reload was tested in a browser on the editor's computer, not on a kiosk computer. Sharing the kiosk through a synced OneDrive folder hasn't been tried on a kiosk computer yet, and it isn't confirmed whether "Anyone with the link" sharing is allowed.
