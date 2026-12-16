@@ -29,14 +29,14 @@ The steps are the same for both divisions. Only these inputs change:
 | Flight sheet rows | `Division` = `Vision` | `Division` = `Aesthetics` |
 | Rep approval sheet | `VIS Rep Approval - <Event>` | `AES Rep Approval - <Event>` |
 | RSM approval column | `RSM Approval` | `RSM Approved (RSM to complete)`. The AES sheet also has a separate `RSM Approval` column; do not use it for this check |
-| Org chart sheet | `Vision Sales Org Chart (<edition date>)` | `AES Sales Org Chart (<edition date>)` |
+| Org chart sheet | `Vision Sales Org Chart` | `AES Sales Org Chart` |
 
 Observed 2026-10-28: the AES column's description says marketing only sends a flight to the travel agency when it says `Yes`.
 
 ## Required inputs
 
 - Read access to the event folder's `<City> Flight Registration (AES+VIS)` sheet and the rep approval sheet for each division being checked.
-- Read access to the division's sales org chart sheet. Its name carries the org chart edition date; say which edition was used. If a newer monthly org chart PDF has been issued, update the sheet from it first (see "Reading the org chart").
+- Read access to the division's sales org chart sheet. Its `Notes` column header carries the org chart edition date, as `Notes (Last updated YYYY.MM.DD)`; say which edition was used. If a newer monthly org chart PDF has been issued, update the sheet from it first (see "Reading the org chart").
 - **Confirmation that the org chart sheet's emails were verified by a person since the sheet last changed** (see "Verify emails after every org chart change"). If that hasn't happened, the check can still be posted for review, but no emails are written until it has.
 - Write access to the flight sheet, used only after approval.
 
@@ -155,7 +155,7 @@ Fictional example: rep Jordan Example has three travelers from Lake Example Eye 
 
 ## Reading the org chart
 
-Look reps up in the division's **sales org chart sheet**, not the PDF. Each is a Smartsheet transcription of one sales page of the org chart (`Vision Sales Org Chart (<edition date>)` or `AES Sales Org Chart (<edition date>)`), with one row per named person:
+Look reps up in the division's **sales org chart sheet**, not the PDF. Each is a Smartsheet transcription of one sales page of the org chart (`Vision Sales Org Chart` or `AES Sales Org Chart`), with one row per named person:
 
 | Column | Holds |
 |---|---|
@@ -166,7 +166,7 @@ Look reps up in the division's **sales org chart sheet**, not the PDF. Each is a
 | `Manager Cost Center` | The `Reports To` person's cost center, typed from the chart |
 | `Status` | Formula, if present. Observed on the Vision sheet only on 2026-10-28; neither sheet had it on 2026-12-02 |
 | `Email` | Column formula: `firstname.lastname@` the company domain, built from `Name` |
-| `Notes` | Caveats only, such as the Canada cost center, an open RSM region or a name that is easy to confuse |
+| `Notes (Last updated YYYY.MM.DD)` | Caveats only, such as the Canada cost center, an open RSM region or a name that is easy to confuse. The header's date is the org chart edition the sheet was last updated from (changed 2026-12-16 from `Notes`, so the sheet names no longer carry a date). Match the column by its `Notes` prefix, since the date changes each month |
 
 Find the rep and use `Reports To` and `Manager Cost Center`.
 
@@ -177,7 +177,7 @@ Find the rep and use `Reports To` and `Manager Cost Center`.
 - Use the same columns in the same order. Don't add columns. Keep `Status` (where present) and `Email` as column formulas.
 - One row per person, grouped by region: each RSM's row first, then that RSM's reports.
 - Leave out vacant (`OPEN`) positions.
-- Name the sheet `<Team> Org Chart (YYYY.MM.DD)` with the chart's edition date.
+- Name the sheet `<Team> Org Chart`, with no date. Put the chart's edition date in the `Notes` column header instead: `Notes (Last updated YYYY.MM.DD)`.
 - Carry forward any name spelling corrections from the previous edition, then run the email check below.
 
 - **Open RSM** (confirmed from the PDF): leave `Sales Manager EMail` and `Cost Center` blank for that region's reps and list them in the review for the reviewer to decide. Never borrow the other division's RSM.
