@@ -95,4 +95,13 @@ Report the canonical asset and final Catalog link, its format/platform destinati
 
 ## Retire an old version
 
-A verified new revision may supersede an older edition; a format or language difference alone does not. Update lifecycle and latest-revision relationships in the final Catalog and synchronize maintained inventory copies where available. Preserve old files. Move, rename or retire shared OneDrive/Mimeo/portal items only within explicit authorization, recording the action and verifying the destination. Do not delete files as part of intake processing.
+A verified new revision may supersede an older edition; a format or language difference alone does not. Update lifecycle and latest-revision relationships in the final Catalog and synchronize maintained inventory copies where available. Preserve old files.
+
+**Always ask about archiving.** When a verified new revision supersedes an older one, ask about retiring the old copies even if the request didn't mention archiving. Ask once, together with any unresolved destination question, naming the old file and revision:
+
+- **OneDrive:** move the old revision to `7 Archive`?
+- **Mimeo:** if the old revision is in Mimeo, move its library item out of the active folders and set its marketplace products to **Inactive** (see [Build and publish in Mimeo](mimeo-publishing.md))?
+
+On a yes, do it, verify the file or item is at its new location or status, and update its Catalog row and Placements to match. On a no or no answer, leave the old copies where they are and record `archive pending` in the old Catalog row's `Notes` so it stays visible. An answer already given in the request (for example "and archive the old one") counts; don't ask again. A format, language or market variant supersedes nothing, so don't ask for those.
+
+Move, rename or retire shared OneDrive/Mimeo/portal items only within this answer or another explicit authorization, recording the action and verifying the destination. Never delete files or Mimeo items as part of intake processing.
