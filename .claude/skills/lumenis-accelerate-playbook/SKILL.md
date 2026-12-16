@@ -16,7 +16,7 @@ The [daily brief](../lumenis-daily-brief/SKILL.md) is per person across all camp
 
 ### Show Days owners
 
-The on-site logistics rows in Show Days (L4 to L16: front desk setup, raffle waiver form and raffle boxes, raffle vouchers to Jeff Thompson, badges, lanyards, parking stickers, journals and pens, on-site quote reprints, pack-up) belong to whoever holds the **onsite marketing logistics role** for that show. It changes from show to show: Kaelyn may be in the KOL role or not on site. So *TEMPLATE - Accelerate* leaves Owner blank on these rows, and their task text says "the assigned marketer" rather than a name. Once the role is named for a show (for example EJ for Q1 Charlotte 2027), set that person as Owner on these rows in the live sprint plan. Until then, list the rows as unassigned in the status view; don't guess an owner.
+The on-site logistics rows in Show Days (L4 to L16: front desk setup, raffle waiver form and raffle boxes, raffle vouchers to Jeff Thompson, badges, lanyards, parking stickers, journals and pens, on-site quote reprints, pack-up) belong to whoever holds the **onsite marketing logistics role** for that show. It changes from show to show: Kaelyn may be in the KOL role or not on site. So *TEMPLATE - Accelerate* leaves Owner blank on these rows, and their task text says "the assigned marketer" rather than a name. Once the role is named for a show, set that person as Owner on these rows in the live sprint plan. Until then, list the rows as unassigned in the status view; don't guess an owner.
 
 ## Inputs
 
