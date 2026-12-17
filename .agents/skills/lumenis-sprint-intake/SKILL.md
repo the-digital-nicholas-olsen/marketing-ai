@@ -41,7 +41,7 @@ Project details, names of customers and internal IDs never go into this reposito
 - The Smartsheet connector with edit access to the live plan. Without it, produce the rows as a table and say nothing was written.
 - HubSpot or Salesforce access is optional. Without it, ask the person for the campaign name or leave it as an open item.
 
-When a request changes how a templated campaign type works (a step, owner or timing for every webinar, not just this one), also follow [check the templates and the live plan together](../../../divisions/vision/smartsheet/README.md#sprint-plan-check-the-templates-and-the-live-plan-together).
+A request about one project, show or event changes only that project's rows: never its template or other projects. When a request changes how a templated campaign type works (a step, owner or timing for every webinar, not just this one), follow [check the templates and the live plan together](../../../divisions/vision/smartsheet/README.md#sprint-plan-check-the-templates-and-the-live-plan-together).
 
 ## Procedure
 

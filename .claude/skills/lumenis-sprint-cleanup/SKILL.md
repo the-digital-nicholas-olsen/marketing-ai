@@ -21,7 +21,7 @@ In the team's sprint plan workspace (for Vision: *Vision Marketing Sprint Plans*
 - **Sprints & Outages:** one row per weekly sprint (Monday to Sunday) with who is out.
 - **Campaign Templates** folder: TEMPLATE - Webinar, Accelerate, Tradeshow.
 
-A fix that touches a campaign step (not only a date or status) may mean its template is wrong too. Follow [check the templates and the live plan together](../../../divisions/vision/smartsheet/README.md#sprint-plan-check-the-templates-and-the-live-plan-together).
+Cleanup fixes are project-specific: they change only the live rows involved, never a template. If a fix shows a problem that would affect every campaign of that type, say so in the report and follow [check the templates and the live plan together](../../../divisions/vision/smartsheet/README.md#sprint-plan-check-the-templates-and-the-live-plan-together).
 
 Requires the Smartsheet connector with edit access. Without it, produce the report of what would change and say nothing was changed.
 

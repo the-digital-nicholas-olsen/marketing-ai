@@ -11,14 +11,18 @@ Conventions:
 
 "The sprint plan" means the *Vision Marketing Sprint Plans* workspace in Smartsheet, found by name with Smartsheet search. It holds two linked places: the **Campaign Templates** folder (the *TEMPLATE - …* sheets for Webinar, Accelerate and the trade show tiers) and **Sprint Plan (Live)**, where those templates are copied for each campaign.
 
-Before answering a question about the sprint plan or changing it, read both places, not just the one named:
+First decide whether the request is about one project or about how a campaign type works:
 
-- **A template change** (a step, owner, timing, wording or column) usually also applies to campaigns already copied onto the live plan from that template. List the affected live projects and ask before changing their rows. Never change a live row a teammate has edited without asking.
-- **A live-plan change that corrects a step** (a wrong owner, timing, missing step or column) may mean the template is wrong. Say so and ask before changing the template.
-- A change for one campaign only (a date, a note, a status) stays on the live plan; say that the template doesn't need it.
-- Report what changed in each place, and what was left alone and why.
+- **Project-specific** (the request names one show, event, webinar or campaign, or only makes sense for it): change only that project's rows on the live plan. Don't change the template or other projects, and don't suggest it. The person almost always wants that one project changed and nothing else.
+- **Broad** (it changes how every webinar, Accelerate or trade show of a tier works, or names no project): read both the Campaign Templates folder and Sprint Plan (Live) before answering or changing anything.
+  - **A template change** (a step, owner, timing, wording or column) usually also applies to campaigns already copied onto the live plan from that template. List the affected live projects and ask before changing their rows. Never change a live row a teammate has edited without asking.
+  - **A broad correction requested on the live plan** (for example "the venue booking step should always be owned by events, not marketing") means the template is wrong too. Say so and ask before changing the template.
+  - Report what changed in each place, and what was left alone and why.
+- **Unclear** whether it's one project or every project: ask before changing anything beyond the named project.
 
-Example: the owner of "The registration page is live" moves from one teammate to another in *TEMPLATE - Webinar*. Claude makes the template change, finds two active webinars on the live plan whose matching row is still Not Started, and asks whether to move those two as well. A webinar where the row is already Complete is left alone.
+Example (broad): "From now on the KOL approves the webinar flyer, not the product manager." Claude changes the owner in *TEMPLATE - Webinar*, finds two active webinars on the live plan whose matching row is still Not Started, and asks whether to move those two as well. A webinar where the row is already Complete is left alone.
+
+Example (project-specific): "Move the booth shipping step for the spring Accelerate to the 3rd." Claude changes that one row on the live plan and nothing else.
 
 Mistake to avoid: fixing a template and assuming the live plan follows. A copy made with [sprint plan setup](../../../.agents/skills/lumenis-sprint-plan-setup/SKILL.md) doesn't stay linked to its template.
 
