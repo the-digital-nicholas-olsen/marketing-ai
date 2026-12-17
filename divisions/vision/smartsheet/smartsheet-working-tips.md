@@ -78,6 +78,17 @@ Use this when the connector isn't available and a new task has to be added to a 
 
 One row per insert. To add several tasks, repeat the steps for each, saving after each one.
 
+### Deleting a task row
+
+Use this when the connector isn't available and someone has asked for a task to be deleted from the sprint plan. A deleted row can't be undone, so confirm with the person first which row it is and that it has no child rows. Offer to set its `Status` to `Dropped` instead, which keeps the row and its history. Observed 2026-12-17 on the Sprint Plans live sheet, deleting one task.
+
+1. **Find the row.** Click any cell in the grid first: Ctrl+F opens Smartsheet's Find box only while the grid has focus. Search for the task's text. Find scrolls to the match but doesn't say which row it is, so read the row number from the page and check the rows above and below.
+2. **Right-click the right row number.** After Find scrolls, rows move under the cursor. Take a fresh screenshot and check the row number and task text before you right-click. One misplaced click selects a neighboring task.
+3. **Delete.** Choose **Delete** from the menu. The rows below move up and are renumbered, so check that only the one task is gone.
+4. **Save and read back.** Save the sheet as in step 4 above, then reload. Check that the task text no longer appears anywhere and that the rows around it are unchanged.
+
+One row at a time. For a whole finished project, use the archive step in [sprint cleanup](../../../.agents/skills/lumenis-sprint-cleanup/SKILL.md), which copies the rows to Archive before deleting them.
+
 ## Sources and open items
 
 Source: Vision Marketing Events agenda and Master Budget work, September and October 2026; treatment lane format set by Kaelyn Gray on the 2027 Vision Expo and Vision Source Exchange agendas, December 2026. Sheet names, IDs and links stay in the internal work system. Open: whether these hold for the Accelerate and Sprint Plans workspaces has not been checked.
