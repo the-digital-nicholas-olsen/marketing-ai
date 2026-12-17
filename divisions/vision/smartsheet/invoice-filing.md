@@ -5,7 +5,7 @@
 - Systems: the Vision shared work folder, and Smartsheet in the Vision Marketing Events workspace (trade shows) or the Accelerate Marketing Events workspace (Accelerates). Sheet links, IDs and folder links remain in the internal work system.
 - Subject owner: Kaelyn Gray; finance steps reviewed by the finance contact; maintainer: @the-digital-nicholas-olsen.
 - Status: draft for review.
-- Source and review: Kaelyn Gray's working procedure, submitted 2026-10-30, merged with the KOL invoice draft of 2026-10-27 on 2026-11-20 so trade show, KOL and Accelerate invoices follow the same steps. Accelerate Master Budget columns observed 2026-11-20. Revalidate folder, sheet and column names before operational use.
+- Source and review: Kaelyn Gray's working procedure, submitted 2026-10-30, merged with the KOL invoice draft of 2026-10-27 on 2026-11-20 so trade show, KOL and Accelerate invoices follow the same steps. Accelerate Master Budget columns observed 2026-11-20. Combined, separate and replaced honorarium/T&E invoice handling added 2026-12-16 at the subject owner's request, from completed Accelerate KOL invoices of both kinds (one combined invoice, and one reissued as separate honorarium and T&E invoices). Revalidate folder, sheet and column names before operational use.
 
 ## Use this when
 
@@ -59,6 +59,21 @@ If the invoice is a `.doc` or `.docx`, convert it to PDF and inspect the rendere
 Copy the PDF to the event's **Invoices** folder in the shared work folder (for trade shows, **Campaigns > <Show> <Year> > Invoices**; for webinars, the project folder's `Invoices/`). If the event has no Invoices folder, ask where it goes.
 
 KOL and luminary invoices, at every event type, are named `YYYY.MM.DD - <Name> Luminary Invoice <EVENT>.pdf`, using the invoice date. Add `-2` before `.pdf` for a corrected invoice. Other invoices copy the style of the files already in the folder, for example `<Line Item> - <invoice number>.pdf` for vendor installments, or `<Line Item> Receipt.pdf` for a card payment receipt.
+
+**KOL honorarium and T&E (travel and expenses).** A KOL PR usually covers both, and the Master Budget lists them as two lines (Honorarium and T&E). KOLs bill them either way, and both are fine:
+
+- **One combined invoice** (one file for honorarium and T&E together): file it once, under the standard name above, and link that one file in the Notes of both the Honorarium line and the T&E line. Split the amount between the two lines in step 5 using the invoice's own line items if it breaks them out. If it shows one total, give the Honorarium line its budgeted amount and the T&E line the rest. If the total is below the honorarium budget, or the split is otherwise unclear, ask instead of guessing.
+- **Separate invoices** (one for the honorarium, one for T&E): file both. The honorarium invoice takes the standard name; name the T&E invoice `YYYY.MM.DD - <Name> Luminary T&E Invoice <EVENT>.pdf`. Link each file only on the line it pays for, and enter each invoice's total as that line's actual.
+
+Either way, the PR's actual on the tracker (step 7) is the total of everything invoiced under it, and the combined total must not exceed the PR. If only one of the two has arrived so far (for example the honorarium invoice, with T&E still to come), file and link what's there, leave the other line as it is, and say in the report back that it's outstanding.
+
+**Replaced invoices.** A KOL sometimes reissues an invoice that's already filed, for example replacing one combined invoice with separate honorarium and T&E invoices, or the reverse. Then:
+
+- Name a corrected invoice with `-2` before `.pdf`, as above; a separate T&E invoice takes the T&E name.
+- Re-link Notes on the Honorarium and T&E lines to the new file or files, following the combined or separate rule above.
+- Once the new files are saved and linked, remove the invoice they replace from the Invoices folder (send it to the Recycle Bin, so it can be restored), so only current invoices are filed (subject owner's rule, 2026-12-16). Remove only the file that is actually superseded; if it's unclear which file a new invoice replaces, ask.
+- The replacement amounts replace the old ones in steps 5 and 7. A reissued invoice is not an additional cost, so don't add it on top of the superseded amount.
+- Make sure Derek knows which invoice the new ones replace, so the old one isn't paid too: say so in the report back, so Kaelyn can tell him if he wasn't on CC.
 
 **Year folders differ.** In the shared Vision library, 2026 campaigns sit under `<Year>/Campaigns/`, but 2027 campaigns sit under `2027/2027 Campaigns/<Show> 2027/`. A `2027/Campaigns` folder also exists but is empty; don't file there. Check the current folder name before saving, because show folders get renamed (which also breaks existing links; re-point them when that happens).
 
