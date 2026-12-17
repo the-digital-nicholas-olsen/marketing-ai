@@ -63,9 +63,13 @@ Mistakes: typing into a selected cell without F2, or pressing Enter in the edito
 Use this instead of the steps above when one update touches several columns of a row, for example marking a step done (`Done`, `Status`, `Date Completed`, `Date Log`, `Notes / Blocker`). Observed 2026-12-17 on the Sprint Plans live sheet.
 
 1. **Open the form.** Get to the row as in step 1 above, right-click its row number and choose **Edit...**. The form lists every column in sheet order, hidden ones included, with dropdowns and date pickers for those column types. Formula columns (such as `Project`) show as read-only.
-2. **Change the fields.** Tick checkboxes and pick dropdown values with clicks (click the dropdown's arrow to open the list). Click into a text or date field and type; dates use `MM/DD/YY`. To add to a text cell that already has lines, click into it, press **Ctrl+End**, then **Alt+Enter** for a new line, and type the new line. Never select and retype the old text.
+2. **Change the fields.** Tick checkboxes and pick dropdown values with clicks (click the dropdown's arrow to open the list). Click into an empty text field or a date field and type; dates use `MM/DD/YY`. Don't add a line to a text cell that already has text (such as `Date Log` or `Notes / Blocker`) in the form: on 2026-12-17 a click in a filled `Date Log` field didn't place a cursor, and the typed line was lost without an error. Add those lines in the grid in step 5.
 3. **Check before applying.** Take a screenshot (or zoom on the field) to confirm each value, then click **OK**.
-4. **Save and read back.** Save the sheet as in step 4 above, then reload and check every changed cell.
+4. **Save.** Save the sheet as in step 4 above.
+5. **Add lines to filled text cells in the grid.** Select the cell as in step 2 above, press **F2**, then **Ctrl+End** to go to the end of the text, **Alt+Enter** for a new line, type the new line and press **Tab**. Check in a screenshot that the editor shows the old lines plus the new one before pressing Tab. Never select and retype the old text. Save again.
+6. **Read back.** Reload the sheet and check every changed cell.
+
+If the browser pane is narrow, the form can open partly off screen and clicks miss their fields. Widen the view first (in Claude's browser, a viewport of about 1100 × 1000 worked), and take a new screenshot after the form scrolls, because field positions move.
 
 ### Adding a new task row under a project
 
