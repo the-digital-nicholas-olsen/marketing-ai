@@ -38,7 +38,7 @@ Project details, names of customers and internal IDs never go into this reposito
 ## Prerequisites
 
 - The librarian's local config, `Librarian/AGENTS.md` in the team's shared folder. It names the campaign root and the live sprint plan sheet. Ignore any Backlog sheet it still names: the Backlog was retired on 2026-11-20. If it's missing, stop and say so.
-- The Smartsheet connector with edit access to the live plan. Without it, produce the rows as a table and say nothing was written.
+- The Smartsheet connector with edit access to the live plan. Without it, add the rows in a browser Claude can drive (the person signs in themselves) by following [adding a new task row](../../../divisions/vision/smartsheet/smartsheet-working-tips.md#adding-a-new-task-row-under-a-project). If no such browser is available either, produce the rows as a table and say nothing was written.
 - HubSpot or Salesforce access is optional. Without it, ask the person for the campaign name or leave it as an open item.
 
 ## Procedure

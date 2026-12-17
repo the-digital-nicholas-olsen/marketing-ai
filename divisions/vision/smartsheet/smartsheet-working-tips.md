@@ -67,6 +67,17 @@ Use this instead of the steps above when one update touches several columns of a
 3. **Check before applying.** Take a screenshot (or zoom on the field) to confirm each value, then click **OK**.
 4. **Save and read back.** Save the sheet as in step 4 above, then reload and check every changed cell.
 
+### Adding a new task row under a project
+
+Use this when the connector isn't available and a new task has to be added to a project on the sprint plan, for example from [sprint intake](../../../.agents/skills/lumenis-sprint-intake/SKILL.md). The intake rules for what goes in each column still apply. Observed 2026-12-17 on the Sprint Plans live sheet, adding two tasks under two projects.
+
+1. **Find the project's last child row.** New tasks go last under their Project row. Use Find (Ctrl+F) on the text of a task in that project and scroll to the end of the project's rows. Check in a screenshot that the next row down belongs to another project or section.
+2. **Insert the row.** Right-click that row's number and choose **Insert Below**. The blank row lands at the same indent, as a child of the same project. Never insert below the Project row itself or below a different project's row.
+3. **Fill it in with the Edit form.** Right-click the new row's number, choose **Edit...** and fill the fields as in the section above: `Task`, `Status`, `Owner`, `Due Date`, `Original Due Date` (same date), `Sprint` (type part of the date, such as `12.28`, and pick the match), `Row Type`, `Workstream` and a dated `Notes / Blocker` line. Leave `Project` and `Times Rescheduled` alone; they're formulas. Click **OK**.
+4. **Save and read back.** Save the sheet, reload it and check the new row's values and its `Project` column, which shows whether it landed under the right parent.
+
+One row per insert. To add several tasks, repeat the steps for each, saving after each one.
+
 ## Sources and open items
 
 Source: Vision Marketing Events agenda and Master Budget work, September and October 2026; treatment lane format set by Kaelyn Gray on the 2027 Vision Expo and Vision Source Exchange agendas, December 2026. Sheet names, IDs and links stay in the internal work system. Open: whether these hold for the Accelerate and Sprint Plans workspaces has not been checked.
