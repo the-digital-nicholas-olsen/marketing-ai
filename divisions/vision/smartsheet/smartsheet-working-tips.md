@@ -45,6 +45,7 @@ Mistake: picking the darker purple (index 24, `#D190DA`) for OptiLIFT. It doesn'
 - Writing a presenter into `Notes` because the contact column rejected the value.
 - Outdenting many rows in one call.
 - Clicking toolbar positions without checking which view the sheet is in.
+- Changing fields in a row's Edit form without checking that its title names the right row.
 
 ## Editing a text cell in the browser
 
@@ -70,6 +71,10 @@ Use this instead of the steps above when one update touches several columns of a
 6. **Read back.** Reload the sheet and check every changed cell.
 
 If the browser pane is narrow, the form can open partly off screen and clicks miss their fields. Widen the view first (in Claude's browser, a viewport of about 1100 × 1000 worked), and take a new screenshot after the form scrolls, because field positions move.
+
+**Check the form's title before changing anything.** It names the row it opened (`Row 224: <Task>`), and the `Task` field shows that row's text. After the grid scrolls, the row-number column can sit one row off from the cells beside it, so right-clicking a number can open the row above or below. On 2026-12-17 a right-click next to a task opened its project header row instead. If the title or `Task` is wrong, click **Cancel**. To avoid it, click the row's `Task` cell first and check the row number that lights up. If it still opens the wrong row, skip the form and edit in the grid: from the `Task` cell, use the Right arrow to reach each column, press Space to tick a checkbox, and type a date with F2 as in steps 2 and 3 above.
+
+**Dropdown cells in the grid** (such as `Status`): click the arrow at the right of the cell and click the value. Don't type the value after F2: it didn't change the cell. On a row near the bottom of the screen the list opens below the visible area, so scroll the page until the list shows, then take a new screenshot before clicking a value.
 
 ### Adding a new task row under a project
 
