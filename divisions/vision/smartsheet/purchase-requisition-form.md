@@ -4,7 +4,7 @@
 - System and environment: two Smartsheet forms. The **2027 - PR Entry Form** is for 2027 spend. The older **New Purchase Requisition Request Form** is still used for remaining 2026 spend. The live links, cost center codes and tracking-sheet IDs are kept in the internal work system, not here.
 - Workflow: raising a purchase requisition (PR) for event costs, physician payments and marketing vendors.
 - Subject owner: Kaelyn Gray (Vision event marketing); maintainer review by @the-digital-nicholas-olsen.
-- Status: reviewed Vision workflow guidance. The Accelerate write-back in [Right after you submit](#right-after-you-submit) was added 2026-11-06 from a completed Accelerate per-KOL PR run and is draft until the subject owner reviews it. The 2027 form rules were added 2026-11-11 from a completed trade show run (three PRs submitted with the requester's approval) and the subject owner's answers on that date. The rule for adding a Master Budget line on request was added 2026-11-23 at the subject owner's request, from a completed trade show PR for a replacement KOL.
+- Status: reviewed Vision workflow guidance. The Accelerate write-back in [Right after you submit](#right-after-you-submit) was added 2026-11-06 from a completed Accelerate per-KOL PR run and is draft until the subject owner reviews it. The 2027 form rules were added 2026-11-11 from a completed trade show run (three PRs submitted with the requester's approval) and the subject owner's answers on that date. The rule for adding a Master Budget line on request was added 2026-11-23 at the subject owner's request, from a completed trade show PR for a replacement KOL. The non-event KOL fee rules were added 2026-12-17 from a completed run of per-KOL case book PRs (submitted with the requester's approval) and are draft until the subject owner reviews them.
 - Source and observed date: Kaelyn's working rules, plus the live forms' field labels and dropdown values. The 2026 form was read on 2026-10-01 and its required `Date` field rechecked on 2026-10-05; the live form labels the field `Date`, not event start date, and does not define which date to use. The 2027 form was read and used on 2026-11-11. The field defaults below are Vision workflow rules, distinct from form-enforced requirements. Restricted confirmation evidence remains in the internal work system.
 
 ## Use this when
@@ -69,8 +69,20 @@ When a physician is named, write their full name with the title: `Dr. <First> <L
 | Show services | `Example Eye Congress 2027 Show Services` |
 | Honorarium at an event | `Accelerate Springfield Honorarium + T&E Dr. Gregory House` |
 | Split payment | `Example Congress booth build deposit 60%` / `(remainder)` |
+| Non-event KOL fee (case book, content project) | `Example Case Book Dr. Gregory House` |
 
-Keep within 40 characters. If a description won't fit, shorten the event name (for example `VSX` for Vision Source Exchange) before dropping what the money is for.
+Keep within 40 characters. If a description won't fit, shorten the event or project name (for example `VSX` for Vision Source Exchange) before dropping what the money is for. If a physician's full name alone pushes it over, ask the requester how to shorten the name (for example, dropping a second surname) rather than cutting the project name on your own.
+
+### Non-event KOL fees
+
+Some physician payments aren't tied to an event, such as a fee per KOL for a case book or other content project. For these:
+
+- Raise one PR per KOL, category `LUMINARIES`, Event left blank.
+- PR Description: `<project> Dr. <First> <Last>`, as in the table above.
+- Quarter: the one the requester confirms. There is no event date to take it from, so ask; don't use the submission date.
+- Vendor: pick the physician's SAP vendor if listed (search by last name); otherwise type `Dr. <First> <Last>` and use `Add`.
+- Additional Details: the project, the physician, the amount, that it is non-event spend, the quarter and the payment method. Example: `Example Case Book KOL fee for Dr. Gregory House, $2,500. Non-event spend, Q1 2027. Paid via ACH.`
+- The Master Budget and budget tracker write-back in [Right after you submit](#right-after-you-submit) covers trade show and Accelerate PRs only. For other spend, ask the requester whether a write-back is needed.
 
 ### Filling the 2027 form safely
 
