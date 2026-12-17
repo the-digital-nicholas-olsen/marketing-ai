@@ -11,6 +11,8 @@ Status: draft procedure, written 2026-10-27 from the Vision webinar playbook ses
 
 Every campaign type has a template sheet in Smartsheet. Each row is one step, written as the finished state ("The flyer has been approved by the KOL"), with an owner, an AI mode, the agent that runs it and a **Timing** relative to the event day T. This skill copies those rows into the live sprint plan and gives each one a real due date, so the daily brief and the team can work from it.
 
+The copy doesn't stay linked to the template. When a template is later changed, or a live copy turns out to be wrong, follow [check the templates and the live plan together](../../../divisions/vision/smartsheet/README.md#sprint-plan-check-the-templates-and-the-live-plan-together).
+
 ## Inputs
 
 - **Campaign type** and its template sheet (for example *TEMPLATE - Webinar* in the team's Campaign Templates folder). Find it by name with Smartsheet search; if two match, ask which one.

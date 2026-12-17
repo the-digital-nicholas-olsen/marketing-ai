@@ -7,6 +7,21 @@ Conventions:
 - Sheet links, sheet IDs, cost center codes, payment-provider details and actual purchase records stay in the internal work system. Examples are fictional.
 - Record the date layouts or form values were observed and guidance reviewed; revalidate live values before operational use.
 
+## Sprint plan: check the templates and the live plan together
+
+"The sprint plan" means the *Vision Marketing Sprint Plans* workspace in Smartsheet, found by name with Smartsheet search. It holds two linked places: the **Campaign Templates** folder (the *TEMPLATE - …* sheets for Webinar, Accelerate and the trade show tiers) and **Sprint Plan (Live)**, where those templates are copied for each campaign.
+
+Before answering a question about the sprint plan or changing it, read both places, not just the one named:
+
+- **A template change** (a step, owner, timing, wording or column) usually also applies to campaigns already copied onto the live plan from that template. List the affected live projects and ask before changing their rows. Never change a live row a teammate has edited without asking.
+- **A live-plan change that corrects a step** (a wrong owner, timing, missing step or column) may mean the template is wrong. Say so and ask before changing the template.
+- A change for one campaign only (a date, a note, a status) stays on the live plan; say that the template doesn't need it.
+- Report what changed in each place, and what was left alone and why.
+
+Example: the owner of "The registration page is live" moves from one teammate to another in *TEMPLATE - Webinar*. Claude makes the template change, finds two active webinars on the live plan whose matching row is still Not Started, and asks whether to move those two as well. A webinar where the row is already Complete is left alone.
+
+Mistake to avoid: fixing a template and assuming the live plan follows. A copy made with [sprint plan setup](../../../.agents/skills/lumenis-sprint-plan-setup/SKILL.md) doesn't stay linked to its template.
+
 Contents:
 - [Purchase requisition form rules](purchase-requisition-form.md): preparing event and non-event Vision Marketing requests.
 - [Trade show PO-to-budget reconciliation](po-budget-reconciliation.md): finding missing POs and allocating trade show budget lines against shared PO pools, with a separate optional SAP balance check.
