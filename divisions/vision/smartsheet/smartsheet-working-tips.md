@@ -58,6 +58,15 @@ Use this when Claude has to change a cell through the browser because the connec
 
 Mistakes: typing into a selected cell without F2, or pressing Enter in the editor. Both times the cell kept its old value and nothing was saved, with no error shown.
 
+### Several cells on one row: the row's Edit form
+
+Use this instead of the steps above when one update touches several columns of a row, for example marking a step done (`Done`, `Status`, `Date Completed`, `Date Log`, `Notes / Blocker`). Observed 2026-12-17 on the Sprint Plans live sheet.
+
+1. **Open the form.** Get to the row as in step 1 above, right-click its row number and choose **Edit...**. The form lists every column in sheet order, hidden ones included, with dropdowns and date pickers for those column types. Formula columns (such as `Project`) show as read-only.
+2. **Change the fields.** Tick checkboxes and pick dropdown values with clicks (click the dropdown's arrow to open the list). Click into a text or date field and type; dates use `MM/DD/YY`. To add to a text cell that already has lines, click into it, press **Ctrl+End**, then **Alt+Enter** for a new line, and type the new line. Never select and retype the old text.
+3. **Check before applying.** Take a screenshot (or zoom on the field) to confirm each value, then click **OK**.
+4. **Save and read back.** Save the sheet as in step 4 above, then reload and check every changed cell.
+
 ## Sources and open items
 
 Source: Vision Marketing Events agenda and Master Budget work, September and October 2026; treatment lane format set by Kaelyn Gray on the 2027 Vision Expo and Vision Source Exchange agendas, December 2026. Sheet names, IDs and links stay in the internal work system. Open: whether these hold for the Accelerate and Sprint Plans workspaces has not been checked.
