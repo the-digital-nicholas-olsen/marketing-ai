@@ -117,12 +117,12 @@ Build and publish the new revision as above. Set the older revision's marketplac
 
 A closing folder is a Mimeo kit that a rep orders to close a sale for one product. It bundles existing library items. Nothing is uploaded or printed to build it, and it never goes to a marketplace because it holds a quote.
 
-**Contents** (as in every Vision closing folder on 2026-12-17: OptiLIFT, OptiLIGHT & OptiPLUS, triLIFT, UltraPulse Alpha and Digital Duet):
+**Contents** (as in every Vision closing folder on 2026-12-17: OptiLIFT, OptiLIGHT & OptiPLUS, triLIFT, UltraPulse Alpha and Digital Duet & Trio):
 
 | Item | Quantity | Which one |
 |---|---|---|
 | `Lumenis Pocket Folders` | 1 | The warehouse (inventoried) item every closing folder uses |
-| Equipment quote | 1 each | The product's current US quote in `Quotes`. If two copies share a name, use the one the other closing folders use (on 2026-12-17, the copy last modified most recently). Some products have more than one configuration quote; ask which to include. |
+| Equipment quote | 1 each | The product's current US quote in `Quotes`. If two copies share a name, use the one the other closing folders use (on 2026-12-17, the copy last modified most recently). When one closing folder covers more than one product or configuration, it holds one quote for each, for example the Digital Duet and Digital Trio quotes. Ask which to include. |
 | B2C patient brochure | 1 | The product's current patient piece, letter print version |
 | B2B practice brochure | 1 | The product's current practice piece, **letter** print version, not A4 |
 
@@ -130,7 +130,7 @@ Packaging: **Shrinkwrap Entire Kit** on. Leave "Arrange items exactly as specifi
 
 **Inputs:** the product, and the quote and two brochures. Find candidates with a library-wide search (**Search › Advanced Search Options**, folder option **All Library Folders**), and skip anything in `Archive` or `My Uploaded Print Files`. If the product has more than one current B2C or B2B piece, or no current quote, stop and ask; don't pick the closest match.
 
-**Name and folder:** `<Product> Closing Folder` (for example `Digital Duet Closing Folder`), saved in the product's library folder itself, not a subfolder. Search `*closing*` across all folders first; if the product already has one, update that kit instead of adding a second.
+**Name and folder:** `<Product> Closing Folder`, naming every product it covers (for example `Digital Duet & Trio Closing Folder`), saved in the product's library folder itself, not a subfolder. Search `*closing*` across all folders first; if the product already has one, update that kit instead of adding a second. To update one, open it, add or remove items as in steps 2 and 3, and use **Save / Exit › Save**, which overwrites that kit. To rename it, select it in the library and use **Rename**. Read it back afterwards.
 
 **Build it.** **Clone** is unavailable for kits in My Library, so start from an existing closing folder and save a copy:
 
@@ -145,7 +145,7 @@ Then catalog it as a Mimeo kit (one Catalog, Placements and Mimeo Library row). 
 
 ## Examples
 
-Good: "Digital Duet Closing Folder saved in `Duet-Trio`, built with Save As New from the UltraPulse Alpha closing folder: pocket folder, the Digital Duet US quote, the Digital Duet SLT patient brochure and the Duet-Trio practice brochure (letter print), each × 1, shrink-wrapped. Read back; the source kit is unchanged. Not published, because it holds a quote."
+Good: "Digital Duet & Trio Closing Folder in `Duet-Trio`: built with Save As New from the UltraPulse Alpha closing folder, then the Digital Trio quote added with Save and the kit renamed in the library. It holds a pocket folder, the Digital Duet and Digital Trio US quotes, the Digital Duet SLT patient brochure and the Duet-Trio practice brochure (letter print), 1 of each, shrink-wrapped. Read back; the source kit is unchanged. Not published, because it holds quotes."
 
 Good: "OptiLIGHT Patient Brochure US PB-00032060 Rev C built as a Trifold Brochure from the specs sheet (letter fold, ship folded, bleed). B2C, so it's published to both marketplaces under OptiLIGHT. Both products are Active and open Rev C. Customer Marketplace link added to the catalog."
 
@@ -166,5 +166,5 @@ Open items:
 - Trifold Brochure (double-sided) was inferred from its impression count when the sheet was set up. Confirm it. One Sheet was confirmed 2026-12-08: 1 page single-sided, 2 pages double-sided.
 - Print files were moved into `Print Files` with Move/Copy on 2026-12-08; uploading straight into that folder and building from there hasn't been run yet. Whether quote print files also go there is unconfirmed.
 - The Publisher's Guide screens are older than the current Mimeo site and may have moved.
-- Closing folder kits: the contents and steps come from the five Vision closing folders read on 2026-12-17, and the UltraPulse Alpha and Digital Duet kits Kaelyn Gray asked to be built that day. Starting a kit from scratch (the builder's **Create a Kit**) hasn't been tried. Aesthetics closing folders haven't been checked.
+- Closing folder kits: the contents and steps come from the five Vision closing folders read on 2026-12-17, and the UltraPulse Alpha and Digital Duet & Trio kits Kaelyn Gray asked to be built that day. The Duet kit was first built with the Digital Duet quote only; Kaelyn Gray then asked for the Digital Trio quote to be added and the kit renamed. Starting a kit from scratch (the builder's **Create a Kit**) hasn't been tried. Aesthetics closing folders haven't been checked.
 - Run end to end once on the Employee Marketplace only. The Customer Marketplace publish, bound documents and Aesthetics are untested.
