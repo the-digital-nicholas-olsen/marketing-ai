@@ -46,6 +46,18 @@ Mistake: picking the darker purple (index 24, `#D190DA`) for OptiLIFT. It doesn'
 - Outdenting many rows in one call.
 - Clicking toolbar positions without checking which view the sheet is in.
 
+## Editing a text cell in the browser
+
+Use this when Claude has to change a cell through the browser because the connector isn't available, for example rewriting a row's `AI Instructions` in Grid view. Only change cells the request covers. Observed 2026-12-17 on the Sprint Plans template and live sheets.
+
+1. **Get to the row.** Add `&rowId=<row ID>` to the sheet's lettered URL (the masked row ID, not the numeric one) and Smartsheet scrolls to the row and highlights it. Otherwise use Find (Ctrl+F).
+2. **Get to the column.** Click the row's `Task` cell, then press the Right arrow once for each column to the target (count from the column order). A screenshot confirms the right cell is outlined before you type.
+3. **Edit.** Press **F2** to open the editor, **Ctrl+A** to select the old text, type the whole new value, then press **Tab** to commit.
+4. **Save.** Click the Save icon at the top left of the toolbar. It's dark while there are unsaved changes and turns grey once saved. Leaving or reloading the page before that throws the edit away.
+5. **Read it back.** Reload the sheet and check the cell's value before reporting it as done.
+
+Mistakes: typing into a selected cell without F2, or pressing Enter in the editor. Both times the cell kept its old value and nothing was saved, with no error shown.
+
 ## Sources and open items
 
 Source: Vision Marketing Events agenda and Master Budget work, September and October 2026; treatment lane format set by Kaelyn Gray on the 2027 Vision Expo and Vision Source Exchange agendas, December 2026. Sheet names, IDs and links stay in the internal work system. Open: whether these hold for the Accelerate and Sprint Plans workspaces has not been checked.
