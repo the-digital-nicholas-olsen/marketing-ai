@@ -73,7 +73,7 @@ Either way, the PR's actual on the tracker (step 7) is the total of everything i
 - Re-link Notes on the Honorarium and T&E lines to the new file or files, following the combined or separate rule above.
 - Once the new files are saved and linked, remove the invoice they replace from the Invoices folder (send it to the Recycle Bin, so it can be restored), so only current invoices are filed (subject owner's rule, 2026-12-16). Remove only the file that is actually superseded; if it's unclear which file a new invoice replaces, ask.
 - The replacement amounts replace the old ones in steps 5 and 7. A reissued invoice is not an additional cost, so don't add it on top of the superseded amount.
-- In the finance email (step 8), say which invoice the new ones replace, so the old one isn't paid too.
+- Make sure Derek knows which invoice the new ones replace, so the old one isn't paid too: say so in the report back, so Kaelyn can tell him if he wasn't on CC.
 
 **Year folders differ.** In the shared Vision library, 2026 campaigns sit under `<Year>/Campaigns/`, but 2027 campaigns sit under `2027/2027 Campaigns/<Show> 2027/`. A `2027/Campaigns` folder also exists but is empty; don't file there. Check the current folder name before saving, because show folders get renamed (which also breaks existing links; re-point them when that happens).
 
