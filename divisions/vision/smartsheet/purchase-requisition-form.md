@@ -82,7 +82,7 @@ Some physician payments aren't tied to an event, such as a fee per KOL for a cas
 - Quarter: the one the requester confirms. There is no event date to take it from, so ask; don't use the submission date.
 - Vendor: pick the physician's SAP vendor if listed (search by last name); otherwise type `Dr. <First> <Last>` and use `Add`.
 - Additional Details: the project, the physician, the amount, that it is non-event spend, the quarter and the payment method. Example: `Example Case Book KOL fee for Dr. Gregory House, $2,500. Non-event spend, Q1 2027. Paid via ACH.`
-- The Master Budget and budget tracker write-back in [Right after you submit](#right-after-you-submit) covers trade show and Accelerate PRs only. For other spend, ask the requester whether a write-back is needed.
+- Right after you submit, add each PR to the Vision budget tracker as in [Right after you submit](#right-after-you-submit), under the matching `VIS-KOL` line, or `VIS-KOL-UN` (Unassigned) if no line matches. There is no Master Budget to mark.
 
 ### Filling the 2027 form safely
 
@@ -156,7 +156,7 @@ Both kinds get the Master Budget and budget tracker write-back in [Right after y
 
 ## Right after you submit
 
-This applies to trade show PRs and Accelerate PRs (per KOL and quarterly lump sum). The requester does this, or an AI once the requester confirms the form went in.
+The Master Budget step applies to trade show PRs and Accelerate PRs (per KOL and quarterly lump sum). The budget tracker step applies to **every** PR on the US Vision Marketing cost center, whatever the spend: event, non-event, KOL or vendor. Do it without being asked. The requester does this, or an AI once the requester confirms the form went in.
 
 - **Confirmation:** the form shows a success banner and clears. On the 2027 form, a confirmation email goes to the PR Submitter address, and the PR appears on the 2027 - PR Entry Tracker with a confirmation number. On the 2026 form, a copy goes to the submitter's email if that box was checked. A blank form after the banner means the PR went in, so do not refill and resubmit. That would create a duplicate.
 - **Master Budget:** add `PR In` to the PR/PO column (titled `PR/PO`, `PR / PO #` or `PR/PO Number`, not Notes) of the matching line item on the show's Master Budget. Change only that cell.
@@ -167,7 +167,7 @@ This applies to trade show PRs and Accelerate PRs (per KOL and quarterly lump su
   - **When the requester asks for a new line** (for example a replacement KOL for one marked `Cancelled`), add one row next to the related line items. Name it like its neighbors, such as `Demo Presentation KOL: Dr. <First> <Last>`, set Projected Cost to the PR amount, leave Actual Cost and Notes blank, and mark it `PR In` once the PR is in. Leave the cancelled row as it is.
   - Then check the Total row. Its Projected Cost and Actual Cost are `SUM` formulas over a fixed row range (such as `=SUM([Projected Cost]1:[Projected Cost]6)`), so a row added below that range isn't counted. Extend both ranges to the last line item. The Total includes every line item, cancelled ones too; don't exclude them.
   - If the cell already says `PR In`, leave it. If it already has a PO, do not overwrite it. Tell the requester instead.
-- **Vision budget tracker:** add a `PR` row under the show's budget line on the tracker for the show's fiscal year, even if the show has no Master Budget. FY26 shows go on the FY26 tracker in the 2026 Budget Dashboard folder; FY27 shows go on the FY27 tracker in the 2027 Budget Dashboard folder. Accelerates go under that show's `VIS-WS` Accelerate line; a trade show under its `VIS-TS` line. Add one row per PR, so a per-KOL PR is one row even though it marks two Master Budget lines. If the PR belongs to a category but no specific line, put it under that category's `Unassigned` line. If the line or category is unclear, ask. Leave the formula columns alone. Totals roll up by the `Budget Line` value, so set it on every PR row.
+- **Vision budget tracker:** add a `PR` row under the matching budget line on the tracker for the PR's fiscal year, even if there is no Master Budget. Non-event PRs go under their category's line, such as a `VIS-KOL` line for KOL and content fees. FY26 shows go on the FY26 tracker in the 2026 Budget Dashboard folder; FY27 shows go on the FY27 tracker in the 2027 Budget Dashboard folder. Accelerates go under that show's `VIS-WS` Accelerate line; a trade show under its `VIS-TS` line. Add one row per PR, so a per-KOL PR is one row even though it marks two Master Budget lines. If the PR belongs to a category but no specific line, put it under that category's `Unassigned` line. If the line or category is unclear, ask. Leave the formula columns alone. Totals roll up by the `Budget Line` value, so set it on every PR row.
 
 | Column | Value |
 |---|---|
@@ -195,6 +195,7 @@ Do not change the PR tracking sheets, including the 2027 - PR Entry Tracker. The
 - Clicking near Submit by screen coordinates.
 - Submitting the form without the requester's review. Forms have been seen to clear themselves after sitting open for a while, so check every field again right before submitting.
 - Skipping the Master Budget and budget tracker write-back for an Accelerate PR, or marking only the honorarium row when one PR covers honorarium and T&E.
+- Skipping the budget tracker row for any US Vision Marketing PR because it isn't a trade show or Accelerate.
 
 ## Maintenance and review
 
