@@ -56,7 +56,7 @@ If the invoice is a `.doc` or `.docx`, convert it to PDF and inspect the rendere
 
 ## 4. Save it to the event's Invoices folder
 
-Copy the PDF to the event's **Invoices** folder in the shared work folder (for trade shows, **Campaigns > <Show> <Year> > Invoices**; for webinars, the project folder's `Invoices/`). If the event has no Invoices folder, ask where it goes.
+Copy the PDF to the event's **Invoices** folder in the shared work folder (for trade shows, **Campaigns > <Show> <Year> > Invoices**; for webinars, the project folder's `Invoices/`). If the event's folder has no Invoices folder yet, create one named `Invoices` inside it, as every other show folder has (subject owner's rule, 2026-12-17). If the event's own folder can't be found, ask where it goes.
 
 KOL and luminary invoices, at every event type, are named `YYYY.MM.DD - <Name> Luminary Invoice <EVENT>.pdf`, using the invoice date. Add `-2` before `.pdf` for a corrected invoice. Other invoices copy the style of the files already in the folder, for example `<Line Item> - <invoice number>.pdf` for vendor installments, or `<Line Item> Receipt.pdf` for a card payment receipt.
 
@@ -75,6 +75,14 @@ Find the existing matching line item on the budget from step 1. If multiple line
 | **Notes** | The file name as text, hyperlinked to the file in SharePoint. The link must point to the PDF. If Notes says "Invoice Requested", replace that placeholder with the link; preserve other notes and earlier invoice links. Before linking, confirm the file exists at that URL. URL-encode spaces and `#` (`%23`). When two or more files back one line, link the Invoices folder instead. |
 | **Actual Cost** | Reconciled cumulative invoiced cost for this line, including prior distinct invoices and credits once. Do not overwrite prior actuals with the latest invoice alone. Flag ambiguous allocations. Vendors such as exhibition organizers bill in installments (downpayment, deposit, remainder), so a repeat amount is usually the next scheduled installment, not a duplicate: check the budget's installment lines first. A card payment's convenience fee is part of the actual cost. |
 
+**Show services paid by card** (trade shows). Venue or contractor orders such as electrical are often paid by card and have no PR of their own. Treat them as part of the show's general operations PO, the one on the Show Services / Material Handling line, and keep each one itemized on its own line so the budget shows what was paid for it (subject owner's rule, 2026-12-17):
+
+1. On the matching line (for example **Electricity**), enter the receipt total, tax and fees included, as both **Projected Cost** and **Actual Cost**, link the receipt in **Notes**, and put that PO in **PR/PO**.
+2. Lower the **Projected Cost** of the Material Handling line on the same PO by the same amount, so what's left on the PO stays visible and the projected total doesn't change.
+3. In step 7, count the amount as actual on the tracker PR row for that PO (the show's Show Services PR) as well as on the Budget Line row.
+
+If it's unclear which PO covers show services, or Material Handling's projected cost is less than the charge, hold the budget writes and ask.
+
 **Accelerates:** the Master Budget has Line Item, Rate, PR/PO Number and Notes, and no Actual Cost column. In **Notes**, add the file name hyperlinked to the PDF in SharePoint, keeping the division tag already there (for example "Vision") and any earlier links. Leave Rate (the budgeted amount) and PR/PO Number as they are, and don't add columns. If the invoiced amount differs from Rate, say so in the report back.
 
 ## 6. Check the total updated (trade shows)
@@ -83,7 +91,7 @@ The Actual Cost on the **Estimated Total** row (titled `Total` on some Master Bu
 
 ## 7. Sync the Vision budget tracker
 
-The budget dashboard reads from the tracker's **`_Master Budget Actual`** column, which is typed in rather than calculated. Update it in the same task:
+The budget dashboard reads from the tracker's **`_Master Budget Actual`** column, which is typed in rather than calculated. It's a hidden column; to edit it in the browser, see [Smartsheet working tips](smartsheet-working-tips.md). Update it in the same task:
 
 - **Budget Line row** (trade shows): the show's Estimated Total Actual Cost from the Master Budget. Find the row by Budget Line, not by name, because Budget Item is a formula.
 - **PR rows** (every event type): the invoiced actual for the line items with that PO number. Use a confirmed actual-cost allocation across POs; do not charge the full invoice to each PR. A shared PO across events must retain other events' allocations rather than being overwritten by this event. Flag an unconfirmed split and hold the affected tracker write.
