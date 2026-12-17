@@ -3,11 +3,11 @@
 - Division: US Vision Marketing. The tips are about Smartsheet itself, so they likely hold elsewhere, but they were only seen in the Vision workspaces.
 - Scope: practical fixes for jobs the Smartsheet connector can't do or does badly, and house formats for Vision event sheets. Not a procedure on its own; the procedures in this folder link here.
 - Subject owner: Kaelyn Gray; maintainer: @the-digital-nicholas-olsen.
-- Status: draft. Observed 2026-09-12 to 2026-10-20 while editing Vision Marketing Events sheets; treatment lane rows added 2026-12-08. Smartsheet changes its interface often, so recheck before relying on a tip.
+- Status: draft. Observed 2026-09-12 to 2026-10-20 while editing Vision Marketing Events sheets; treatment lane rows added 2026-12-08; reading without the connector added 2026-12-17. Smartsheet changes its interface often, so recheck before relying on a tip.
 
 ## Use this when
 
-A Smartsheet task stalls on something the connector can't do (change a sheet's view, move a folder, fit column widths), or when adding rows to a show's `Agenda` sheet.
+A Smartsheet task stalls on something the connector can't do (change a sheet's view, move a folder, fit column widths), the connector isn't available and a sheet has to be read, or rows are being added to a show's `Agenda` sheet.
 
 ## Agenda sheets
 
@@ -39,6 +39,19 @@ Mistake: picking the darker purple (index 24, `#D190DA`) for OptiLIFT. It doesn'
 | Move a folder to another workspace | Open the folder's permalink, which loads the classic Browse tree. Drag the folder onto the target workspace's name and confirm the sharing prompt. Subfolders and contents move with it. Check the result afterwards. |
 | Fit column widths | Smartsheet has no auto-fit in either view. The connector can set a column's pixel `width`, so estimate widths from the content. Opening a `newview=true` link switches that sheet to Table view for the person, so switch it back after. |
 | Copy a whole folder | See [trade show planner](trade-show-planner.md): **Save as New** in the browser, or copy each sheet from its template sheet. |
+
+## Reading a whole sheet without the connector
+
+Use this when the Smartsheet connector isn't available in the session but the person is signed in to Smartsheet in the browser, and the job is to check a sheet's text (for example, "make sure no row still mentions X"). It's read-only: make any edits by hand in the sheet, or wait until the connector is back. Observed 2026-12-17 on Sprint Plans sheets; the page's internal names below can change without notice, so check them first.
+
+1. Open the sheet from Smartsheet search or its permalink, not a `/sheets/<id>` URL. Make the browser viewport wide (about 1600 px) so more columns show at once.
+2. Expand the rows you need. Collapsed child rows aren't on the page, so they can't be read. Find (Ctrl+F) jumps to a row by name, which is a quick way to reach a project.
+3. The grid only puts the rows and columns on screen into the page. Each cell is an element with `data-client-type="gce"` and `data-client-index="rk:<row key>:<column number>"`; row numbers use `grn`, and column headers use `chd` with the same column number. In the browser's script tool, scroll the widest grid container (class `clsMC`) in small steps, no more than 300 px down and 500 px across, waiting about 350 ms after each step, and record every cell's text. Then filter by the Project column and search the text.
+4. Check the count: the rows you captured for a project should match what the sheet shows for it. If the count is short, scroll more slowly and run it again.
+
+The in-page `/2.0/sheets/<id>` endpoint returns 404, so the API isn't an option. Find (Ctrl+F) covers every column but stops on one match at a time, so it suits a single term rather than a full check.
+
+Mistake: trusting a scan whose row count came out short. Large scroll steps or short waits skip rows, and the missing rows don't show up as errors.
 
 ## Mistakes to avoid
 
