@@ -56,7 +56,7 @@ If the invoice is a `.doc` or `.docx`, convert it to PDF and inspect the rendere
 
 ## 4. Save it to the event's Invoices folder
 
-Copy the PDF to the event's **Invoices** folder in the shared work folder (for trade shows, **Campaigns > <Show> <Year> > Invoices**; for Accelerates, **<Year>/Campaigns > Accelerate <Year> > <Accelerate folder> > Invoices**; for webinars, the project folder's `Invoices/`). If a trade show or webinar has no Invoices folder, ask where it goes. If an Accelerate's own folder has no `Invoices` subfolder, create one there (subject owner's decision, 2026-12-11). If the Accelerate's folder itself can't be identified, ask.
+Copy the PDF to the event's **Invoices** folder in the shared work folder (for trade shows, **Campaigns > <Show> <Year> > Invoices**; for Accelerates, **<Year>/Campaigns > Accelerate <Year> > <Accelerate folder> > Invoices**; for webinars, the project folder's `Invoices/`). If the event's own folder has no `Invoices` subfolder, create one there without asking, for every event type (subject owner's decision: Accelerates 2026-12-11, all events 2026-12-17). If the event's folder itself can't be identified, ask.
 
 Accelerate folder names are not uniform: some are `Accelerate - Q<n> <City> - <Year>`, others `Q<n> <City>`. Use the folder that already exists for that Accelerate; don't create a second one. For an Accelerate, `<EVENT>` in the file name is `Accelerate <City>`.
 
