@@ -117,7 +117,7 @@ Build and publish the new revision as above. Set the older revision's marketplac
 
 A closing folder is a Mimeo kit that a rep orders to close a sale for one product. It bundles existing library items. Nothing is uploaded or printed to build it, and it never goes to a marketplace because it holds a quote.
 
-**Contents** (as in every Vision closing folder on 2026-12-17: OptiLIFT, OptiLIGHT & OptiPLUS, triLIFT, UltraPulse Alpha and Digital Duet & Trio):
+**Contents** (as in every Vision closing folder on 2026-12-17: OptiLIFT, OptiLIGHT & OptiPLUS, OptiPLUS, triLIFT, UltraPulse Alpha and Digital Duet & Trio):
 
 | Item | Quantity | Which one |
 |---|---|---|
@@ -143,9 +143,18 @@ Packaging: **Shrinkwrap Entire Kit** on. Leave "Arrange items exactly as specifi
 
 Then catalog it as a Mimeo kit (one Catalog, Placements and Mimeo Library row). Don't publish it.
 
+**Add it to the Print Planner.** Each closing folder has a block in both the **Internal Draft** and **Mimeo Cart** sheets of Vision Marketing Events > Print Planner. The blocks sit together after the other closing folders, each followed by one blank row:
+
+1. A kit row: `Notes` reads `Plastic wrap together + FOLDERS`, and `Print File Name` holds the kit's name linked to its Mimeo library page. Copy the highlight from an existing kit row with the format painter, from `Notes` through the last column (`Owner` included).
+2. One row per item in the kit: `Notes` reads `Included in closing folder`, and `Print File Name` holds the item's exact Mimeo name linked to its library page (for `Lumenis Pocket Folders`, the warehouse item's folder link). These rows keep the plain component format.
+
+Leave quantities blank unless the person gives them. Save each sheet and read the block back, links included. See [Smartsheet working tips](../../../../divisions/vision/smartsheet/smartsheet-working-tips.md) for the browser steps.
+
 ## Examples
 
 Good: "Digital Duet & Trio Closing Folder in `Duet-Trio`: built with Save As New from the UltraPulse Alpha closing folder, then the Digital Trio quote added with Save and the kit renamed in the library. It holds a pocket folder, the Digital Duet and Digital Trio US quotes, the Digital Duet SLT patient brochure and the Duet-Trio practice brochure (letter print), 1 of each, shrink-wrapped. Read back; the source kit is unchanged. Not published, because it holds quotes."
+
+Good: "OptiPLUS Closing Folder in `OptiLIGHT & OptiPLUS`: built with Save As New from the OptiLIGHT & OptiPLUS closing folder, which is unchanged. It holds a pocket folder, both current OptiPLUS US quotes (OptiPlus, and OptiPlus & AES Upgrade), the OptiPLUS patient flyer and the OptiLIGHT And OptiPLUS letter practice brochure, 1 of each, shrink-wrapped. Cataloged and added to both Print Planner sheets, kit row highlighted and every item linked; quantities left for the person."
 
 Good: "OptiLIGHT Patient Brochure US PB-00032060 Rev C built as a Trifold Brochure from the specs sheet (letter fold, ship folded, bleed). B2C, so it's published to both marketplaces under OptiLIGHT. Both products are Active and open Rev C. Customer Marketplace link added to the catalog."
 
