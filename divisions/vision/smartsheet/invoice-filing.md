@@ -3,9 +3,9 @@
 - Division: US Vision Marketing only. Do not apply this procedure to Aesthetics or Hospital.
 - Scope: one process for every Vision invoice: trade show vendor invoices, KOL and luminary honoraria (trade show, Accelerate or webinar) and Accelerate invoices. File it, log it on the event's Master Budget, and update actuals through to the Vision budget tracker.
 - Systems: the Vision shared work folder, and Smartsheet in the Vision Marketing Events workspace (trade shows) or the Accelerate Marketing Events workspace (Accelerates). Sheet links, IDs and folder links remain in the internal work system.
-- Subject owner: Kaelyn Gray; finance steps reviewed by the finance contact; maintainer: @the-digital-nicholas-olsen.
+- Subject owner: Kaelyn Gray; payment handled by Derek; maintainer: @the-digital-nicholas-olsen.
 - Status: draft for review.
-- Source and review: Kaelyn Gray's working procedure, submitted 2026-10-30, merged with the KOL invoice draft of 2026-10-27 on 2026-11-20 so trade show, KOL and Accelerate invoices follow the same steps. Accelerate Master Budget columns observed 2026-11-20. Revalidate folder, sheet and column names before operational use.
+- Source and review: Kaelyn Gray's working procedure, submitted 2026-10-30, merged with the KOL invoice draft of 2026-10-27 on 2026-11-20 so trade show, KOL and Accelerate invoices follow the same steps. Accelerate Master Budget columns observed 2026-11-20. No finance email and the ask-before-closing rule for the KOL invoice task added 2026-12-17 at the subject owner's request; the sprint plan templates (Webinar P11, Accelerate P4, Tradeshow Tier 1 to 3 P9) were updated to match. Revalidate folder, sheet and column names before operational use.
 
 ## Use this when
 
@@ -22,7 +22,7 @@ Use when asked to file or "upload" an invoice or refund and update its budget. M
 2. **Never overwrite an existing file.**
 3. **The PR tracking sheets are view only.** Don't change them, even to fix a mistake. Report the problem instead.
 4. **Don't copy invoice details into this repository.** Invoices, amounts, payee details, PR and PO numbers stay in Smartsheet and the shared work folder.
-5. **Never send the finance email or mark a payment submitted on someone else's behalf.** Draft it; Kaelyn sends it.
+5. **No finance email.** KOLs send their invoice to Kaelyn with Derek on CC, and Derek sends it to finance. Don't draft a finance email, and never mark a payment submitted.
 
 ## 1. Work out the event and its type
 
@@ -90,19 +90,21 @@ The budget dashboard reads from the tracker's **`_Master Budget Actual`** column
 
 Read back each changed cell. Then confirm the tracker's Actuals column and the dashboard reports recalculated. Use existing confirmed Budget Line and PR rows only. If a row is missing, propose it and obtain the budget owner's authorization; never invent a budget line or change formulas to force a match.
 
-## 8. Finance handoff (KOL honoraria)
+## 8. Hand-off and the KOL invoice task (every event type)
 
-Draft an email to Derek and the finance contact with the invoice attached, the PR and PO numbers, the amount and the event. Kaelyn sends it. Submitting for payment stays with Derek.
+This applies the same way to trade shows, Accelerates, webinars and every other event (subject owner's rule, 2026-12-17).
 
-For a webinar, also update the campaign's rows: put the file link in Deliverable Link. Set P11 to Complete only once the invoice is saved, logged on the budget, the finance email has been sent (by Kaelyn) and actuals are updated. Until then set P11 to Ready for Review, or In Progress if a send is still with Kaelyn, and list what's left in Notes / Blocker.
+- **Derek takes it from here.** KOLs send their invoice to Kaelyn with Derek on CC; if he isn't, Kaelyn forwards it to him. Derek sends it to finance and raises any problem with the invoice. Once the invoice is filed, logged on the budget and synced to the tracker, Kaelyn's part is complete: no finance email, and no follow-up on payment. If a corrected invoice is needed, it comes back through Kaelyn (still on CC) or Derek, and is filed as a new invoice.
+- **Ask before closing the task.** When every KOL invoice expected for the event is filed and logged, ask Kaelyn whether to mark the event's "KOL invoice(s) are filed" task Complete on the sprint plan (for webinars, P11). Mark it only on her yes. While invoices are still outstanding, leave the task open and list who hasn't invoiced in Notes / Blocker.
+- **Webinars:** also put the file link in the task's Deliverable Link.
 
 ## 9. Report back
 
-Say which event the invoice went to, the file name and folder, the line item updated, the new totals and tracker actuals, and any finance email drafted. Mention anything that didn't update.
+Say which event the invoice went to, the file name and folder, the line item updated, the new totals and tracker actuals, and which expected KOL invoices are still outstanding. Mention anything that didn't update. When none are outstanding, end with the question from step 8.
 
 ## Preferred example (fictional)
 
-An invoice from Dr. Example, dated 2027-02-14, arrives for the Example Eye Expo as a Word document. Payee, amount and PO match the requisition. It's converted to PDF and saved as `2027.02.14 - Example Luminary Invoice EEE.pdf` in the show's Invoices folder. The Dr. Example line on the Master Budget says "Invoice Requested", so Notes is replaced with the linked file name and Actual Cost is set to the invoice total. The Estimated Total updates, the same figures go on the tracker's Budget Line row and PR row, and the finance email is drafted for Kaelyn.
+An invoice from Dr. Example, dated 2027-02-14, arrives for the Example Eye Expo as a Word document. Payee, amount and PO match the requisition. It's converted to PDF and saved as `2027.02.14 - Example Luminary Invoice EEE.pdf` in the show's Invoices folder. The Dr. Example line on the Master Budget says "Invoice Requested", so Notes is replaced with the linked file name and Actual Cost is set to the invoice total. The Estimated Total updates, the same figures go on the tracker's Budget Line row and PR row. Dr. Example was the show's only KOL, so Kaelyn is asked whether to mark the show's "KOL invoice(s) are filed" task Complete. No email goes to finance: Derek was on CC of the invoice.
 
 Had Dr. Example spoken at the Example City Accelerate instead, the same file would go to that Accelerate's Invoices folder and be linked in the Notes of the Dr. Example Honorarium line on its Master Budget in Accelerate Marketing Events, next to the "Vision" tag.
 
