@@ -47,6 +47,7 @@ Addresses, messages and order records stay in Handwrytten and the work folder. N
    - Check the account with `get_user` first: credits, and whether it's in test mode. Tell the user what test mode means before submitting.
    - Confirm the basket still holds exactly the approved cards, then submit it (`basket_send`).
 7. **Report.** Read back order status and list each card's Handwrytten order ID, recipient and send date. Report anything that failed.
+8. **Offer to close the sprint step.** Once every KOL for the event has a placed order, suggest marking the campaign's handwritten-card step complete on Sprint Plan (Live) (P5 for a webinar), without waiting to be asked. Update it only on the user's yes, the way the [daily brief](../lumenis-daily-brief/SKILL.md) marks a step done: Status Complete, Done ticked, Date Completed today and a `done` line in Date Log. If any KOL is still held back, say which and leave the step open.
 
 A good result is a sent batch that matches the approved table, with an order ID for every KOL and no KOL left out without an explanation.
 
@@ -79,6 +80,7 @@ Use this when the Handwrytten connector isn't available. The two approvals and e
 ## Open decisions for reviewers
 
 - Whether thank-you cards should also go through [Ted's clarity gate](../copy-clarity-gate/SKILL.md), as KOL emails do.
-- Whether finishing a card should update the campaign's Smartsheet step (P5 for a webinar).
 
 Resolved: the sender approves card text before it goes to Handwrytten, matching [KOL comms](../lumenis-kol-comms/SKILL.md).
+
+Resolved 2026-12-17 (Kaelyn): once all of an event's cards are sent, the agent suggests completing the sprint step itself and updates it on a yes (step 8).
