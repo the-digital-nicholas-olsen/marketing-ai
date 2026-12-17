@@ -19,7 +19,7 @@ Thank each KOL with a robot-pen card sent through Handwrytten and signed by the 
 - **KOL names.** Usually pasted by the user. Otherwise look for KOL line items in the event's Master Budget sheet in Smartsheet (for example "Booth Session KOL: Dr. X") and confirm the list with the user.
 - **Custom notes (tradeshows).** The P8a row says who writes them: Nicholas or Ted at Tier 1 shows, and sales (the booth captain, attending rep or the RSM who recommended the KOL) at Tier 2 and Tier 3 shows. Request them with the P8a email in [tradeshow emails](../lumenis-kol-comms/references/tradeshow-emails.md).
 - **Addresses.** Look up each KOL's practice address online. Say which source each one came from and flag any that are unconfirmed: a missing ZIP, a residential-looking unit or conflicting listings. Never fill a gap silently; ask.
-- **Access.** Smartsheet and Handwrytten connectors. Without Handwrytten, return the drafts and stop at step 3. Without Smartsheet, ask the user for the event dates and what each KOL did.
+- **Access.** Smartsheet and Handwrytten connectors. Without the Handwrytten connector, use the Handwrytten website in a browser instead (see [Staging on the website](#staging-on-the-website)); the user signs in themselves. With neither, return the drafts and stop at step 3. Without Smartsheet, ask the user for the event dates and what each KOL did.
 
 Addresses, messages and order records stay in Handwrytten and the work folder. None of them belong in this repository.
 
@@ -35,7 +35,7 @@ Addresses, messages and order records stay in Handwrytten and the work folder. N
    - No product claims, pricing, sales asks or enclosures.
    - If a KOL already got a card for a recent event, vary the wording.
 4. **Approve text, then stage.** Show each draft to the sender and obtain explicit text approval before uploading it to Handwrytten, consistent with [KOL comms](../lumenis-kol-comms/SKILL.md). Resolve missing or conflicting addresses before staging the affected card. Then add only approved text and confirmed recipients to the basket (`basket_add_order`). Staging does not authorize sending. Before adding, inspect the basket and existing orders for this event to avoid duplicates; flag uncertain prior orders rather than retrying.
-   - Save each KOL as a recipient first: `list_recipients` to reuse an existing one, otherwise `add_recipient`.
+   - Save each KOL as a recipient first: `list_recipients` to reuse an existing one, otherwise `add_recipient`. Enter the recipient as first and last name without "Dr." (the envelope line), with the practice as the business name; the card text itself still says "Dr. Last Name".
    - Card: the custom card "Lumenis Thank You v2". Look it up by name. If it no longer exists, ask before using another.
    - Return address: the saved sender "Lumenis", which is the San Jose office. Confirm the address on the saved sender and pass it explicitly as `returnAddressId`. Never let another office default in.
    - Handwriting: Executive Adam (`hwAdam`) unless the user picks another.
@@ -47,8 +47,22 @@ Addresses, messages and order records stay in Handwrytten and the work folder. N
    - Check the account with `get_user` first: credits, and whether it's in test mode. Tell the user what test mode means before submitting.
    - Confirm the basket still holds exactly the approved cards, then submit it (`basket_send`).
 7. **Report.** Read back order status and list each card's Handwrytten order ID, recipient and send date. Report anything that failed.
+8. **Offer to close the sprint step.** Once every KOL for the event has a placed order, suggest marking the campaign's handwritten-card step complete on Sprint Plan (Live) (P5 for a webinar), without waiting to be asked. Update it only on the user's yes, the way the [daily brief](../lumenis-daily-brief/SKILL.md) marks a step done: Status Complete, Done ticked, Date Completed today and a `done` line in Date Log. If any KOL is still held back, say which and leave the step open.
 
 A good result is a sent batch that matches the approved table, with an order ID for every KOL and no KOL left out without an explanation.
+
+## Staging on the website
+
+Use this when the Handwrytten connector isn't available. The two approvals and every rule above still apply; only the tool changes.
+
+1. Open the Handwrytten web app in a browser. If it isn't signed in, ask the user to sign in; never enter credentials for them.
+2. Check **Past Orders** for cards already sent to these KOLs, and confirm the saved "Lumenis" sender is the San Jose office.
+3. Under **My Custom Cards**, choose **Wryte** on "Lumenis Thank You v2" (use **Bulk Wryte** for many recipients).
+4. Paste the approved message into the message box and put the sign-off (for example "Warmly," and "The Lumenis Vision Team" on two lines) in the sign-off box. Confirm writing style Executive Adam. Check the preview, then **Next Step**. Some fields only register typed input: confirm the character counters changed.
+5. On the order page, keep return address "Lumenis". Reuse a saved recipient or choose **Add New** under Recipients and enter the confirmed address (name without "Dr.", practice as business name). Make sure only the intended recipients are ticked.
+6. Leave **Gifts and Gift Cards** and **Custom Inserts** at None. For **Verification and Confirmation**, choose "No, I don't want to know." unless the user asks for CASS validation. Keep First Class postage. Note the requested send date.
+7. **Add to Basket.** The basket shows each card's recipient, send date and price, and the checkout total with tax. Show this to the user as the step 5 approval table and stop.
+8. After explicit approval, confirm the basket still holds exactly the approved cards and select **Place Order**. The order is charged to the card saved on the account. Then check **Past Orders**: each card should appear once, marked Upcoming, with an order ID. Report the IDs; a card that is Upcoming can still be cancelled there.
 
 ## When an input is missing (fictional examples)
 
@@ -66,6 +80,7 @@ A good result is a sent batch that matches the approved table, with an order ID 
 ## Open decisions for reviewers
 
 - Whether thank-you cards should also go through [Ted's clarity gate](../copy-clarity-gate/SKILL.md), as KOL emails do.
-- Whether finishing a card should update the campaign's Smartsheet step (P5 for a webinar).
 
 Resolved: the sender approves card text before it goes to Handwrytten, matching [KOL comms](../lumenis-kol-comms/SKILL.md).
+
+Resolved 2026-12-17 (Kaelyn): once all of an event's cards are sent, the agent suggests completing the sprint step itself and updates it on a yes (step 8).
