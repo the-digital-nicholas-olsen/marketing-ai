@@ -34,6 +34,10 @@ Each tier has its own template, and the tier is recorded in R1 Key Info. Sprint 
 | PR + press | Yes (McDougall); align editor interviews with the PR agency | No | No |
 | Logistics | Vendor ships print and orders lead retrieval; Amazon booth supplies (mints, sanitizer) to SLC to ship with the devices (F9, T-70; date pending Demo Systems confirmation) | RS Displays ships print and orders lead retrieval; Amazon clinical supplies to SLC to ship with the devices (F7, T-70; date pending Demo Systems confirmation) | Order lead retrieval and electrical directly; ask the rep to bring a demo unit; Amazon clinical supplies to SLC to ship with the device when a clinical trainer attends (F7, T-70); Mimeo to the hotel; attendee list before and after |
 
+## Electrical orders
+
+Whenever Lumenis orders show electricity itself (almost always a Tier 3 tabletop, where there is no booth vendor), order **120 volts / 10 amps for each device** on the table or in the booth. Count every device that will be plugged in, not one service for the whole table. Set by Kaelyn Gray, 2026-12-17.
+
 ## Procedure
 
 1. **Read the show's rows** with Step, Timing, Due Date, Status, Owner, AI Mode, Agent (GitHub), AI Instructions, Depends On and Key Info.
