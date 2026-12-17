@@ -31,7 +31,8 @@ A content-hub request that selects Mimeo authorizes uploading the file and build
 | Poster or banner | Ask (no spec row yet) | `<Product line>/Posters & Banners` | Same audience rule, under the product's `Posters & Banners` sub-category |
 | Equipment sales quote | Quote | `Quotes/US` or `Quotes/Canada` | **None. Quotes never go to any marketplace.** |
 | Form or consent | Ask (no spec row yet) | `<Product line>/Forms & Consents` | Ask |
-| Kit | Not built here | `<Product line>/Kits` | Ask |
+| Closing folder kit | Not built here ([how](#build-a-closing-folder-kit)) | `<Product line>` itself, beside the product's other closing folders | **None.** It holds a quote. |
+| Other kit | Not built here | `<Product line>/Kits` | Ask |
 
 The folder column is where the **built document** is saved. The uploaded **print file** always goes in the top-level `Print Files` folder in My Library, which holds print files only (no subfolders).
 
@@ -112,7 +113,39 @@ Do this in the same run as the content-hub catalog update:
 
 Build and publish the new revision as above. Set the older revision's marketplace products to **Inactive** only when the person authorizes retiring it, and don't delete them or the library item. Update the catalog lifecycle as in [Retire an old version](adding-content.md#retire-an-old-version).
 
+## Build a closing folder kit
+
+A closing folder is a Mimeo kit that a rep orders to close a sale for one product. It bundles existing library items. Nothing is uploaded or printed to build it, and it never goes to a marketplace because it holds a quote.
+
+**Contents** (as in every Vision closing folder on 2026-12-17: OptiLIFT, OptiLIGHT & OptiPLUS, triLIFT, UltraPulse Alpha and Digital Duet):
+
+| Item | Quantity | Which one |
+|---|---|---|
+| `Lumenis Pocket Folders` | 1 | The warehouse (inventoried) item every closing folder uses |
+| Equipment quote | 1 each | The product's current US quote in `Quotes`. If two copies share a name, use the one the other closing folders use (on 2026-12-17, the copy last modified most recently). Some products have more than one configuration quote; ask which to include. |
+| B2C patient brochure | 1 | The product's current patient piece, letter print version |
+| B2B practice brochure | 1 | The product's current practice piece, **letter** print version, not A4 |
+
+Packaging: **Shrinkwrap Entire Kit** on. Leave "Arrange items exactly as specified" off.
+
+**Inputs:** the product, and the quote and two brochures. Find candidates with a library-wide search (**Search › Advanced Search Options**, folder option **All Library Folders**), and skip anything in `Archive` or `My Uploaded Print Files`. If the product has more than one current B2C or B2B piece, or no current quote, stop and ask; don't pick the closest match.
+
+**Name and folder:** `<Product> Closing Folder` (for example `Digital Duet Closing Folder`), saved in the product's library folder itself, not a subfolder. Search `*closing*` across all folders first; if the product already has one, update that kit instead of adding a second.
+
+**Build it.** **Clone** is unavailable for kits in My Library, so start from an existing closing folder and save a copy:
+
+1. Open an existing closing folder from the library. The kit builder opens.
+2. Click **Content**, open each item's folder, hover over the item and click **Add Item**. When all three new items are selected, click **Add Items**.
+3. Click each item you're replacing, then the ⊗ at its top-right corner to remove it. Keep `Lumenis Pocket Folders`. Removing an item doesn't save anything.
+4. Click **Save / Exit › Save As New**. Never **Save**: that overwrites the closing folder you started from.
+5. On the save screen set **Save To** (the product folder) and **Save As** (the name), then **Save**.
+6. Read it back. Reopen the source kit and the new one and check the item lists: the source is unchanged and the new kit has the pocket folder, quote, B2C and B2B items, each quantity 1, with shrink-wrap on. The kit's library link holds the list in the hidden field `mimeoKittingKitJSONHidden`, which can be read without opening the builder.
+
+Then catalog it as a Mimeo kit (one Catalog, Placements and Mimeo Library row). Don't publish it.
+
 ## Examples
+
+Good: "Digital Duet Closing Folder saved in `Duet-Trio`, built with Save As New from the UltraPulse Alpha closing folder: pocket folder, the Digital Duet US quote, the Digital Duet SLT patient brochure and the Duet-Trio practice brochure (letter print), each × 1, shrink-wrapped. Read back; the source kit is unchanged. Not published, because it holds a quote."
 
 Good: "OptiLIGHT Patient Brochure US PB-00032060 Rev C built as a Trifold Brochure from the specs sheet (letter fold, ship folded, bleed). B2C, so it's published to both marketplaces under OptiLIGHT. Both products are Active and open Rev C. Customer Marketplace link added to the catalog."
 
@@ -133,4 +166,5 @@ Open items:
 - Trifold Brochure (double-sided) was inferred from its impression count when the sheet was set up. Confirm it. One Sheet was confirmed 2026-12-08: 1 page single-sided, 2 pages double-sided.
 - Print files were moved into `Print Files` with Move/Copy on 2026-12-08; uploading straight into that folder and building from there hasn't been run yet. Whether quote print files also go there is unconfirmed.
 - The Publisher's Guide screens are older than the current Mimeo site and may have moved.
+- Closing folder kits: the contents and steps come from the five Vision closing folders read on 2026-12-17, and the UltraPulse Alpha and Digital Duet kits Kaelyn Gray asked to be built that day. Starting a kit from scratch (the builder's **Create a Kit**) hasn't been tried. Aesthetics closing folders haven't been checked.
 - Run end to end once on the Employee Marketplace only. The Customer Marketplace publish, bound documents and Aesthetics are untested.
