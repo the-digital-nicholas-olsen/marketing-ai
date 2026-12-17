@@ -3,7 +3,7 @@
 - Division: US Vision Marketing. The tips are about Smartsheet itself, so they likely hold elsewhere, but they were only seen in the Vision workspaces.
 - Scope: practical fixes for jobs the Smartsheet connector can't do or does badly, and house formats for Vision event sheets. Not a procedure on its own; the procedures in this folder link here.
 - Subject owner: Kaelyn Gray; maintainer: @the-digital-nicholas-olsen.
-- Status: draft. Observed 2026-09-12 to 2026-10-20 while editing Vision Marketing Events sheets; treatment lane rows added 2026-12-08. Smartsheet changes its interface often, so recheck before relying on a tip.
+- Status: draft. Observed 2026-09-12 to 2026-10-20 while editing Vision Marketing Events sheets; treatment lane rows added 2026-12-08; save rule added 2026-12-17. Smartsheet changes its interface often, so recheck before relying on a tip.
 
 ## Use this when
 
@@ -40,8 +40,13 @@ Mistake: picking the darker purple (index 24, `#D190DA`) for OptiLIFT. It doesn'
 | Fit column widths | Smartsheet has no auto-fit in either view. The connector can set a column's pixel `width`, so estimate widths from the content. Opening a `newview=true` link switches that sheet to Table view for the person, so switch it back after. |
 | Copy a whole folder | See [trade show planner](trade-show-planner.md): **Save as New** in the browser, or copy each sheet from its template sheet. |
 
+## Save after browser edits
+
+Edits made in the Smartsheet grid in a browser stay in that browser until the sheet is saved. Other people and other browser sessions don't see them. This includes rows inserted or filled through right-click > **Edit...**: clicking **OK** on that form doesn't save the sheet. After the last edit, click the **Save** icon at the top left of the toolbar (or press Ctrl+S). It's dark while there are unsaved changes and turns grey once saved. Don't report the work as done until the icon is grey. Leaving or reloading the page before saving throws the edits away. Observed 2026-12-17 on the FY27 budget tracker: two of twelve rows didn't show in another browser until the sheet was saved.
+
 ## Mistakes to avoid
 
+- Reporting browser edits as done without clicking Save.
 - Writing a presenter into `Notes` because the contact column rejected the value.
 - Outdenting many rows in one call.
 - Clicking toolbar positions without checking which view the sheet is in.
