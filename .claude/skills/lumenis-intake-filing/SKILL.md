@@ -1,17 +1,17 @@
 ---
 name: lumenis-intake-filing
-description: Vision only. Finish what the Daily Brief "Add to the plan" box can't do itself: create OneDrive folders for new sprint plan projects, link them in Smartsheet, file each project's context notes (left as row comments by the box) into the project's _Context folder, and log box requests. Safe to run from any teammate's computer (Mac or Windows) with OneDrive synced, and from several computers on a schedule. Use when asked to run intake filing, create missing project folders, file context notes, or set up the filing schedule on a new computer.
+description: Vision only. Finish what the Daily Brief "Add to the plan" box can't do itself: create OneDrive folders for new sprint plan projects, link them in Smartsheet, log box requests, and file any context notes older versions of the box left as row comments. Safe to run from any teammate's computer (Mac or Windows) with OneDrive synced, and from several computers on a schedule. Use when asked to run intake filing, create missing project folders, file context notes, or set up the filing schedule on a new computer.
 ---
 
 # Intake filing
 
 Owner: Nicholas (marketing operations).
 Scope: **Vision Marketing (US) only.** Listed in the [Vision Smartsheet procedures](../../../divisions/vision/smartsheet/README.md).
-Status: approved 2026-11-11; runs hourly on more than one teammate's computer. Updated 2026-11-19 (Kaelyn): files per-project context notes from row comments.
+Status: approved 2026-11-11; runs hourly on more than one teammate's computer. Updated 2026-11-19 (Kaelyn): files per-project context notes from row comments. Updated 2026-12-11 (Kaelyn): the box no longer writes context notes; step 2 only clears ones already tagged.
 
 The brief page's request box ([daily brief](../lumenis-daily-brief/SKILL.md)) writes rows to Smartsheet but can't reach OneDrive: the Microsoft 365 connector is read-only. This skill does the OneDrive half. Any teammate can run it, because everyone's OneDrive syncs the same shared library: a folder created on one computer appears for everyone.
 
-When someone pastes a transcript or notes, the box has Claude write one **context note per project** (small talk, rants and personal topics left out; the person checks them before saving). It saves each note as a comment thread on that project's row, starting `Context <id> | ...`, and tags the project's rows `[needs context <id>]`. The raw transcript is never stored. The row notes also keep a short quote of the request (`(from the daily brief: "...")`), cut at 300 characters.
+The box adds and changes tasks only. Since 2026-12-11 it no longer writes context notes: teammates save meeting context by asking Claude directly in a chat. Earlier versions saved a **context note per project** as a comment thread on that project's row, starting `Context <id> | ...`, and tagged the project's rows `[needs context <id>]`; step 2 still files any of those left in the sheet. The row notes also keep a short quote of the request (`(from the daily brief: "...")`), cut at 300 characters.
 
 ## Prerequisites
 
@@ -38,9 +38,9 @@ Read the live plan's Project rows (Row Type = Project) where **Deliverable Link*
 4. **Create** `<name>/_Context/`: for any 2027-or-later project, inside that year's campaigns library (in `Accelerate <year>/` or `Webinars <year>/` there for those series; trade shows as `<Show> <year>`; everything else at the top of the library). Otherwise inside `Webinars <year>/` for webinars, `Accelerate <year>/` for Accelerates, or at the campaign root. Write `_Context/README.md`: what the project is (from Key Info) and the original request if the notes quote one.
 5. **Link it.** Set Deliverable Link to `OneDrive folder` with the SharePoint link (pattern in the local config, path URL-encoded). In the notes, replace your claim line with `M/D Claude (<me>): OneDrive folder created: <relative path>.` and change `[needs folder]` to `[folder done]`.
 
-### 2. File context notes
+### 2. File context notes (older box versions only)
 
-Find rows whose Notes / Blocker contain `[needs context <id>]`. Group them by project and `<id>`. For each project and id:
+The box no longer creates these; this step clears any still tagged. Find rows whose Notes / Blocker contain `[needs context <id>]`. Group them by project and `<id>`. For each project and id:
 
 1. **Folder.** Find the project's folder (its Project row's Deliverable Link, or the canonical name). A Deliverable Link under `Internal Working Files/<year>/<year> Campaigns/` is in that year's library; if it isn't synced here, leave it for a computer that has it. No folder yet: leave it for the next run.
 2. **Read the note.** List the discussions on the **Project row** with comments included. Take the thread whose first comment starts `Context <id> |`. Join its comments in `Part 1 of N` … `Part N of N` order, dropping each comment's header line (`Context <id> | …` and the `Part x of N` line). If a part is missing, leave the tag for the next run.
