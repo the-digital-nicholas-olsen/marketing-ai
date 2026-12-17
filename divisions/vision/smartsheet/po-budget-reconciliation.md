@@ -179,6 +179,23 @@ When asked whether an unpaid expense fits an open PO:
 - Compare only the unpaid amount allocated to that PO with its remaining balance. Account for other commitments and whether SAP already reflects them, avoiding double counting.
 - Do not compare an entire trade show budget, including already-paid expenses, with the remaining SAP balance.
 
+## Without the Smartsheet connector
+
+Use this when the connector isn't available in the session but the person is signed in to Smartsheet in the browser. The audit and its write-backs still run; only the way sheets are read and edited changes. Observed 2026-12-17 on a full run (both PR tracking sheets, both trackers and every in-scope Master Budget). The page's internal names can change without notice, so check them first. General browser tips are in [Smartsheet working tips](smartsheet-working-tips.md).
+
+**Reading.** Open each sheet in classic Grid view. A sheet that opens in Table view (`newview=true`) gives a script 0 rows, so reload it with `?view=grid`. In Grid view the page keeps the whole sheet in its in-memory data model, including collapsed and off-screen rows: tables `gridRow`, `gridColumnDef` (`displayName`) and `gridData` (`gridRowID`, `columnDefID`, `dataString` or `dataNumeric`). Join them in the browser's script tool to get every row, unsampled, and check the row count against the sheet before using it. Find Master Budgets through Smartsheet search or by browsing the workspace, as in section 2.
+
+**Editing.** Only the trackers and Master Budgets are edited; the PR tracking sheets stay read-only.
+
+1. Open the sheet with `?view=grid&rowId=<row id>` so it scrolls to the row.
+2. Left-click, then right-click the row number, and choose **Edit...** to open the row's form.
+3. Before typing, check the form's `Row N: <Budget Item>` header and its PR#. The row link sometimes lands on a nearby row, and rows with the same Budget Item text (for example a cancelled PR next to its replacement) are easy to mix up. If it's the wrong row, choose **Cancel**.
+4. Click the field, select all, type the new value, press Tab and confirm the field holds it. Then choose **OK**.
+5. Save (Ctrl+S) after each row, before opening the next link. Leaving the page before saving drops the edit without a warning.
+6. After the last edit, reload and read back every changed cell from the data model (section 8).
+
+Mistake: typing into a form without checking its header. A status set on the wrong row looks like a normal edit and isn't caught until the next run.
+
 ## Avoid
 
 - Resetting a PO pool for each row or budget.
