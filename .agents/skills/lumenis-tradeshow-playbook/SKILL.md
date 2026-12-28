@@ -47,7 +47,7 @@ Each tier has its own template, and the tier is recorded in R1 Key Info. Sprint 
 | Gate | Blocks | Passes when |
 |---|---|---|
 | Booth locked (R7; Tier 1-2) | Vendor brief (B1) and everything in Booth Build | Booth number and size in Key Info, matching R4 |
-| Vendor artwork date known (B6; Tier 1) | BU artwork request (B7), artwork hand-off (B8) | Vendor date and internal date (vendor minus 10-14 days) in Key Info |
+| Vendor artwork date known (B6; Tier 1) | BU artwork request (second half of B6), artwork hand-off (B8) | Vendor date and internal date (vendor minus 10-14 days) in Key Info |
 | Venue contract signed (N4; Tier 1) | Dinner KOL choice (N5), menu, decor | Signed contract in the project folder |
 | Dinner KOL said yes (N6; Tier 1) | KOL purchase request (K3), Ted's next steps (N7) | Written yes that names the honorarium and preparation |
 | Lane plan set (E9) | Booth KOL invites (K2), treatment schedule (E7) | Tier 1: lanes, clinical hours and KOL hours to fill in Key Info. Tier 2/3: lanes, clinical treatment hours and breaks, and KOL booth or table hours in Key Info; no KOL treatment hours |
