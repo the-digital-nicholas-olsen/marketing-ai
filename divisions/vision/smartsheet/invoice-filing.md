@@ -5,7 +5,7 @@
 - Systems: the Vision shared work folder, and Smartsheet in the Vision Marketing Events workspace (trade shows) or the Accelerate Marketing Events workspace (Accelerates). Sheet links, IDs and folder links remain in the internal work system.
 - Subject owner: Kaelyn Gray; payment handled by Derek; maintainer: @the-digital-nicholas-olsen.
 - Status: draft for review.
-- Source and review: Kaelyn Gray's working procedure, submitted 2026-10-30, merged with the KOL invoice draft of 2026-10-27 on 2026-11-20 so trade show, KOL and Accelerate invoices follow the same steps. Accelerate Master Budget columns observed 2026-11-20. Combined, separate and replaced honorarium/T&E invoice handling added 2026-12-16 at the subject owner's request, from completed Accelerate KOL invoices of both kinds (one combined invoice, and one reissued as separate honorarium and T&E invoices). No finance email and the ask-before-closing rule for the KOL invoice task added 2026-12-17 at the subject owner's request; the sprint plan templates (Webinar P11, Accelerate P4, Tradeshow Tier 1 to 3 P9) were updated to match. Revalidate folder, sheet and column names before operational use.
+- Source and review: Kaelyn Gray's working procedure, submitted 2026-10-30, merged with the KOL invoice draft of 2026-10-27 on 2026-11-20 so trade show, KOL and Accelerate invoices follow the same steps. Accelerate Master Budget columns observed 2026-11-20; Accelerate Invoices folders and Notes links updated from filing three Accelerates on 2026-12-11. Combined, separate and replaced honorarium/T&E invoice handling added 2026-12-16 at the subject owner's request, from completed Accelerate KOL invoices of both kinds (one combined invoice, and one reissued as separate honorarium and T&E invoices). No finance email and the ask-before-closing rule for the KOL invoice task added 2026-12-17 at the subject owner's request; the sprint plan templates (Webinar P11, Accelerate P4, Tradeshow Tier 1 to 3 P9) were updated to match. Revalidate folder, sheet and column names before operational use.
 
 ## Use this when
 
@@ -41,14 +41,14 @@ For a KOL or luminary honorarium, at any event type, check before filing:
 | Check | Pass when |
 |---|---|
 | Payee | Matches the vendor on the purchase requisition (the KOL, or their practice) |
-| Amount | Equals the approved honorarium on the requisition and PO |
-| PO number | On the invoice, matching the PO on the budget line |
+| Amount | Doesn't exceed the approved honorarium (plus T&E, where the PR covers both) on the requisition and PO. A lower amount is fine; mention it in the report back. |
+| PO number | Not required on the invoice. If one is there, it matches the PO on the budget line. |
 | Description | Names the event and date |
 | Payment details | Present (remittance address or the details finance needs) |
 
-A mismatch stops filing: draft a short reply to the KOL asking for a corrected invoice, for Kaelyn to send.
+A failed check stops filing (subject owner's rules, 2026-12-11: a missing PO or a lower amount is not a failure): draft a short reply to the KOL asking for a corrected invoice, for Kaelyn to send.
 
-For any invoice, check existing files and budget records for the same vendor, invoice number, date and amount; report duplicates or corrections without counting them twice. Confirm the invoice matches the approved PR/PO and remaining authorized amount, or hold the affected financial update for review.
+For any invoice, check existing files and budget records for the same vendor, invoice number, date and amount; report duplicates or corrections without counting them twice. Confirm the invoice doesn't exceed the approved PR/PO and remaining authorized amount, or hold the affected financial update for review.
 
 ## 3. Convert Word documents to PDF
 
@@ -56,7 +56,9 @@ If the invoice is a `.doc` or `.docx`, convert it to PDF and inspect the rendere
 
 ## 4. Save it to the event's Invoices folder
 
-Copy the PDF to the event's **Invoices** folder in the shared work folder (for trade shows, **Campaigns > <Show> <Year> > Invoices**; for webinars, the project folder's `Invoices/`). If the event's folder has no Invoices folder yet, create one named `Invoices` inside it, as every other show folder has (subject owner's rule, 2026-12-17). If the event's own folder can't be found, ask where it goes.
+Copy the PDF to the event's **Invoices** folder in the shared work folder (for trade shows, **Campaigns > <Show> <Year> > Invoices**; for Accelerates, **<Year>/Campaigns > Accelerate <Year> > <Accelerate folder> > Invoices**; for webinars, the project folder's `Invoices/`). If the event's folder has no Invoices folder yet, create one named `Invoices` inside it without asking, for every event type (subject owner's rule: Accelerates 2026-12-11, all events 2026-12-17). If the event's own folder can't be found, ask where it goes.
+
+Accelerate folder names are not uniform: some are `Accelerate - Q<n> <City> - <Year>`, others `Q<n> <City>`. Use the folder that already exists for that Accelerate; don't create a second one. For an Accelerate, `<EVENT>` in the file name is `Accelerate <City>`.
 
 KOL and luminary invoices, at every event type, are named `YYYY.MM.DD - <Name> Luminary Invoice <EVENT>.pdf`, using the invoice date. Add `-2` before `.pdf` for a corrected invoice. Other invoices copy the style of the files already in the folder, for example `<Line Item> - <invoice number>.pdf` for vendor installments, or `<Line Item> Receipt.pdf` for a card payment receipt.
 
@@ -98,7 +100,11 @@ Find the existing matching line item on the budget from step 1. If multiple line
 
 If it's unclear which PO covers show services, or Material Handling's projected cost is less than the charge, hold the budget writes and ask.
 
-**Accelerates:** the Master Budget has Line Item, Rate, PR/PO Number and Notes, and no Actual Cost column. In **Notes**, add the file name hyperlinked to the PDF in SharePoint, keeping the division tag already there (for example "Vision") and any earlier links. Leave Rate (the budgeted amount) and PR/PO Number as they are, and don't add columns. If the invoiced amount differs from Rate, say so in the report back.
+**Accelerates:** most Accelerate Master Budgets have Line Item, Rate, PR/PO Number and Notes, and none seen so far has an Actual Cost column. Some also have Budget and Actual columns; leave them as they are. Columns vary: the 2027 Charlotte Accelerate's budget has no PR/PO Number or Rate column (see [No PR/PO column](purchase-requisition-form.md#right-after-you-submit)). If the budget has no Rate column, link the invoice in Notes, leave Budget and Actual alone, and ask Kaelyn where the invoiced amount goes. In **Notes**, put the file name hyperlinked to the PDF in SharePoint. Link combined or separate honorarium and T&E invoices as step 4 describes; a line with nothing invoiced (for example a $0 T&E) keeps its Notes. A Smartsheet cell holds one hyperlink over its whole text, so the link text replaces what Notes held, including the division tag (for example "Vision"). The division is kept in the **Line Item** instead: every Vision line on an Accelerate Master Budget starts with `VIS: `, for example `VIS: Dr. Example, OD - Honorarium` (subject owner's decision, 2026-12-11, applied to all Vision lines on the Miami, Scottsdale and Nashville budgets). If an invoiced Vision line doesn't have the prefix yet, add it. Lines shared with another division (for example "Vis + Aes") and other divisions' lines keep their names. When the invoice arrives, enter the invoiced amount in **Rate** on each invoiced line (honorarium and T&E split as in step 4), so the Grand Total reflects actuals (subject owner's decision, 2026-12-11). If Rate already holds that amount, leave it. Leave PR/PO Number as it is, and don't add columns. If the invoiced amount differs from the budgeted amount, say so in the report back. Then check that the Grand Total's Rate formula range covers the line (the same check as step 6).
+
+**Accelerate actuals come from Vision's own PRs, not the Master Budget total.** Aesthetics and Vision split an Accelerate's costs with separate PRs on separate cost centers; they never share a PR or PO. The Master Budget Grand Total covers both divisions, so don't copy it to the tracker. Instead, set the tracker's Budget Line `_Master Budget Actual` to the sum of the Actuals on that Budget Line's Vision PR rows: each KOL PR's invoiced amount (its `_Master Budget Actual`), plus the invoiced or paid amount of every other Vision PR, such as AV, hotel or spend PRs (subject owner's rule, 2026-12-11). This applies to every fiscal year's tracker (FY26 and FY27).
+
+When the Budget Line's `_Master Budget Actual` is blank, the tracker already sums the Budget Line's invoiced or paid Vision PRs. Leave it blank while that sum is right, including when an Accelerate has no Vision PRs yet (as with the FY27 Accelerates on 2026-12-11), so it keeps updating as PRs are added and invoiced. Type the Vision PR total only when a PR row carries an invoiced actual that its PR Status doesn't count yet (for example a KOL invoice received while the PR is still pending approval). A typed total doesn't update on its own: recalculate it whenever a PR row's actual or status changes, and clear it once the formula's sum matches again.
 
 ## 6. Check the total updated (trade shows)
 
@@ -108,7 +114,7 @@ The Actual Cost on the **Estimated Total** row (titled `Total` on some Master Bu
 
 The budget dashboard reads from the tracker's **`_Master Budget Actual`** column, which is typed in rather than calculated. It's a hidden column; to edit it in the browser, see [Smartsheet working tips](smartsheet-working-tips.md). Update it in the same task:
 
-- **Budget Line row** (trade shows): the show's Estimated Total Actual Cost from the Master Budget. Find the row by Budget Line, not by name, because Budget Item is a formula.
+- **Budget Line row** (trade shows; for Accelerates, use the Vision PR rule in step 5): the show's Estimated Total Actual Cost from the Master Budget. Find the row by Budget Line, not by name, because Budget Item is a formula.
 - **PR rows** (every event type): the invoiced actual for the line items with that PO number. Use a confirmed actual-cost allocation across POs; do not charge the full invoice to each PR. A shared PO across events must retain other events' allocations rather than being overwritten by this event. Flag an unconfirmed split and hold the affected tracker write.
 
 Read back each changed cell. Then confirm the tracker's Actuals column and the dashboard reports recalculated. Use existing confirmed Budget Line and PR rows only. If a row is missing, propose it and obtain the budget owner's authorization; never invent a budget line or change formulas to force a match.
@@ -139,20 +145,20 @@ Say which event the invoice went to, the file name and folder, the line item upd
 
 An invoice from Dr. Example, dated 2027-02-14, arrives for the Example Eye Expo as a Word document. Payee, amount and PO match the requisition. It's converted to PDF and saved as `2027.02.14 - Example Luminary Invoice EEE.pdf` in the show's Invoices folder. The Dr. Example line on the Master Budget says "Invoice Requested", so Notes is replaced with the linked file name and Actual Cost is set to the invoice total. The Estimated Total updates, the same figures go on the tracker's Budget Line row and PR row. Dr. Example was the show's only KOL, so Kaelyn is asked whether to mark the show's "KOL invoice(s) are filed" task Complete. No email goes to finance: Derek was on CC of the invoice.
 
-Had Dr. Example spoken at the Example City Accelerate instead, the same file would go to that Accelerate's Invoices folder and be linked in the Notes of the Dr. Example Honorarium line on its Master Budget in Accelerate Marketing Events, next to the "Vision" tag.
+Had Dr. Example spoken at the Example City Accelerate instead, the same file would go to that Accelerate's Invoices folder and be linked in the Notes of the Dr. Example Honorarium and T&E lines on its Master Budget in Accelerate Marketing Events, and those lines renamed `VIS: Dr. Example, OD - Honorarium` and `VIS: Dr. Example, OD - T&E`.
 
 ## Avoid
 
 - Filing an invoice under a guessed event.
-- Filing a KOL invoice whose amount or payee doesn't match the requisition and PO. Ask for a corrected invoice instead.
+- Filing a KOL invoice whose amount exceeds the requisition and PO, or whose payee doesn't match. Ask for a corrected invoice instead.
+- Holding a KOL invoice only because it has no PO number or is below the approved amount.
 - Linking the Master Budget to a Word file. The link text and URL both point to the PDF.
 - Stopping at the Master Budget. The dashboard stays out of date until the tracker is synced.
 - Widening the Estimated Total formula without asking.
-- Adding an Actual Cost column, or changing Rate, on an Accelerate Master Budget.
+- Adding an Actual Cost column on an Accelerate Master Budget, or changing Rate before the invoice arrives.
 
 ## Missing information and decisions
 
-- Where Accelerate invoices are saved in the shared work folder; until confirmed, ask.
 - Whether Accelerate actuals should be recorded anywhere on the Master Budget beyond the linked Notes.
 - After Derek, where the invoice goes in finance, and how long payment usually takes.
 - A naming pattern for invoices that aren't from KOLs or luminaries. Until one is agreed, copy the style of the files already in the folder, or ask.
