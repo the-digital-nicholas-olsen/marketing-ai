@@ -24,6 +24,8 @@ Requires the Smartsheet connector with edit access to both sheets. Without it, p
 ## Procedure
 
 1. **Check for an existing copy.** Search the live plan for the project name. If a Project row exists, compare the Step IDs under it with the template's. Add only the missing steps, each in its template position (under its Workstream row, in template order), then fill missing due dates. This also repairs a copy that stopped partway. Never add a second Project row or a second copy of a step, and never change a row a teammate has edited.
+   - **Manual rows already under the Project.** A project often exists before its template is added, with tasks a teammate typed in by hand (no Step ID) sitting directly under the Project row. Keep that Project row as it is (don't rename it or add another) and add the template's Workstream rows under it as usual. Then move each manual row under the Workstream it best fits, as that workstream's last child (in the Smartsheet API: update the row with `parentId` = the Workstream row ID and `toBottom: true`). Examples: booth design and graphics under Booth Build; a show-app or brochure ad under Registration + Sponsorships; shipping and literature under Print + Shipping; KOL names under KOL Coordination. Moving changes only the row's position: keep its text, owner, status and dates. If no workstream fits, leave it under the Project row and list it in the report.
+   - **Possible duplicates.** If a manual row looks like the same step as a template row (for example a manual "prints have shipped" row next to the template's shipping step), don't delete, merge or re-date either one. List both in the report so the owner decides which to keep.
 2. **Read the template whole,** in order, keeping its hierarchy (Workstream rows with Task rows under them).
 3. **Compute each due date** from Days from Event: `due = T + days`, in calendar days. The date is when the step is **due**, not when to start it; the daily brief shows what's coming so bigger items (a flyer, a deck) start early.
    - **No weekend or holiday adjustment.** A date that lands on a Saturday, Sunday or holiday stays there. The team works variable schedules (weekend KOL calls, weeks off), so the owner decides; the daily brief shows a missed date as late the next working day. Team decision, 2026-10-27.
@@ -36,7 +38,7 @@ Requires the Smartsheet connector with edit access to both sheets. Without it, p
 
 ## Output
 
-A short report: project row link, rows added, the date range (first and last due date), rows left without a date and why, and whether the project folder was created.
+A short report: project row link, rows added, the date range (first and last due date), rows left without a date and why, manual rows moved (and which workstream each went under), possible duplicates of template rows, and whether the project folder was created.
 
 ## Stop and ask
 
@@ -50,3 +52,4 @@ A short report: project row link, rows added, the date range (first and last due
 - Moving dates to avoid weekends or holidays. Dates stay where the template puts them.
 - Flattening the hierarchy. The daily brief and reports rely on Workstream and Task rows.
 - Copying template Key Info prompts into the Notes column, or overwriting a teammate's edits in an existing project.
+- Leaving manual rows loose under the Project row once the template's workstreams are added, or deleting a manual row because it looks like a template step.
