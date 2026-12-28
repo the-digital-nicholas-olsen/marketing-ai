@@ -8,7 +8,7 @@ Read the supplied file or existing intake row. Reuse known choices and ask only 
 
 - Source file/link, division, product, audience, language and market.
 - Control ID and revision from the document itself, and what it replaces, if anything.
-- Optional destinations: Modus, PartnerZone and Mimeo. Ask in one question when they are unspecified. A destination may require only finding and linking an existing copy; do not equate selection with permission to publish an unapproved file.
+- Optional destinations: Modus, PartnerZone and Mimeo. Modus takes the digital PDF, not the print-ready version; the one exception is a piece with no digital version, where the print-ready PDF may go to Modus if the person asking explicitly approves it (record that in `Needs Review`). Mimeo takes the print-ready PDF only. Ask in one question when they are unspecified. A destination may require only finding and linking an existing copy; do not equate selection with permission to publish an unapproved file.
 
 OneDrive and the content library are required for every processed piece. Work within the user's existing authorization; do not ask again for a platform choice or action already authorized. Confirm approval evidence needed for the selected audience before publication. Filing or cataloguing does not establish brand, legal or regulatory approval. Drafts belong in `6 Source Files` and must not enter customer-ready views.
 
@@ -63,11 +63,23 @@ Follow [Build and publish in Mimeo](mimeo-publishing.md) for every print piece. 
 4. Publish to the marketplaces by audience: B2C pieces to the Customer and Employee Marketplaces, B2B pieces to the Employee Marketplace only. Quotes are never added to any marketplace. The agent publishes itself; it doesn't ask the person to click Publish ([how](mimeo-publishing.md#4-publish-and-configure-each-product)).
 5. Copy the library and marketplace links and log them.
 
+## Add to Modus
+
+Reps see Modus in the rep app (`web.gomodus.com`), which has no upload. Uploads happen in **Media Manager**, the Modus admin site (`admin.gomodus.com`, which redirects to the Lumenis tenant). It has its own sign-in, separate from the rep app, and needs a Modus admin account. The person signs in; the agent never types the password.
+
+**Which account.** Vision marketing does Modus work under Nicholas Olsen's Modus account, in the rep app and in Media Manager (approved by Kaelyn Gray, 2026-12-15). If the built-in browser is already signed in to Modus as Nicholas, use that session; don't stop because the account isn't the requester's own. If it isn't signed in, the person signs in.
+
+1. Search the rep app and the Media Manager **Library** for the piece first, so you don't add a duplicate.
+2. In Media Manager, choose **Library → Add assets**. Browser automation can't use the file picker and must not push file bytes into the page, so the person clicks **Click to choose files** and picks the file. Then choose **Upload**, wait for the thumbnail, and **Save**.
+3. Open the new asset from the Library. Set **Title** to the rep-facing name (for example `triLIFT for Eye Care - Practice Brochure`). The file name can stay as uploaded.
+4. Under **Categories**, switch the group to **Vision** (it opens on Aesthetics), search for the product and tick the category reps browse, for example Dry Eye Portfolio › triLift › triLIFT 2.0 › Essential Sales Tools. Save the categories, then **Save** the asset.
+5. Check it in the rep app: the category lists the new title and the viewer shows the right pages. Record the rep-app media link (`https://web.gomodus.com/#media/<id>/<category path>`) on the Catalog row and as a Modus placement.
+
 ## Verify selected platform copies
 
 For **PartnerZone and Modus**, use the connected tool or supported browser session and the user's existing login. If authentication is needed, let the user sign in. If the client has no browser/platform capability, record that specific blocker; a login in an inaccessible browser is not a completed check.
 
-Search by control ID, then title/product. Open candidates and inspect the actual document's revision, language, market and content. Listing names can be stale. Capture the exact file/detail link that resolves to the verified asset, not a search result or generic portal home. Confirm suitability for the intended audience; an employee account's visibility does not establish customer permissions.
+Search by control ID, then title/product. Open candidates and inspect the actual document's revision, language, market and content. Listing names can be stale. Capture the exact file/detail link that resolves to the verified asset, not a search result or generic portal home. Confirm suitability for the intended audience; an employee account's visibility does not establish customer permissions. In Modus, upload and keep the digital version; if a print-ready copy is found there without a recorded no-digital exception, record it in `Needs Review` for removal rather than linking it.
 
 - **Exact current copy exists:** reuse its link and record the platform placement.
 - **Only an older revision exists:** record it as an older placement with its own revision. Do not put its link on the new-revision row as if it delivers the new file.
@@ -91,7 +103,11 @@ The final searchable sheet is **Content Library Catalog**. The similarly named *
 
 For new audit records, use the live Intake fields: `Asset Name`, `Division`, `Product`, `Folder`, `Platform`, `Link`, `File Name`, `Control ID`, `Revision`, `Replaces`, `Notes`, `Intake Status`, `Added By`, and `Added On`. Store missing-platform requirements and check outcomes in `Notes` if there is no dedicated field; do not invent picklist statuses. The same agent completes final-sheet writes as part of this task.
 
-Report the canonical asset and final Catalog link, its format/platform destinations, catalog completion, and any remaining verification/publication or mirror-sync work separately. Say “catalogued; platform verification pending” when that is the actual result, not “fully verified.” Keep actual files, URLs, operational paths/IDs and completion evidence in the private work system, not GitHub.
+## Check the trade show kiosk (brochure revisions)
+
+For every new revision of a brochure, check whether the offline trade show kiosk holds the older revision. A brand-new brochure doesn't need this check. The kiosk holds its own copies and isn't in the Catalog or Placements, so a catalog update alone won't flag it. Look in the kiosk's `products.js` for the product: if it lists an older revision, swap in the new one with [trade show brochure kiosk](tradeshow-kiosk.md#add-a-brochure-or-swap-in-a-new-revision). If you can't reach the kiosk folder, record the kiosk swap as a remaining action on the Catalog row.
+
+Report the canonical asset and final Catalog link, its format/platform destinations, the kiosk result for a brochure revision (updated, swap pending, or not on the kiosk), catalog completion, and any remaining verification/publication or mirror-sync work separately. Say “catalogued; platform verification pending” when that is the actual result, not “fully verified.” Keep actual files, URLs, operational paths/IDs and completion evidence in the private work system, not GitHub.
 
 ## Mimeo kits and bundles
 
@@ -112,4 +128,30 @@ Source: the Vision Mimeo account, 2026-12-16. All current kits and bundles were 
 
 ## Retire an old version
 
-A verified new revision may supersede an older edition; a format or language difference alone does not. Update lifecycle and latest-revision relationships in the final Catalog and synchronize maintained inventory copies where available. Preserve old files. Move, rename or retire shared OneDrive/Mimeo/portal items only within explicit authorization, recording the action and verifying the destination. Do not delete files as part of intake processing.
+A verified new revision may supersede an older edition; a format or language difference alone does not. Update lifecycle and latest-revision relationships in the final Catalog and synchronize maintained inventory copies where available. Preserve old files. Move, rename or retire shared OneDrive/Mimeo/portal items only within explicit authorization, recording the action and verifying the destination. Do not delete files as part of intake processing. If the old revision is on the trade show brochure kiosk, swap it there too: [trade show brochure kiosk](tradeshow-kiosk.md).
+
+## Archive a file with no newer version
+
+Use this when someone asks to archive a named file that is legacy, outdated or an old draft, and no new revision replaces it. Archiving changes where a file lives and how the catalog labels it. It does not delete anything or approve anything.
+
+1. **Find the file.** Locate it by its exact name in the synced `<Division>/<Product>/<Folder>` folders of the library. If more than one file matches, or none does, stop and ask. Don't archive a file on a similar name.
+2. **Move it to `7 Archive`.** Move it into the same product's `7 Archive` folder, with its name and contents unchanged. Check first that no file with that name is already there. If one is, stop and ask; never overwrite it. Confirm afterwards that the file is in `7 Archive` and gone from its old folder. OneDrive may lock a file while it syncs: retry the move once, and if it still fails, report it and leave the catalog alone.
+3. **Update the Catalog row(s).** Search the live Content Library Catalog by file name and asset name. On each matching row, set `Lifecycle` to `Archive`, `Folder` to `7 Archive`, `Library Path` to `<Division>/<Product>/7 Archive`, point `OneDrive Folder` at the `7 Archive` folder, and set `Last Checked` to today. Add a dated line at the start of `Notes` saying what was moved, from where and to where, and keep the earlier notes after it.
+4. **Update the Placements row(s).** On every Content Library Placements row for that OneDrive file, set `Source Folder` to the new path and point `Link` at the file in `7 Archive`. A file can have more than one placement row (for example from earlier source locations); update all of them. Add a dated line to `Notes` saying the link has been updated but not yet opened in a browser, until someone opens it.
+5. **Leave history alone.** Don't edit the older views (Content Asset Catalog, Source Inventory and Reconciliation). If an offline mirror path such as `SSD Path` still shows the old location, leave it and record in `Notes` that the mirror still needs syncing.
+6. **Read back and report.** Read the changed Catalog and Placements rows back and confirm the new values saved. Report the files moved, the rows updated, and anything left open: links not yet opened, mirror sync, rows not found.
+
+If a file to be archived is also on Mimeo, PartnerZone or Modus, list those copies and ask before retiring them there; moving the OneDrive file doesn't change other platforms.
+
+## Swap a revision everywhere it's ordered (Vision)
+
+Every revision of existing material replaces the old one wherever print orders are built from it, not just in the library. Kaelyn Gray set this rule on 2026-12-16. It applies to any revision of an existing piece. A brand-new piece doesn't need it.
+
+1. **Print Planner sheets.** In the **Vision Marketing Events** Smartsheet workspace, under **Print Planner**, find the old revision in the **Internal Draft** and **Mimeo Cart** sheets. Search both sheets for the old title and the control ID, because a row may carry either one. Change each row to the new revision, so the next order uses it. Read each changed row back.
+2. **Mimeo closing folders, Tradeshow in a Box kits and rep kits.** In Mimeo, find each closing folder, TSIAB and rep kit (for example the NEW Dry Eye Rebrand Rep Kit) that contains the old revision. Searching the document title won't find it inside a kit, so open each kit and check its pieces. Replace the old revision with the new revision's Mimeo document. For the TSIAB names, see [Tradeshow in a Box ordering](../../../../guides/mimeo-order-tsiab.md). Open each folder or kit afterwards and check that it now holds the new revision.
+3. **Archive the old version in Mimeo.** Once nothing points to the old revision any more, archive its Mimeo document. Don't delete it. To retire the older revision's marketplace products, follow [Build and publish in Mimeo](mimeo-publishing.md).
+4. **Report each place.** List each sheet row, closing folder and kit that you swapped, and say whether the old version was archived. If you can't finish a place (for example, no Mimeo access), record it as a remaining action on the Catalog row.
+
+Example: the OptiLIGHT practice brochure moves from the older print build to PB-00029930BE Rev C. Its rows in Internal Draft and Mimeo Cart change to Rev C. Each Dry Eye TSIAB, closing folder and rep kit that held the old build, including the NEW Dry Eye Rebrand Rep Kit, gets the Rev C document. The old Mimeo document is archived.
+
+Avoid: updating the Catalog and Mimeo publishing, then leaving the old title in Mimeo Cart. The next event order would print the outdated version.
