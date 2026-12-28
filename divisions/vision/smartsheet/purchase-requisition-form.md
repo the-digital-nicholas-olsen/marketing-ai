@@ -4,7 +4,7 @@
 - System and environment: two Smartsheet forms. The **2027 - PR Entry Form** is for 2027 spend. The older **New Purchase Requisition Request Form** is still used for remaining 2026 spend. The live links, cost center codes and tracking-sheet IDs are kept in the internal work system, not here.
 - Workflow: raising a purchase requisition (PR) for event costs, physician payments and marketing vendors.
 - Subject owner: Kaelyn Gray (Vision event marketing); maintainer review by @the-digital-nicholas-olsen.
-- Status: reviewed Vision workflow guidance. The Accelerate write-back in [Right after you submit](#right-after-you-submit) was added 2026-11-06 from a completed Accelerate per-KOL PR run and is draft until the subject owner reviews it. The 2027 form rules were added 2026-11-11 from a completed trade show run (three PRs submitted with the requester's approval) and the subject owner's answers on that date. The rule for adding a Master Budget line on request was added 2026-11-23 at the subject owner's request, from a completed trade show PR for a replacement KOL. The Notes fallback for a Master Budget with no PR/PO column, and doing the write-back without a second ask, were added 2026-12-15 at the subject owner's request, from a completed Accelerate per-KOL PR. The non-event KOL fee rules were added 2026-12-17 from a completed run of per-KOL case book PRs (submitted with the requester's approval) and are draft until the subject owner reviews them.
+- Status: reviewed Vision workflow guidance. The Accelerate write-back in [Right after you submit](#right-after-you-submit) was added 2026-11-06 from a completed Accelerate per-KOL PR run and is draft until the subject owner reviews it. The 2027 form rules were added 2026-11-11 from a completed trade show run (three PRs submitted with the requester's approval) and the subject owner's answers on that date. The rule for adding a Master Budget line on request was added 2026-11-23 at the subject owner's request, from a completed trade show PR for a replacement KOL. The Notes fallback for a Master Budget with no PR/PO column, and doing the write-back without a second ask, were added 2026-12-15 at the subject owner's request, from a completed Accelerate per-KOL PR. The non-event KOL fee rules were added 2026-12-17 from a completed run of per-KOL case book PRs (submitted with the requester's approval) and are draft until the subject owner reviews them. The rule for an amount that goes up after the PR is in was added 2026-12-28 at the subject owner's request, from a completed trade show KOL rate change.
 - Source and observed date: Kaelyn's working rules, plus the live forms' field labels and dropdown values. The 2026 form was read on 2026-10-01 and its required `Date` field rechecked on 2026-10-05; the live form labels the field `Date`, not event start date, and does not define which date to use. The 2027 form was read and used on 2026-11-11. The field defaults below are Vision workflow rules, distinct from form-enforced requirements. Restricted confirmation evidence remains in the internal work system.
 
 ## Use this when
@@ -149,6 +149,20 @@ Two kinds:
 
 Both kinds get the Master Budget and budget tracker write-back in [Right after you submit](#right-after-you-submit).
 
+## When the amount goes up after the PR is in
+
+Use this when a fee or rate rises after its PR was submitted, such as a KOL whose hourly rate changes.
+
+1. Find the original on the PR tracking sheet and note its confirmation number, SAP PR number, amount, and whether it has a PO. If it already has a PO, stop and ask the requester or procurement owner how to handle the increase; this rule was only used on a PR with no PO yet.
+2. Work out the difference: new total minus the original PR's amount. Check that the original amount matches the old rate and the line's Projected Cost on the Master Budget. If they don't match, ask.
+3. Raise a second PR for **the difference only**, never the new total. Use the same quarter, vendor, cost center, category and event as the original.
+4. PR Description: say it is a difference, so it doesn't look like a duplicate, such as `Example Expo Rate Diff Dr. Gregory House`.
+5. Additional Details: the usual event details, plus the original's confirmation number, SAP PR number and amount, and the old and new rates. Example: `Addition to PR-00000-2027 ($400): 2 hrs at $300/hr = $600, not $200/hr. This PR covers the $200 difference.`
+6. Master Budget: raise Projected Cost on the **existing** line to the new total. Don't add a line. Leave `PR In` as it is; it now covers both PRs. Check that the Total went up by the difference.
+7. Vision budget tracker: add a separate `PR` row for the difference, as in [Right after you submit](#right-after-you-submit), and name the original PR in Notes. Don't change the original PR's row.
+
+The invoice will come in for the new total, so tell the requester it has to be matched to both PRs. If the amount goes down instead, ask; there is no rule for that yet.
+
 ## Where to look things up first
 
 - **Event start dates:** the current year's Event Schedule sheet in the Vision Marketing Events Smartsheet workspace. If the event isn't there, check next year's sheet. For dates that matter, confirm against the society's public calendar.
@@ -198,6 +212,7 @@ Do not change the PR tracking sheets, including the 2027 - PR Entry Tracker. The
 - Clicking near Submit by screen coordinates.
 - Submitting the form without the requester's review. Forms have been seen to clear themselves after sitting open for a while, so check every field again right before submitting.
 - Skipping the Master Budget and budget tracker write-back for an Accelerate PR, or marking only the honorarium row when one PR covers honorarium and T&E.
+- Submitting a second PR for the full new total when an amount goes up. That counts the original amount twice.
 - Skipping the budget tracker row for any US Vision Marketing PR because it isn't a trade show or Accelerate.
 
 ## Maintenance and review
