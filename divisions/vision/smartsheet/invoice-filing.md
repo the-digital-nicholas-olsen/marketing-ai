@@ -90,6 +90,16 @@ The budget dashboard reads from the tracker's **`_Master Budget Actual`** column
 
 Read back each changed cell. Then confirm the tracker's Actuals column and the dashboard reports recalculated. Use existing confirmed Budget Line and PR rows only. If a row is missing, propose it and obtain the budget owner's authorization; never invent a budget line or change formulas to force a match.
 
+### Events with no Master Budget
+
+Some events, such as a users meeting or a webinar, have no Master Budget. Don't create one (subject owner's instruction, 2026-12-11; confirmed 2026-12-17). File the invoice (steps 1 to 4), skip steps 5 and 6, and then update the tracker:
+
+- **PR row:** set `_Master Budget Actual` to the invoiced amount for that PR, so the row's Actuals shows it. This is how Accelerate KOL invoices are already recorded on the tracker.
+- **Budget Line row:** while `_Master Budget Actual` is blank, the line's Actuals adds up its PR rows whose PR Status says the invoice was received or paid. Leave it blank while that sum is right. When a KOL invoice arrives before the PR Status snapshot shows it as received (for example the PR row still says "PO Created, Pending Invoice"), type the line's total into `_Master Budget Actual` instead: the invoiced actuals of all the line's PR rows, counted once (subject owner's rule, 2026-12-17). This is the same rule as for Accelerate Budget Lines. Don't change PR Status from the invoice to make the line update sooner.
+- **Clearing the typed total:** a typed total doesn't update on its own. Recalculate it whenever a PR row on that line changes, and clear it once the PR Status refresh counts the invoice and the formula's sum matches again.
+
+In the report back, give the typed total and say it should be cleared after the next PR status refresh.
+
 ## 8. Finance handoff (KOL honoraria)
 
 Draft an email to Derek and the finance contact with the invoice attached, the PR and PO numbers, the amount and the event. Kaelyn sends it. Submitting for payment stays with Derek.
