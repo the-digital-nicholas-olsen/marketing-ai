@@ -21,7 +21,7 @@ The copy doesn't stay linked to the template. A later change to one campaign's c
 - **Key facts** for Key Info cells, when known: KOL, host, division, budget.
 - **The live sprint plan sheet** (for Vision: *Sprint Plan (Live)*). Its columns must include every template column (Step, Timing, Days from Event, Agent (GitHub), AI Instructions, Depends On) plus Done, Status, Due Date, Original Due Date, Date Log, Project (automatic) and CRM Campaign Name. If any are missing, stop and say which; copying would silently drop that data.
 
-Requires the Smartsheet connector with edit access to both sheets. Without it, produce the dated row list as a table for a person to paste and say the sheet was not changed.
+Requires the Smartsheet connector with edit access to both sheets. Without it, if the person is signed in to Smartsheet in the browser with edit access, follow [copying a template without the connector](../../../divisions/vision/smartsheet/smartsheet-working-tips.md#copying-a-template-into-the-live-sprint-plan-without-the-connector). Otherwise produce the dated row list as a table for a person to paste and say the sheet was not changed.
 
 ## Procedure
 
