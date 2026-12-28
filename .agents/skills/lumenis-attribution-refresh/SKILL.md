@@ -111,8 +111,9 @@ The attribution dashboard credits closed-won Salesforce deals to marketing chann
 Use this when someone asks how many webinars, doctors or events a division had, for example for a sales meeting.
 
 - **One division at a time.** Name it, and leave out the other division's webinars and events.
-- **Webinars:** count the division's rows in `webinar_bu_map.csv` plus its partner sessions. Give hosted and partner sessions separately.
-- **Doctors educated:** use ON24 attendance, not registrations. Leave out @lumenis.com addresses. Give total attendances and unique people, and count doctors by title or credentials (OD, MD, DO). Partner sessions without a confirmed attendee list are left out, and the answer says so.
+- **Webinars:** report the ones we hosted (ON24) and partner sessions separately, and never add them into one total.
+- **Hosted webinars:** from ON24, give registrations, attendances (live and on demand) and how many of each were different people, because many people come to several webinars. Say which figure is which. Count doctors by title (OD, MD, DO). Leave out @lumenis.com addresses.
+- **Partner sessions:** use the partner's attendee list in HubSpot (Contacts › Segments, search the partner's name), one figure per session. If a list's name or source doesn't say whether it holds registrants or attendees, say so.
 - **Events held and planned:** use the division's Event Schedule in Smartsheet for each year (Vision: "2026 Event Schedule" and "2027 Event Schedule"). Leave out the national sales meeting, virtual events and webinars. A schedule shows what was planned, so confirm with the requester that past events took place.
 - **Share totals only,** never names or emails.
 
