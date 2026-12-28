@@ -45,6 +45,58 @@ Mistake: picking the darker purple (index 24, `#D190DA`) for OptiLIFT. It doesn'
 - Writing a presenter into `Notes` because the contact column rejected the value.
 - Outdenting many rows in one call.
 - Clicking toolbar positions without checking which view the sheet is in.
+- Changing fields in a row's Edit form without checking that its title names the right row.
+
+## Editing a text cell in the browser
+
+Use this when Claude has to change a cell through the browser because the connector isn't available, for example rewriting a row's `AI Instructions` in Grid view. Only change cells the request covers. Observed 2026-12-17 on the Sprint Plans template and live sheets.
+
+1. **Get to the row.** Add `&rowId=<row ID>` to the sheet's lettered URL (the masked row ID, not the numeric one) and Smartsheet scrolls to the row and highlights it. Otherwise use Find (Ctrl+F).
+2. **Get to the column.** Click the row's `Task` cell, then press the Right arrow once for each column to the target (count from the column order). A screenshot confirms the right cell is outlined before you type.
+3. **Edit.** Press **F2** to open the editor, **Ctrl+A** to select the old text, type the whole new value, then press **Tab** to commit.
+4. **Save.** Click the Save icon at the top left of the toolbar. It's dark while there are unsaved changes and turns grey once saved. Leaving or reloading the page before that throws the edit away.
+5. **Read it back.** Reload the sheet and check the cell's value before reporting it as done.
+
+Mistakes: typing into a selected cell without F2, or pressing Enter in the editor. Both times the cell kept its old value and nothing was saved, with no error shown.
+
+### Several cells on one row: the row's Edit form
+
+Use this instead of the steps above when one update touches several columns of a row, for example marking a step done (`Done`, `Status`, `Date Completed`, `Date Log`, `Notes / Blocker`). Observed 2026-12-17 on the Sprint Plans live sheet.
+
+1. **Open the form.** Get to the row as in step 1 above, right-click its row number and choose **Edit...**. The form lists every column in sheet order, hidden ones included, with dropdowns and date pickers for those column types. Formula columns (such as `Project`) show as read-only.
+2. **Change the fields.** Tick checkboxes and pick dropdown values with clicks (click the dropdown's arrow to open the list). Click into an empty text field or a date field and type; dates use `MM/DD/YY`. Don't add a line to a text cell that already has text (such as `Date Log` or `Notes / Blocker`) in the form: on 2026-12-17 a click in a filled `Date Log` field didn't place a cursor, and the typed line was lost without an error. Add those lines in the grid in step 5.
+3. **Check before applying.** Take a screenshot (or zoom on the field) to confirm each value, then click **OK**.
+4. **Save.** Save the sheet as in step 4 above.
+5. **Add lines to filled text cells in the grid.** Select the cell as in step 2 above, press **F2**, then **Ctrl+End** to go to the end of the text, **Alt+Enter** for a new line, type the new line and press **Tab**. Check in a screenshot that the editor shows the old lines plus the new one before pressing Tab. Never select and retype the old text. Save again.
+6. **Read back.** Reload the sheet and check every changed cell.
+
+If the browser pane is narrow, the form can open partly off screen and clicks miss their fields. Widen the view first (in Claude's browser, a viewport of about 1100 × 1000 worked), and take a new screenshot after the form scrolls, because field positions move.
+
+**Check the form's title before changing anything.** It names the row it opened (`Row 224: <Task>`), and the `Task` field shows that row's text. After the grid scrolls, the row-number column can sit one row off from the cells beside it, so right-clicking a number can open the row above or below. On 2026-12-17 a right-click next to a task opened its project header row instead. If the title or `Task` is wrong, click **Cancel**. To avoid it, click the row's `Task` cell first and check the row number that lights up. If it still opens the wrong row, skip the form and edit in the grid: from the `Task` cell, use the Right arrow to reach each column, press Space to tick a checkbox, and type a date with F2 as in steps 2 and 3 above.
+
+**Dropdown cells in the grid** (such as `Status`): click the arrow at the right of the cell and click the value. Don't type the value after F2: it didn't change the cell. On a row near the bottom of the screen the list opens below the visible area, so scroll the page until the list shows, then take a new screenshot before clicking a value.
+
+### Adding a new task row under a project
+
+Use this when the connector isn't available and a new task has to be added to a project on the sprint plan, for example from [sprint intake](../../../.agents/skills/lumenis-sprint-intake/SKILL.md). The intake rules for what goes in each column still apply. Observed 2026-12-17 on the Sprint Plans live sheet, adding two tasks under two projects.
+
+1. **Find the project's last child row.** New tasks go last under their Project row. Use Find (Ctrl+F) on the text of a task in that project and scroll to the end of the project's rows. Check in a screenshot that the next row down belongs to another project or section.
+2. **Insert the row.** Right-click that row's number and choose **Insert Below**. The blank row lands at the same indent, as a child of the same project. Never insert below the Project row itself or below a different project's row.
+3. **Fill it in with the Edit form.** Right-click the new row's number, choose **Edit...** and fill the fields as in the section above: `Task`, `Status`, `Owner`, `Due Date`, `Original Due Date` (same date), `Sprint` (type part of the date, such as `12.28`, and pick the match), `Row Type`, `Workstream` and a dated `Notes / Blocker` line. Leave `Project` and `Times Rescheduled` alone; they're formulas. Click **OK**.
+4. **Save and read back.** Save the sheet, reload it and check the new row's values and its `Project` column, which shows whether it landed under the right parent.
+
+One row per insert. To add several tasks, repeat the steps for each, saving after each one.
+
+### Deleting a task row
+
+Use this when the connector isn't available and someone has asked for a task to be deleted from the sprint plan. A deleted row can't be undone, so confirm with the person first which row it is and that it has no child rows. Offer to set its `Status` to `Dropped` instead, which keeps the row and its history. Observed 2026-12-17 on the Sprint Plans live sheet, deleting one task.
+
+1. **Find the row.** Click any cell in the grid first: Ctrl+F opens Smartsheet's Find box only while the grid has focus. Search for the task's text. Find scrolls to the match but doesn't say which row it is, so read the row number from the page and check the rows above and below.
+2. **Right-click the right row number.** After Find scrolls, rows move under the cursor. Take a fresh screenshot and check the row number and task text before you right-click. One misplaced click selects a neighboring task.
+3. **Delete.** Choose **Delete** from the menu. The rows below move up and are renumbered, so check that only the one task is gone.
+4. **Save and read back.** Save the sheet as in step 4 above, then reload. Check that the task text no longer appears anywhere and that the rows around it are unchanged.
+
+One row at a time. For a whole finished project, use the archive step in [sprint cleanup](../../../.agents/skills/lumenis-sprint-cleanup/SKILL.md), which copies the rows to Archive before deleting them.
 
 ## Sources and open items
 
