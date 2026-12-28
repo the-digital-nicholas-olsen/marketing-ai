@@ -19,7 +19,7 @@ In the team's sprint plan workspace (for Vision: *Vision Marketing Sprint Plans*
 - **No Backlog sheet.** It was retired on 2026-11-20. Work with no date goes straight onto the live plan with a placeholder due date one week from the day it was added ([sprint intake](../lumenis-sprint-intake/SKILL.md)). Template campaigns are added with [sprint plan setup](../lumenis-sprint-plan-setup/SKILL.md) once their date is confirmed.
 - **Archive:** same columns as the live plan plus **Archived On**, a **Days Late** formula (Date Completed minus the last Due Date) and **Days Late vs Original** (Date Completed minus Original Due Date, the true lateness).
 - **Sprints & Outages:** one row per weekly sprint (Monday to Sunday) with who is out.
-- **Campaign Templates** folder: TEMPLATE - Webinar, Accelerate, Tradeshow.
+- **Campaign Templates** folder: TEMPLATE - Webinar, TEMPLATE - Accelerate, and one trade show template per tier: TEMPLATE - Tradeshow (Tier 1), (Tier 2) and (Tier 3).
 
 Requires the Smartsheet connector with edit access. Without it, produce the report of what would change and say nothing was changed.
 

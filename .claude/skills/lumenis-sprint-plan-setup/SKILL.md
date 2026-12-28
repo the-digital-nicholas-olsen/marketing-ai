@@ -13,7 +13,7 @@ Every campaign type has a template sheet in Smartsheet. Each row is one step, wr
 
 ## Inputs
 
-- **Campaign type** and its template sheet (for example *TEMPLATE - Webinar* in the team's Campaign Templates folder). Find it by name with Smartsheet search; if two match, ask which one.
+- **Campaign type** and its template sheet (for example *TEMPLATE - Webinar* in the team's Campaign Templates folder). Find it by name with Smartsheet search; if two match, ask which one. Trade shows have one template per tier: *TEMPLATE - Tradeshow (Tier 1)* for a large show, *(Tier 2)* for a small show and *(Tier 3)* for a tabletop show. Use the tier the show is listed under on the event schedule (see the [trade show planner](../../../divisions/vision/smartsheet/trade-show-planner.md)); if the tier isn't known, stop and ask rather than guess, because the tiers have different steps.
 - **Event date** (T) and time zone. A webinar's T is the live date. An Accelerate's T is always Day 1 of the show, the Friday.
 - **Project name**, following the [naming convention](../lumenis-sprint-intake/references/naming.md). The HubSpot and Salesforce campaign names come from `node scripts/name.mjs` and go in the Project row's **CRM Campaign Name** column.
 - **Key facts** for Key Info cells, when known: KOL, host, division, budget.
