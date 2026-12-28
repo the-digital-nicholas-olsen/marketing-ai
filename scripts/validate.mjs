@@ -26,7 +26,7 @@ for (const path of walk(root)) {
 for (const client of ['.agents', '.claude']) {
   for (const skill of readdirSync(join(root,client,'skills'))) {
     const p=join(root,client,'skills',skill,'SKILL.md');
-    const text=readFileSync(p,'utf8');
+    const text=readFileSync(p,'utf8').replace(/\r\n/g,'\n'); // Accept CRLF checkouts (Windows)
     if (!text.startsWith('---\n') || !text.includes(`name: ${skill}\n`) || !/^description: .+/m.test(text)) failures.push(`Invalid skill metadata: ${skill}`);
   }
 }
