@@ -22,6 +22,10 @@ Ask follow-up questions until the AV is clear: number and size of screens, lapto
 
 Per-head food and drink must fit the budget and Sunshine Act reporting. Record the per-head cost in Key Info.
 
+## N12 Final headcount (T-7)
+
+One week before the event date, send the restaurant the final headcount, taken from the registered dinner list (D5). Done when the venue confirms the number in writing; record it in Key Info. Added to the Tier 1 template on 2026-12-11 at Kaelyn's request.
+
 ## N11 OneTap check-in (T-1)
 
 Export the registered dinner segment (D5) and import it into OneTap. On the night (L7) someone, usually Kaelyn, stands at the private room entrance, asks each guest's name and checks them in. EJ pulls the data afterwards for the Sunshine Act log (P6).
