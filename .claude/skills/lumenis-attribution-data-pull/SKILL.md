@@ -6,7 +6,7 @@ description: Pull the week's Salesforce, ON24, HubSpot (ads, ad contacts and con
 # Marketing attribution data pull
 
 Owner: marketing operations.
-Status: draft procedure, 2026-11-05; subject-owner review required (data requirements: Nicholas).
+Status: draft procedure, 2026-11-05, updated 2026-12-28; subject-owner review required (data requirements: Nicholas).
 
 This skill fills `inbox/<YYYY-MM-DD>/` in the private **Campaign-Attribution-Engine** work folder (Vision marketing SharePoint site) with this week's data. The [attribution refresh skill](../lumenis-attribution-refresh/SKILL.md) then re-runs the attribution from it. Pulled data never goes into this repository.
 
@@ -19,19 +19,20 @@ This skill fills `inbox/<YYYY-MM-DD>/` in the private **Campaign-Attribution-Eng
 ## Procedure
 
 1. **Open the inbox.** Copy `inbox/_TEMPLATE` to `inbox/<YYYY-MM-DD>/` (normally Monday). Folders: `salesforce/`, `on24/`, `hubspot/`, `smartsheet/`, `onetap/`.
-2. **Pull each source** as set out below. If someone runs the Salesforce queries for you (for example Copilot), give them `inbox/_TEMPLATE/SALESFORCE_PULL_PROMPT.md` with the date filled in.
-3. **Check the pull.**
+2. **Allow downloads.** Chrome blocks a second automatic download from the same site without an error. Before exporting, ask the requester to allow Automatic downloads for Salesforce, HubSpot and ON24 (Chrome site settings), and check that each file arrived.
+3. **Pull each source** as set out below. If someone runs the Salesforce queries for you (for example Copilot), give them `inbox/_TEMPLATE/SALESFORCE_PULL_PROMPT.md` with the date filled in.
+4. **Check the pull.**
    - Every source is present and from the same date.
    - Salesforce row counts match each query's `COUNT()`.
    - Won deals in the reporting window are within about 5% of last week's.
    - Every ON24 file's registrant and attendee counts match ON24's own totals.
    - **Every campaign with members this year has a home** (see "Campaign coverage" below).
    - Report anything missing or partial; never fill a gap by guessing.
-4. **Mark it ready.** Add an empty `READY.txt` only when every source is in. The refresh does not start without it.
+5. **Mark it ready.** Add `READY.txt` only when every source the refresh reads is in, and list any limits in `PULL_LOG.md`. The refresh does not start without it.
 
 ## Salesforce → `salesforce/`
 
-Use a Salesforce connector with read-only queries, or have the requester run report exports with the same fields and filters. For every dataset, save:
+Use a Salesforce connector with read-only queries, or have the requester run report exports with the same fields and filters. With neither, use the UI API in the requester's signed-in Chrome, below. For every dataset, save:
 
 - `<name>.json`: an array of records exactly as the API returns them, with nested relationships kept (for example `Account.Name`, `RecordType.Name`). Removing the `attributes` blocks is fine.
 - `<name>.csv`: the same records flattened, UTF-8, dotted column names.
@@ -41,6 +42,14 @@ Use a Salesforce connector with read-only queries, or have the requester run rep
 - Check each dataset against `SELECT COUNT() FROM <object> WHERE <same filter>`.
 - If a field doesn't exist, drop it and say so. Never skip a dataset silently.
 - Don't convert any values. Amounts stay in their original currency, because the refresh script converts CAD.
+
+**Without a connector: UI API in Chrome** (tested 2026-12-28).
+- From a signed-in Lightning tab, REST SOQL and GraphQL return 401. `/services/data/v61.0/ui-api/` works: `list-records`, `related-list-records` and `records/batch`. See [reading Salesforce](../lumenis-accelerate-pipeline-sync/references/salesforce-reading.md) for the method. Never look for or copy session tokens.
+- Values come back HTML-escaped (`&amp;`, `&#39;`); unescape them before saving.
+- There is no `COUNT()`. Check instead that every opportunity in the last pull is still present, and compare each campaign's members with its contact and lead counts.
+- A full pull of contacts, leads and accounts isn't practical this way. Start from the last pull and refresh by ID everyone in this year's campaigns, webinar files, event lists and rep sheets, plus records new since then. Say so in `PULL_LOG.md`: everyone else still has their old details.
+- Records that return 404 were merged, deleted or aren't visible. Keep the old copy and log how many. A merged account changes its ID, which can drop a deal from a channel.
+- Opportunity contact roles and campaign influence weren't available this way. No refresh script reads them.
 
 | File | Query |
 |---|---|
@@ -126,6 +135,8 @@ Anything without a home stops the run until the requester places it. A new in-pe
   - `rep_sheet_attendees.txt`: one line per practice for rows marked attended, `event key|division|emails (;-separated)|practice|Salesforce Id`. The Id is the 006 opportunity, 001 account or 003 contact taken from the "Opportunity Link from Salesforce" column. Use `-` when there is none, or `N:<name>` when the rep typed an opportunity name.
   - Merge repeat rows for the same practice. Leave out @lumenis.com addresses.
 - **"Attended" is free text** (Yes, yes, No, blank). Compare case-insensitively.
+- **Check "attended" against check-ins.** Reps sometimes mark a buyer as attended who never checked in. Compare each show's attended rows with Salesforce "Attended" members and the OneTap check-ins, and list every account that only the rep sheet supports in `PULL_LOG.md`, for the rules owner to decide.
+- **Re-read earlier shows too.** Reps change these sheets after the event.
 - **Personal data:** these sheets also hold travel and ID details. Use counts or the specific attendee and account columns only.
 
 ## OneTap → `onetap/`
