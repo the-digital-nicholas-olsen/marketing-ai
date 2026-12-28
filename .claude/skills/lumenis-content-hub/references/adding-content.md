@@ -128,7 +128,16 @@ Source: the Vision Mimeo account, 2026-12-16. All current kits and bundles were 
 
 ## Retire an old version
 
-A verified new revision may supersede an older edition; a format or language difference alone does not. Update lifecycle and latest-revision relationships in the final Catalog and synchronize maintained inventory copies where available. Preserve old files. Move, rename or retire shared OneDrive/Mimeo/portal items only within explicit authorization, recording the action and verifying the destination. Do not delete files as part of intake processing. If the old revision is on the trade show brochure kiosk, swap it there too: [trade show brochure kiosk](tradeshow-kiosk.md).
+A verified new revision may supersede an older edition; a format or language difference alone does not. Update lifecycle and latest-revision relationships in the final Catalog and synchronize maintained inventory copies where available. Preserve old files. If the old revision is on the trade show brochure kiosk, swap it there too: [trade show brochure kiosk](tradeshow-kiosk.md).
+
+**Always ask about archiving.** When a verified new revision supersedes an older one, ask about retiring the old copies even if the request didn't mention archiving. Ask once, together with any unresolved destination question, naming the old file and revision:
+
+- **OneDrive:** move the old revision to `7 Archive`?
+- **Mimeo:** if the old revision is in Mimeo, move its library item out of the active folders and set its marketplace products to **Inactive** (see [Build and publish in Mimeo](mimeo-publishing.md))?
+
+On a yes, do it, verify the file or item is at its new location or status, and update its Catalog row and Placements to match. On a no or no answer, leave the old copies where they are and record `archive pending` in the old Catalog row's `Notes` so it stays visible. An answer already given in the request (for example "and archive the old one") counts; don't ask again. A format, language or market variant supersedes nothing, so don't ask for those.
+
+Move, rename or retire shared OneDrive/Mimeo/portal items only within this answer or another explicit authorization, recording the action and verifying the destination. Never delete files or Mimeo items as part of intake processing.
 
 ## Archive a file with no newer version
 
@@ -149,7 +158,7 @@ Every revision of existing material replaces the old one wherever print orders a
 
 1. **Print Planner sheets.** In the **Vision Marketing Events** Smartsheet workspace, under **Print Planner**, find the old revision in the **Internal Draft** and **Mimeo Cart** sheets. Search both sheets for the old title and the control ID, because a row may carry either one. Change each row to the new revision, so the next order uses it. Read each changed row back.
 2. **Mimeo closing folders, Tradeshow in a Box kits and rep kits.** In Mimeo, find each closing folder, TSIAB and rep kit (for example the NEW Dry Eye Rebrand Rep Kit) that contains the old revision. Searching the document title won't find it inside a kit, so open each kit and check its pieces. Replace the old revision with the new revision's Mimeo document. For the TSIAB names, see [Tradeshow in a Box ordering](../../../../guides/mimeo-order-tsiab.md). Open each folder or kit afterwards and check that it now holds the new revision.
-3. **Archive the old version in Mimeo.** Once nothing points to the old revision any more, archive its Mimeo document. Don't delete it. To retire the older revision's marketplace products, follow [Build and publish in Mimeo](mimeo-publishing.md).
+3. **Archive the old version in Mimeo.** Once nothing points to the old revision any more, and the person has said yes to [the archive question](#retire-an-old-version), archive its Mimeo document. Don't delete it. To retire the older revision's marketplace products, follow [Build and publish in Mimeo](mimeo-publishing.md).
 4. **Report each place.** List each sheet row, closing folder and kit that you swapped, and say whether the old version was archived. If you can't finish a place (for example, no Mimeo access), record it as a remaining action on the Catalog row.
 
 Example: the OptiLIGHT practice brochure moves from the older print build to PB-00029930BE Rev C. Its rows in Internal Draft and Mimeo Cart change to Rev C. Each Dry Eye TSIAB, closing folder and rep kit that held the old build, including the NEW Dry Eye Rebrand Rep Kit, gets the Rev C document. The old Mimeo document is archived.
