@@ -29,7 +29,7 @@ Addresses, messages and order records stay in Handwrytten and the work folder. N
 2. **Run the compliance check.**
    - Country isn't US: route to Legal and don't draft.
    - Cards only. Never add gift cards, inserts, gifts, food, swag or anything else. If one is requested, stop and flag it.
-3. **Draft the cards.** Write one message per KOL, 50–80 words, warm and specific. For a webinar, start from the [P5 handwritten note](../lumenis-kol-comms/references/webinar-emails.md). For a tradeshow, build each card around the custom note from P8a; if a KOL's note hasn't come in, ask Kaelyn to chase it rather than writing a generic card.
+3. **Draft the cards.** Write one message per KOL, 50–80 words, warm and specific. For a webinar, start from the [P5 handwritten note](../lumenis-kol-comms/references/webinar-emails.md). For a tradeshow, build each card around the custom note from P8a; if a KOL's note hasn't come in, ask Kaelyn to chase it rather than writing a generic card. For an Accelerate, build each card around the custom note from P10a, written by the onsite KOL marketer; if Kaelyn holds that role there is no P10a, and she supplies the specifics herself (see [Show Days owners](../lumenis-accelerate-playbook/SKILL.md#show-days-owners)).
    - Name what they did at this event: the session, the topic or a moment. At Tier 2 and Tier 3 tradeshows KOLs talk with customers at the booth or table and don't treat, so never thank them for treating.
    - Close with a short sign-off (for example "With gratitude,") and "The Lumenis Vision Team".
    - No product claims, pricing, sales asks or enclosures.
