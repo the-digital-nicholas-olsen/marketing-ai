@@ -62,20 +62,9 @@ The kiosk menu has a **Before & after photos** bar, and each product with photos
 
 **The blurb above each product's photos**
 
-Every product with photos has a blurb in the `notes` list in `before-after.js`. It has two parts:
+Every product with photos has a blurb in the `notes` list in `before-after.js`: one or two short sentences on what the device does. Use only wording the product's page in [assets/regulatory](../../../../assets/regulatory/README.md) supports. Regulatory reviews new or changed wording.
 
-- `about`: one or two short sentences on what the device does, using only wording the product's page in [assets/regulatory](../../../../assets/regulatory/README.md) supports. Regulatory reviews new or changed wording.
-- `warnings`: the warnings or risk information copied from a current printed piece, not shortened. Add "Rx only" only when the piece or the user manual supports it.
-
-| Product | Warnings copied from |
-|---|---|
-| OptiLIGHT (aesthetic upgrade) | PB-00054840 Rev A |
-| OptiLIFT | PB-00086630 Rev A |
-| OptiPLUS | PB-00077490 Rev B |
-| UltraPulse Alpha | PB-00054900 Rev A |
-| triLIFT 2.0 | PB-00093456 Rev A |
-
-When one of these pieces is revised, check the kiosk's warnings against the new revision.
+The kiosk shows no warnings or "Rx only" line with the photos (Kaelyn Gray, 2026-12-28). Regulatory hasn't confirmed this; see the open items.
 
 **Add or replace a pair**
 
@@ -171,7 +160,7 @@ Also: [brochure-tap tracking](#optional-track-brochure-taps-not-built) above, an
 ## Open items
 
 - 2026-12-28: the Before & After section was tested in a browser on the editor's computer in landscape and portrait, not on a kiosk touch screen. Patient consent records for the photos were not reviewed.
-- 2026-12-28: regulatory hasn't reviewed the five product blurbs. "Rx only" on OptiLIFT and triLIFT comes from their user manuals, not from the pieces their warnings were copied from.
+- 2026-12-28: regulatory hasn't reviewed the five product blurbs. Also ask whether the photos can be shown without risk information and "Rx only". The kiosk first carried each product's printed warnings, and they were removed the same day at Kaelyn Gray's request.
 - 2026-12-28: a few photos are printed without an eye bar (three UltraPulse cases with closed eyes in PB-00054900 Rev A, and the OptiPLUS case in PB-00077490 Rev B). Confirm they are cleared for a public screen.
 - 2026-12-28: two brochure conflicts need the product owners. One case is printed as "After 3 treatments" in PB-00093457 Rev A and "After 5 sessions" in PB-00093456 Rev A, so it is off the kiosk. Another is printed as a triLIFT result in PB-00093457 Rev A and an OptiLIFT result in PB-00088980 Rev B; the kiosk shows it under OptiLIFT only.
 - 2026-12-28: Digital Duet & Trio has no before and after photos on the kiosk.
