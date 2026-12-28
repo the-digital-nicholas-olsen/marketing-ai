@@ -44,6 +44,28 @@ The kiosk holds its own copies of the brochures, so it is one more place to upda
    - **How to tell who uploaded it.** HubSpot's file details show when a file was created, not who uploaded it. Match the **Created** time against the upload record in the kiosk folder's `hubspot/handoff.md`. Uploads made with `hs filemanager upload` from the editor's computer use the editor's account. If you can't match it, ask before deleting.
    - Use File Manager's **Replace** only with a reason. It keeps the old file name and address, so the name no longer shows the revision.
 
+## Before & After photos
+
+The kiosk menu has a **Before & after photos** bar, and each product with photos has a button for them. Both open a gallery with one tab per product; tapping a pair enlarges it. Added 2026-12-28 at Kaelyn Gray's request. The photos are in the kiosk's `before-after` folder, and `before-after.js` holds each pair's product, caption, credit and source piece.
+
+**Which photos may go on the kiosk**
+
+- Use only photos printed in a current, customer-facing Lumenis piece with a Control ID. Read the piece's last page first: a piece marked for internal use can't be shown at a booth. For example, the OptiLIGHT Aesthetics Casebook (PB-00006020 Rev B) says "Document is for internal purposes only and not to be distributed." Use the one-pagers PB-00054840 Rev A and PB-00054850 Rev A instead.
+- Being printed in a piece isn't proof of patient consent for a kiosk. If a photo's use is in doubt, or it comes from anywhere other than a printed piece, get clearance before adding it.
+- Copy the credit and the after label (treatment count or time) as printed. Don't add a result claim.
+- Every pair shows with "Results shown are from actual patients. Individual results will vary."
+- Leave out a case when two pieces disagree about it (treatment count or device), and tell the owners of both pieces.
+- **OptiLIGHT photos show the optional aesthetic upgrade, not dry eye treatment.** Keep them apart from dry eye wording, as the [OptiLIGHT regulatory page](../../../../assets/regulatory/optilight.md) requires. The note above the photos says what they show and carries the warnings printed on PB-00054840 Rev A. Keep that note.
+
+**Add or replace a pair**
+
+1. Render the PDF page as a picture (for example with `pdftoppm`) and crop the photos from it. Don't pull images out with a tool such as `pdfimages`: eye bars are often drawn on top of the photo, so the extracted image can show the patient's eyes.
+2. Save the crops in `before-after` as `<name>-before.jpg` and `<name>-after.jpg`.
+3. Copy a line in `before-after.js` and change the product `id`, file name, caption, credit and source. A product with no lines has no tab.
+4. Open the kiosk in Edge or Chrome and check the tab, the enlarged pair and the credit against the printed piece.
+
+If the source piece isn't available or its last page can't be checked, don't add the photos. When a source piece is revised or archived, search `before-after.js` for its Control ID and update or remove those pairs in the same pass as the brochure swap.
+
 ## The phone download (HubSpot)
 
 Each QR code opens one HubSpot landing page, built with the `lumenis-hubspot-landing-page` skill. The visitor fills in a short form once, and the page then lists every brochure on the kiosk, each product with a **For practices** and a **For patients** download button. The product they scanned comes first. **Standard order:** on the kiosk and the phone page, every product lists **For practices** on the left and **For patients** on the right. The scanned audience doesn't change this order. Set by Kaelyn Gray on 2026-12-16. The phone remembers the visit, so a later scan on the same phone goes straight to the list; that second scan makes no new form submission.
@@ -128,6 +150,9 @@ Also: [brochure-tap tracking](#optional-track-brochure-taps-not-built) above, an
 
 ## Open items
 
+- 2026-12-28: the Before & After section was tested in a browser on the editor's computer in landscape and portrait, not on a kiosk touch screen. Patient consent records for the photos were not reviewed.
+- 2026-12-28: two brochure conflicts need the product owners. One case is printed as "After 3 treatments" in PB-00093457 Rev A and "After 5 sessions" in PB-00093456 Rev A, so it is off the kiosk. Another is printed as a triLIFT result in PB-00093457 Rev A and an OptiLIFT result in PB-00088980 Rev B; the kiosk shows it under OptiLIFT only.
+- 2026-12-28: Digital Duet & Trio has no before and after photos on the kiosk.
 - 2026-12-16: the OptiLIGHT brochures on the kiosk are now OptiLIGHT only. The patient brochure is PB-00032060 Rev C (web) and the practice brochure is PB-00029930BE Rev C (A4 digital). The combined OptiLIGHT-OptiPLUS practice brochure (PB-00070000 Rev A) stays as OptiPLUS's practice brochure. The kiosk now holds 12 brochure files. The same day, both new PDFs were uploaded to HubSpot and checked against the kiosk copies, the page's `BROCHURES` list was changed to them, and the page was published. On the live page, OptiLIGHT's practice and patient buttons give the new files and OptiPLUS's practice button still gives the combined brochure.
 - 2026-12-15: all 11 kiosk brochures are in HubSpot and the page is live. All 12 links (6 products, practice and patient) were checked on the live page, and a phone test passed: QR scanned, form submitted, brochure list shown and a brochure saved to the phone. Still to check: whether the submission reaches Salesforce with the right product and show values (ask marketing operations before more test submissions, so a test lead notifies no one).
 - 2026-12-15: the consent text above is on the page, but the HubSpot form itself still has no reCAPTCHA, consent checkbox or privacy-policy setting, like the form it was cloned from, so HubSpot shows review warnings. Confirm with marketing operations whether the page text is enough.
