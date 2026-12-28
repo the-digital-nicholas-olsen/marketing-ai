@@ -46,7 +46,7 @@ All in the **Vision Content Repository Hub** workspace.
 | **Post-Sale Hub Dashboard** | View | Opening a product's post-sale list |
 | **Post-Sale Hubs by Product** (folder of reports) | Product | One report per product, grouped by section, each row with an `Open in OneDrive` link |
 | **Mimeo Library** | Item in Mimeo | Print items and sales quotes, with kind, product, quote date and deal reference |
-| **Content Intake** | Submission or processing record | Optional audit/work log; the same agent catalogs the asset immediately, then records completion and any remaining checks |
+| **Content Intake** | File submitted or processed | Required log of every new piece and revision; the same agent catalogs the asset immediately, then records completion and any remaining checks |
 | Content Asset Catalog, Source Inventory and Reconciliation, and the "Content Hub" and "Customer Success" reports | Older views | History. Their OneDrive links were updated 2026-10-10, but use the sheets above |
 
 ### Key catalog columns
