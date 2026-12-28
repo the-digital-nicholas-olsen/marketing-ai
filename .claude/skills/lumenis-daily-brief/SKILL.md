@@ -22,7 +22,7 @@ It has two outputs:
 - **The live sprint plan sheet** (for Vision: *Sprint Plan (Live)*), found by Smartsheet search.
 - **Today's date** in the team's time zone (US Pacific for Vision). "Next 5 business days" means the next five weekdays after today.
 
-Requires the Smartsheet connector (read). Without it, say the brief can't be built and stop.
+Requires the Smartsheet connector (read). Without it, a teammate's own copy of the brief page can still be rebuilt as a snapshot by reading the sheet in a browser: follow the [browser fallback](references/browser-fallback.md), and say the page won't refresh live or show tick boxes until the connector is connected. Otherwise, say the brief can't be built and stop.
 
 ## The reads
 
