@@ -1,6 +1,6 @@
 ---
 name: lumenis-accelerate-asset-check
-description: Check an Accelerate flyer, agenda graphic or table tent before it goes to sales or print - links and QR codes, city, dates and venue, KOLs, brand, clarity and claims - and report pass, fail or blocked per item. Use after the asset is drafted and again after revisions. It checks; it doesn't design.
+description: Check an Accelerate flyer or agenda graphic before it goes to sales or print - links and QR codes, city, dates and venue, KOLs, brand, clarity and claims - and report pass, fail or blocked per item. Use after the asset is drafted and again after revisions. It checks; it doesn't design.
 ---
 
 # Accelerate asset check
@@ -18,7 +18,7 @@ Check only assets on the show's HubSpot Campaign **Assets** tab (flyers and othe
 
 | Webinar row | For an Accelerate |
 |---|---|
-| F1 Registration link | Links and QR codes go to this show's **promo landing page** (flyer) or **agenda page** (posters, table tents), each with its channel's tag from [lumenis-utm-links](../lumenis-utm-links/SKILL.md). Never to a registration form: prospects register through their rep |
+| F1 Registration link | Links and QR codes go to this show's **promo landing page** (flyer) or **agenda page** (agenda graphic), each with its channel's tag from [lumenis-utm-links](../lumenis-utm-links/SKILL.md). Never to a registration form: prospects register through their rep. Agenda posters and table tents are out of scope since 2026-11-19 ([print kit](../lumenis-accelerate-print-kit/SKILL.md)) |
 | F2 Title and subtitle | Show name, city and quarter match the campaign record (this HubSpot Campaign) |
 | F3 Date and time | Show dates and weekdays match; no times unless the record has them |
 | F4 KOL | Every KOL named matches the library and is confirmed for this show |
