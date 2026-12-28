@@ -3,11 +3,11 @@
 - Division: US Vision Marketing. The tips are about Smartsheet itself, so they likely hold elsewhere, but they were only seen in the Vision workspaces.
 - Scope: practical fixes for jobs the Smartsheet connector can't do or does badly, and house formats for Vision event sheets. Not a procedure on its own; the procedures in this folder link here.
 - Subject owner: Kaelyn Gray; maintainer: @the-digital-nicholas-olsen.
-- Status: draft. Observed 2026-09-12 to 2026-10-20 while editing Vision Marketing Events sheets; treatment lane rows added 2026-12-08; save rule added 2026-12-17. Smartsheet changes its interface often, so recheck before relying on a tip.
+- Status: draft. Observed 2026-09-12 to 2026-10-20 while editing Vision Marketing Events sheets; treatment lane rows added 2026-12-08; save rule and reading without the connector added 2026-12-17. Smartsheet changes its interface often, so recheck before relying on a tip.
 
 ## Use this when
 
-A Smartsheet task stalls on something the connector can't do (change a sheet's view, move a folder, fit column widths), or when adding rows to a show's `Agenda` sheet.
+A Smartsheet task stalls on something the connector can't do (change a sheet's view, move a folder, fit column widths), the connector isn't available and a sheet has to be read, or rows are being added to a show's `Agenda` sheet.
 
 ## Agenda sheets
 
@@ -55,6 +55,19 @@ Save the sheet when done, then reload and read the new rows back, links and form
 ## Save after browser edits
 
 Edits made in the Smartsheet grid in a browser stay in that browser until the sheet is saved. Other people and other browser sessions don't see them. This includes rows inserted or filled through right-click > **Edit...**: clicking **OK** on that form doesn't save the sheet. After the last edit, click the **Save** icon at the top left of the toolbar (or press Ctrl+S). It's dark while there are unsaved changes and turns grey once saved. Don't report the work as done until the icon is grey. Leaving or reloading the page before saving throws the edits away. Observed 2026-12-17 on the FY27 budget tracker: two of twelve rows didn't show in another browser until the sheet was saved.
+
+## Reading a whole sheet without the connector
+
+Use this when the Smartsheet connector isn't available in the session but the person is signed in to Smartsheet in the browser, and the job is to check a sheet's text (for example, "make sure no row still mentions X"). It's read-only: make any edits by hand in the sheet, or wait until the connector is back. Observed 2026-12-17 on Sprint Plans sheets; the page's internal names below can change without notice, so check them first.
+
+1. Open the sheet from Smartsheet search or its permalink, not a `/sheets/<id>` URL. Make the browser viewport wide (about 1600 px) so more columns show at once.
+2. Expand the rows you need. Collapsed child rows aren't on the page, so they can't be read. Find (Ctrl+F) jumps to a row by name, which is a quick way to reach a project.
+3. The grid only puts the rows and columns on screen into the page. Each cell is an element with `data-client-type="gce"` and `data-client-index="rk:<row key>:<column number>"`; row numbers use `grn`, and column headers use `chd` with the same column number. In the browser's script tool, scroll the widest grid container (class `clsMC`) in small steps, no more than 300 px down and 500 px across, waiting about 350 ms after each step, and record every cell's text. Then filter by the Project column and search the text.
+4. Check the count: the rows you captured for a project should match what the sheet shows for it. If the count is short, scroll more slowly and run it again.
+
+The in-page `/2.0/sheets/<id>` endpoint returns 404, so the API isn't an option. Find (Ctrl+F) covers every column but stops on one match at a time, so it suits a single term rather than a full check.
+
+Mistake: trusting a scan whose row count came out short. Large scroll steps or short waits skip rows, and the missing rows don't show up as errors.
 
 ## Mistakes to avoid
 
