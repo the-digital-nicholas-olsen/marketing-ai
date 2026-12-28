@@ -101,11 +101,13 @@ Collect every PO number cited on any Master Budget and look each one up on both 
 Add each **Missing** PO from section 3 without asking. Fill the existing PR/PO cell on the expense row it pays for, using the budget's current format: `PO: <number>` or `PO: <number> & <number>`. Preserve the intended order on shared references because it controls allocation.
 
 - A `PR In` cell whose PR now has a PO gets replaced with the PO.
-- Change only the PR/PO cell. Leave Projected Cost, Actual Cost and Notes alone.
+- Change only the PR/PO cell. Leave Projected Cost, Actual Cost and Notes alone, except where Notes stands in for a missing PR/PO column (below).
 - If no row clearly matches, don't guess. List the PO in the report and ask.
 - Leave off any PO the budget owner has said to keep off that budget.
 
 Do not add rows. Obtain the budget owner's approval before adding a missing PR/PO column or changing the layout.
+
+**No PR/PO column:** on a Master Budget with no PR/PO column, such as the 2027 Charlotte Accelerate's, the line item's Notes cell holds `PR In` instead ([No PR/PO column](purchase-requisition-form.md#right-after-you-submit)). Treat that Notes cell as the PR/PO cell in sections 3, 5, 6 and 7: read `PR In` and PO references there, and replace `PR In` with the PO there. If Notes holds other text, list it in the report and ask instead of overwriting it.
 
 ## 7. Add `PR In` to the Master Budgets (every run)
 
