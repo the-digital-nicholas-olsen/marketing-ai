@@ -21,7 +21,7 @@ Status: draft procedure, written 2026-11-03 from the Vision tradeshow planning s
 | 10x10 | RS Displays |
 | Bigger than 10x10 | Dircy |
 
-Send the show name, dates, booth number, size and location as soon as R7 is locked. At B3, share the layout from B2 with the vendor and Kevin (Demo Systems).
+Send the show name, dates, booth number, size and location as soon as R7 is locked. At B2 (Tier 1), once Laarni approves the booth structure, share the layout with the vendor and Kevin (Demo Systems) in the same step. At Tier 2, B3 confirms the standard 10x10 layout with Kevin and sends it to RS Displays.
 
 ## B6 Artwork timeline (T-80)
 
