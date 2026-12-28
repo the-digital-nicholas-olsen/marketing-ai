@@ -322,11 +322,14 @@ footer a { color: var(--accent); }
   function isLate(r) { return !!r.due && r.due < TODAY; }
   function lateNeeds(r) { return r.needs.filter(isLate); }
   function flagged(r) { return r.status === "Blocked" || r.status === "Waiting on Someone"; }
+  // A waiting or blocked step that has been moved past the next 5 business days is off the brief until its date comes round.
+  function deferred(r) { return !!r.due && r.due > END5; }
   function mine(r, who) { return r.owners.indexOf(who) >= 0 || r.owners.indexOf("Everyone") >= 0; }
   function ownersOf(r) { return r.owners.length ? r.owners.join(", ") : "no owner"; }
   // Stuck: marked waiting/blocked, or due soon while an earlier step is either someone else's and late, or stuck itself
   // (so "PO received" is stuck when the purchase request it needs is stuck behind a teammate's late step).
   function stuck(r, who, seen) {
+    if (deferred(r)) return false;
     if (flagged(r)) return true;
     var soon = r.due && r.due <= END5;
     if (!soon) return false;
@@ -599,7 +602,7 @@ footer a { color: var(--accent); }
     t.appendChild(tb); wrap.appendChild(t); s.appendChild(wrap); main.appendChild(s);
     var late = state.vis.filter(function (r) { return isLate(r) && !flagged(r); }).sort(function (x, y) { return x.due < y.due ? -1 : 1; });
     main.appendChild(section("Late across the team", "Every late step, by campaign, except those marked waiting or blocked (listed below). Open a campaign to see who owns what.", late, "", { }, "teamlate", "Nothing else is late.", false));
-    main.appendChild(section("Marked waiting or blocked", null, state.vis.filter(flagged), "", { notes: true }, "teamwait", "Nothing is marked waiting or blocked.", false));
+    main.appendChild(section("Marked waiting or blocked", null, state.vis.filter(function (r) { return flagged(r) && !deferred(r); }), "", { notes: true }, "teamwait", "Nothing is marked waiting or blocked.", false));
   }
 
   function renderPeople() {

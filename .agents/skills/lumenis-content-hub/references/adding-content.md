@@ -8,7 +8,7 @@ Read the supplied file or existing intake row. Reuse known choices and ask only 
 
 - Source file/link, division, product, audience, language and market.
 - Control ID and revision from the document itself, and what it replaces, if anything.
-- Optional destinations: Modus, PartnerZone and Mimeo. Ask in one question when they are unspecified. A destination may require only finding and linking an existing copy; do not equate selection with permission to publish an unapproved file.
+- Optional destinations: Modus, PartnerZone and Mimeo. Modus takes the digital PDF, not the print-ready version; the one exception is a piece with no digital version, where the print-ready PDF may go to Modus if the person asking explicitly approves it (record that in `Needs Review`). Mimeo takes the print-ready PDF only. Ask in one question when they are unspecified. A destination may require only finding and linking an existing copy; do not equate selection with permission to publish an unapproved file.
 
 OneDrive and the content library are required for every processed piece. Work within the user's existing authorization; do not ask again for a platform choice or action already authorized. Confirm approval evidence needed for the selected audience before publication. Filing or cataloguing does not establish brand, legal or regulatory approval. Drafts belong in `6 Source Files` and must not enter customer-ready views.
 
@@ -59,15 +59,27 @@ Follow [Build and publish in Mimeo](mimeo-publishing.md) for every print piece. 
 
 1. Look up the piece's asset type in the **Print Specs by Asset Type** sheet (Vision Marketing Events > Print Planner). Stop and ask if it has no row. A two-page letter PDF is a one-pager: One Sheet, double-sided.
 2. In Mimeo **My Library**, upload the print-ready PDF only (never the digital version) to the `Print Files` folder, build the document to that spec and save it in the product's file-type folder. Equipment quotes go in `Quotes` (`US` or `Canada`).
-3. Name quotes `<Product and configuration> <M.D.YY> (<deal number>)`, for example `OptiLIFT with Aesthetics 2.12.26 (123456789)` (fictional deal number), so the hub can read the date and deal reference.
+3. Name quotes `<Product and configuration> <M.D.YY> (<deal number>)`, for example `OptiLIFT with Aesthetics 2.12.26 (123456789)` (fictional deal number), so the hub can read the date and deal reference. Canada quotes start with `Canada `, as every quote in `Quotes/Canada` does: `Canada AcuPulse 7.1.26 (123456789)` (fictional deal number). Use a two-digit year even when the supplied file name has four digits. Then add the quote's row to the **Mimeo Library** sheet (Kind `Equipment sales quote`, Product, Quote Date, Deal Reference, Mimeo Folder and the library link).
 4. Publish to the marketplaces by audience: B2C pieces to the Customer and Employee Marketplaces, B2B pieces to the Employee Marketplace only. Quotes are never added to any marketplace. The agent publishes itself; it doesn't ask the person to click Publish ([how](mimeo-publishing.md#4-publish-and-configure-each-product)).
 5. Copy the library and marketplace links and log them.
+
+## Add to Modus
+
+Reps see Modus in the rep app (`web.gomodus.com`), which has no upload. Uploads happen in **Media Manager**, the Modus admin site (`admin.gomodus.com`, which redirects to the Lumenis tenant). It has its own sign-in, separate from the rep app, and needs a Modus admin account. The person signs in; the agent never types the password.
+
+**Which account.** Vision marketing does Modus work under Nicholas Olsen's Modus account, in the rep app and in Media Manager (approved by Kaelyn Gray, 2026-12-15). If the built-in browser is already signed in to Modus as Nicholas, use that session; don't stop because the account isn't the requester's own. If it isn't signed in, the person signs in.
+
+1. Search the rep app and the Media Manager **Library** for the piece first, so you don't add a duplicate.
+2. In Media Manager, choose **Library → Add assets**. Browser automation can't use the file picker and must not push file bytes into the page, so the person clicks **Click to choose files** and picks the file. Then choose **Upload**, wait for the thumbnail, and **Save**.
+3. Open the new asset from the Library. Set **Title** to the rep-facing name (for example `triLIFT for Eye Care - Practice Brochure`). The file name can stay as uploaded.
+4. Under **Categories**, switch the group to **Vision** (it opens on Aesthetics), search for the product and tick the category reps browse, for example Dry Eye Portfolio › triLift › triLIFT 2.0 › Essential Sales Tools. Save the categories, then **Save** the asset.
+5. Check it in the rep app: the category lists the new title and the viewer shows the right pages. Record the rep-app media link (`https://web.gomodus.com/#media/<id>/<category path>`) on the Catalog row and as a Modus placement.
 
 ## Verify selected platform copies
 
 For **PartnerZone and Modus**, use the connected tool or supported browser session and the user's existing login. If authentication is needed, let the user sign in. If the client has no browser/platform capability, record that specific blocker; a login in an inaccessible browser is not a completed check.
 
-Search by control ID, then title/product. Open candidates and inspect the actual document's revision, language, market and content. Listing names can be stale. Capture the exact file/detail link that resolves to the verified asset, not a search result or generic portal home. Confirm suitability for the intended audience; an employee account's visibility does not establish customer permissions.
+Search by control ID, then title/product. Open candidates and inspect the actual document's revision, language, market and content. Listing names can be stale. Capture the exact file/detail link that resolves to the verified asset, not a search result or generic portal home. Confirm suitability for the intended audience; an employee account's visibility does not establish customer permissions. In Modus, upload and keep the digital version; if a print-ready copy is found there without a recorded no-digital exception, record it in `Needs Review` for removal rather than linking it.
 
 - **Exact current copy exists:** reuse its link and record the platform placement.
 - **Only an older revision exists:** record it as an older placement with its own revision. Do not put its link on the new-revision row as if it delivers the new file.
@@ -97,9 +109,39 @@ For every new revision of a brochure, check whether the offline trade show kiosk
 
 Report the canonical asset and final Catalog link, its format/platform destinations, the kiosk result for a brochure revision (updated, swap pending, or not on the kiosk), catalog completion, and any remaining verification/publication or mirror-sync work separately. Say “catalogued; platform verification pending” when that is the actual result, not “fully verified.” Keep actual files, URLs, operational paths/IDs and completion evidence in the private work system, not GitHub.
 
+## Mimeo kits and bundles
+
+A Mimeo kit or bundle groups existing print items, such as a product closing folder (quotes, brochures and pocket folders), a Tradeshow in a Box or a rep kit. It has no PDF of its own, so OneDrive filing doesn't apply. Each kit's Catalog row lists what's in it, so when a piece is revised, searching the Catalog for the piece's name or Catalog row ID finds every kit that holds it. Catalog a kit this way:
+
+1. **Find the kits.** To record all of them, select **My Library** in the library tree, click **Search**, open **Advanced Search Options** and set the folder option to **All Library Folders** (this includes Folders Shared To Me). Search for `*`. The results run to several pages; keep the items whose **Type** is `Kit` or `Bundle`. Skip any whose folder is an archive folder (`Archive` or `Archive - …`).
+2. **Read what's in it.** Don't open the kit in the builder to read it: the builder is a frame the page text can't read, and clicking around in it risks a **Save**. While signed in, fetch the kit's library link (`…/Builders/OpenStoreItemDocument.aspx?StoreItemId=<id>&section=library`) and read the hidden field `mimeoKittingKitJSONHidden`. It holds the whole kit as JSON: one entry per item with `DisplayName`, `Quantity`, `SourceType` (`Document` or `WarehouseItem`) and `SourceId` (the item's library ID with dashes), plus `PackagingInstructions` (for example shrink wrap). The page title is `Build A Kit` or `Build A Bundle`. `DisplayName` is the item's name when it was added, so match `SourceId` against the library search to get its current name and folder. If the field is missing, open the kit read-only instead, make the window tall (about 2,200 px), take one screenshot of the whole list and close the tab without saving.
+3. **One Catalog row for the kit itself.** Use `Content Role` `Bundle / Kit` and `Mimeo Kind` `Kit or bundle`. Put the `Mimeo` library link, Mimeo created and modified dates, and `Status` `Print-only (Mimeo)` on it. File it under the product's `5 Sales` folder when it mixes quotes or B2B pieces with patient pieces. A Tradeshow in a Box goes under `Shared`. Leave `Audience` as `Needs Review` unless the owner says otherwise.
+4. **List the full contents in `Notes`,** appended after the earlier notes with the date read, item count and folder. Write each item as `<qty>x <exact Mimeo name> [<Catalog row ID>]`, separated by semicolons, and give the Catalog row ID only where the item has its own row. Don't create rows for items just because they're in a kit, and don't extend a review of one item to the whole kit.
+5. **One Placements row and one Mimeo Library row** for the kit, with `Mimeo Type` `Kit` or `Bundle` and the folder it's in now.
+6. **When a kit changes,** read its contents again and compare them with the last list in `Notes`. Add a new dated full list that also names what was added or removed, so the latest note always lists every item. If nothing changed, add a one-line dated note saying so. Update the item count, modified date and Mimeo folder on all three sheets, and `Last Checked` on the Catalog row. Keep the earlier notes.
+
+A Smartsheet cell holds at most 4,000 characters, and some kit rows' `Notes` are already full. Check the length before writing. If the new list doesn't fit, don't trim or rewrite the earlier notes. Update the dates, leave `Notes` as it is, and report that the kit's list couldn't be recorded so the owner can decide where it goes.
+
+A kit that contains a quote never goes to either marketplace, the same as the quote itself.
+
+Source: the Vision Mimeo account, 2026-12-16. All current kits and bundles were found with the library-wide search and read from the hidden kit field, without opening the builder or saving anything. The `Custom Kit` item-type filter in Advanced Search hasn't been tested to see whether it also returns bundles, so filter on the **Type** column instead. Aesthetics kits haven't been cataloged this way.
+
 ## Retire an old version
 
 A verified new revision may supersede an older edition; a format or language difference alone does not. Update lifecycle and latest-revision relationships in the final Catalog and synchronize maintained inventory copies where available. Preserve old files. Move, rename or retire shared OneDrive/Mimeo/portal items only within explicit authorization, recording the action and verifying the destination. Do not delete files as part of intake processing. If the old revision is on the trade show brochure kiosk, swap it there too: [trade show brochure kiosk](tradeshow-kiosk.md).
+
+## Archive a file with no newer version
+
+Use this when someone asks to archive a named file that is legacy, outdated or an old draft, and no new revision replaces it. Archiving changes where a file lives and how the catalog labels it. It does not delete anything or approve anything.
+
+1. **Find the file.** Locate it by its exact name in the synced `<Division>/<Product>/<Folder>` folders of the library. If more than one file matches, or none does, stop and ask. Don't archive a file on a similar name.
+2. **Move it to `7 Archive`.** Move it into the same product's `7 Archive` folder, with its name and contents unchanged. Check first that no file with that name is already there. If one is, stop and ask; never overwrite it. Confirm afterwards that the file is in `7 Archive` and gone from its old folder. OneDrive may lock a file while it syncs: retry the move once, and if it still fails, report it and leave the catalog alone.
+3. **Update the Catalog row(s).** Search the live Content Library Catalog by file name and asset name. On each matching row, set `Lifecycle` to `Archive`, `Folder` to `7 Archive`, `Library Path` to `<Division>/<Product>/7 Archive`, point `OneDrive Folder` at the `7 Archive` folder, and set `Last Checked` to today. Add a dated line at the start of `Notes` saying what was moved, from where and to where, and keep the earlier notes after it.
+4. **Update the Placements row(s).** On every Content Library Placements row for that OneDrive file, set `Source Folder` to the new path and point `Link` at the file in `7 Archive`. A file can have more than one placement row (for example from earlier source locations); update all of them. Add a dated line to `Notes` saying the link has been updated but not yet opened in a browser, until someone opens it.
+5. **Leave history alone.** Don't edit the older views (Content Asset Catalog, Source Inventory and Reconciliation). If an offline mirror path such as `SSD Path` still shows the old location, leave it and record in `Notes` that the mirror still needs syncing.
+6. **Read back and report.** Read the changed Catalog and Placements rows back and confirm the new values saved. Report the files moved, the rows updated, and anything left open: links not yet opened, mirror sync, rows not found.
+
+If a file to be archived is also on Mimeo, PartnerZone or Modus, list those copies and ask before retiring them there; moving the OneDrive file doesn't change other platforms.
 
 ## Swap a revision everywhere it's ordered (Vision)
 
