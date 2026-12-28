@@ -24,7 +24,6 @@ Tier 1 (Dircy) and Tier 2 (RS Displays): ship to the booth vendor's warehouse by
 
 Tier 3 has no L3 row: the whole procedure below (build, scan and send) is E7a "The consent + sign-up graphic is created" (T-5, depends on E7 and D9). It can be done 5 days before the show, once the schedule (E7) is set and Calendly (D9) is live. Skip it if no clinical trainer attends (no treatments).
 
-
 1. Clinical builds the consent Jotform and sends its link. Build the sign with the [consent QR signs](../../../templates/consent-qr-sign.md) procedure.
 2. Make a second sign with the Calendly treatment sign-up link (D9), so attendees book their own slot and fill every required field. Fill the matching [Treatment sign-up master](../../../templates/qr-placeholder-masters.md#treatment-sign-up-signs) with the shared script.
 3. Scan both from the proof.
