@@ -4,7 +4,7 @@
 - System and environment: two Smartsheet forms. The **2027 - PR Entry Form** is for 2027 spend. The older **New Purchase Requisition Request Form** is still used for remaining 2026 spend. The live links, cost center codes and tracking-sheet IDs are kept in the internal work system, not here.
 - Workflow: raising a purchase requisition (PR) for event costs, physician payments and marketing vendors.
 - Subject owner: Kaelyn Gray (Vision event marketing); maintainer review by @the-digital-nicholas-olsen.
-- Status: reviewed Vision workflow guidance. The Accelerate write-back in [Right after you submit](#right-after-you-submit) was added 2026-11-06 from a completed Accelerate per-KOL PR run and is draft until the subject owner reviews it. The 2027 form rules were added 2026-11-11 from a completed trade show run (three PRs submitted with the requester's approval) and the subject owner's answers on that date. The rule for adding a Master Budget line on request was added 2026-11-23 at the subject owner's request, from a completed trade show PR for a replacement KOL.
+- Status: reviewed Vision workflow guidance. The Accelerate write-back in [Right after you submit](#right-after-you-submit) was added 2026-11-06 from a completed Accelerate per-KOL PR run and is draft until the subject owner reviews it. The 2027 form rules were added 2026-11-11 from a completed trade show run (three PRs submitted with the requester's approval) and the subject owner's answers on that date. The rule for adding a Master Budget line on request was added 2026-11-23 at the subject owner's request, from a completed trade show PR for a replacement KOL. The Notes fallback for a Master Budget with no PR/PO column, and doing the write-back without a second ask, were added 2026-12-15 at the subject owner's request, from a completed Accelerate per-KOL PR. The non-event KOL fee rules were added 2026-12-17 from a completed run of per-KOL case book PRs (submitted with the requester's approval) and are draft until the subject owner reviews them.
 - Source and observed date: Kaelyn's working rules, plus the live forms' field labels and dropdown values. The 2026 form was read on 2026-10-01 and its required `Date` field rechecked on 2026-10-05; the live form labels the field `Date`, not event start date, and does not define which date to use. The 2027 form was read and used on 2026-11-11. The field defaults below are Vision workflow rules, distinct from form-enforced requirements. Restricted confirmation evidence remains in the internal work system.
 
 ## Use this when
@@ -67,10 +67,22 @@ When a physician is named, write their full name with the title: `Dr. <First> <L
 | Event cost | `Example Eye Congress 2027 exhibitor fee` |
 | Booth build | `Example Eye Congress 2027 Booth Build <vendor>` |
 | Show services | `Example Eye Congress 2027 Show Services` |
-| Honorarium at an event | `Accelerate Springfield Honorarium + T&E Dr. Gregory House` |
+| Honorarium + T&E at an Accelerate (per KOL) | `Springfield Hon. + T&E Dr. Gregory House`: `<City> Hon. + T&E Dr. <First> <Last>` |
 | Split payment | `Example Congress booth build deposit 60%` / `(remainder)` |
+| Non-event KOL fee (case book, content project) | `Example Case Book Dr. Gregory House` |
 
-Keep within 40 characters. If a description won't fit, shorten the event name (for example `VSX` for Vision Source Exchange) before dropping what the money is for.
+Keep within 40 characters. If a description won't fit, shorten the event or project name (for example `VSX` for Vision Source Exchange) before dropping what the money is for. If a physician's full name alone pushes it over, ask the requester how to shorten the name (for example, dropping a second surname) rather than cutting the project name on your own.
+
+### Non-event KOL fees
+
+Some physician payments aren't tied to an event, such as a fee per KOL for a case book or other content project. For these:
+
+- Raise one PR per KOL, category `LUMINARIES`, Event left blank.
+- PR Description: `<project> Dr. <First> <Last>`, as in the table above.
+- Quarter: the one the requester confirms. There is no event date to take it from, so ask; don't use the submission date.
+- Vendor: pick the physician's SAP vendor if listed (search by last name); otherwise type `Dr. <First> <Last>` and use `Add`.
+- Additional Details: the project, the physician, the amount, that it is non-event spend, the quarter and the payment method. Example: `Example Case Book KOL fee for Dr. Gregory House, $2,500. Non-event spend, Q1 2027. Paid via ACH.`
+- Right after you submit, add each PR to the Vision budget tracker as in [Right after you submit](#right-after-you-submit), under the matching `VIS-KOL` line, or `VIS-KOL-UN` (Unassigned) if no line matches. There is no Master Budget to mark.
 
 ### Filling the 2027 form safely
 
@@ -80,6 +92,7 @@ Keep within 40 characters. If a description won't fit, shorten the event name (f
 - Stop and hand the form to the requester. Click Submit only if the requester has reviewed the values and asks you to.
 - After Submit, the page shows `Success! We've captured your response.` One submission is one PR. For several PRs, reload the form and start each one clean.
 - Check the 2027 - PR Entry Tracker afterwards: each PR should appear once, with its confirmation number. If one appears twice, tell the requester. Do not edit the tracker.
+- When checking the tracker, before filling the form (is this PR already there?) or after submitting, look through every row. The tracker isn't sorted by PR number, and the grid only draws the rows near the screen, so a PR can be missing from what's on screen without being missing from the sheet. Scroll to the bottom or use the sheet's search. Observed 2026-12-28: a new PR was at the bottom, well below rows with lower PR numbers.
 
 ## 2026 form field rules
 
@@ -144,18 +157,20 @@ Both kinds get the Master Budget and budget tracker write-back in [Right after y
 
 ## Right after you submit
 
-This applies to trade show PRs and Accelerate PRs (per KOL and quarterly lump sum). The requester does this, or an AI once the requester confirms the form went in.
+The Master Budget step applies to trade show PRs and Accelerate PRs (per KOL and quarterly lump sum). The budget tracker step applies to **every** PR on the US Vision Marketing cost center, whatever the spend: event, non-event, KOL or vendor. Do the write-backs that apply as soon as the PR is confirmed, either by the success banner or by the PR showing on the 2027 - PR Entry Tracker. An AI that submitted the form with the requester's approval does them straight away, without asking again: the approval to submit covers them. If the AI didn't submit the form, it starts once the requester confirms the form went in. The "ask" cases below still stop the affected step.
 
 - **Confirmation:** the form shows a success banner and clears. On the 2027 form, a confirmation email goes to the PR Submitter address, and the PR appears on the 2027 - PR Entry Tracker with a confirmation number. On the 2026 form, a copy goes to the submitter's email if that box was checked. A blank form after the banner means the PR went in, so do not refill and resubmit. That would create a duplicate.
 - **Master Budget:** add `PR In` to the PR/PO column (titled `PR/PO`, `PR / PO #` or `PR/PO Number`, not Notes) of the matching line item on the show's Master Budget. Change only that cell.
+  - **No PR/PO column:** some Master Budgets have none. The 2027 Charlotte Accelerate's, seen 2026-12-15, had only Itemized, Budget, Actual, Vendor and Notes. Then put `PR In` in the line item's Notes cell, replacing a placeholder such as `Pending`. If Notes holds anything else, ask before changing it. Don't add a column.
   - **Where it is:** a trade show's Master Budget is in that show's folder. An Accelerate's is in the **Accelerate Marketing Events** workspace, in that year's Accelerates folder, in the show's own folder.
   - **Per-KOL Accelerate PRs:** the Master Budget usually lists each KOL twice, once for the honorarium and once for T&E, and one PR covers both. Add `PR In` to both rows. Their budgets should add up to the PR amount; if they don't, ask before marking either.
+  - **KOL pool with per-KOL rows:** some Accelerate Master Budgets have one pooled `KOL honorarium and T&E` line inside the Grand Total, with each KOL's two rows listed below it (such as `VIS: Dr. <Last> Honorarium` and `VIS: Dr. <Last> T&E`, Vendor `KOL`) and left outside the Grand Total's `SUM` range. Those rows break down the pool, which is already counted. When the requester asks you to add a KOL there, add both rows under the existing per-KOL rows in the same pattern, with the honorarium and T&E split the requester confirms, and mark both `PR In`. Don't extend the Grand Total to cover them, and leave the pool's amount alone unless the requester says otherwise. Observed 2026-12-28 on a 2027 Accelerate Master Budget whose Grand Total summed only the lines above the per-KOL rows.
   - **Quarterly lump sum:** mark the line item or items the lump sum pays for. If that isn't clear from the Master Budget, ask.
   - Fill an existing row. Don't add one on your own: if no row clearly matches, or the show has no Master Budget, ask.
   - **When the requester asks for a new line** (for example a replacement KOL for one marked `Cancelled`), add one row next to the related line items. Name it like its neighbors, such as `Demo Presentation KOL: Dr. <First> <Last>`, set Projected Cost to the PR amount, leave Actual Cost and Notes blank, and mark it `PR In` once the PR is in. Leave the cancelled row as it is.
-  - Then check the Total row. Its Projected Cost and Actual Cost are `SUM` formulas over a fixed row range (such as `=SUM([Projected Cost]1:[Projected Cost]6)`), so a row added below that range isn't counted. Extend both ranges to the last line item. The Total includes every line item, cancelled ones too; don't exclude them.
+  - Then check the Total row. Its Projected Cost and Actual Cost are `SUM` formulas over a fixed row range (such as `=SUM([Projected Cost]1:[Projected Cost]6)`), so a row added below that range isn't counted. Extend both ranges to the last line item, except for per-KOL rows that break down a KOL pool (see above). The Total includes every line item, cancelled ones too; don't exclude them.
   - If the cell already says `PR In`, leave it. If it already has a PO, do not overwrite it. Tell the requester instead.
-- **Vision budget tracker:** add a `PR` row under the show's budget line on the tracker for the show's fiscal year, even if the show has no Master Budget. FY26 shows go on the FY26 tracker in the 2026 Budget Dashboard folder; FY27 shows go on the FY27 tracker in the 2027 Budget Dashboard folder. Accelerates go under that show's `VIS-WS` Accelerate line; a trade show under its `VIS-TS` line. Add one row per PR, so a per-KOL PR is one row even though it marks two Master Budget lines. If the PR belongs to a category but no specific line, put it under that category's `Unassigned` line. If the line or category is unclear, ask. Leave the formula columns alone. Totals roll up by the `Budget Line` value, so set it on every PR row.
+- **Vision budget tracker:** add a `PR` row under the matching budget line on the tracker for the PR's fiscal year, even if there is no Master Budget. Non-event PRs go under their category's line, such as a `VIS-KOL` line for KOL and content fees. FY26 shows go on the FY26 tracker in the 2026 Budget Dashboard folder; FY27 shows go on the FY27 tracker in the 2027 Budget Dashboard folder. Accelerates go under that show's `VIS-WS` Accelerate line; a trade show under its `VIS-TS` line. Add one row per PR, so a per-KOL PR is one row even though it marks two Master Budget lines. If the PR belongs to a category but no specific line, put it under that category's `Unassigned` line. If the line or category is unclear, ask. Leave the formula columns alone. Totals roll up by the `Budget Line` value, so set it on every PR row.
 
 | Column | Value |
 |---|---|
@@ -183,6 +198,7 @@ Do not change the PR tracking sheets, including the 2027 - PR Entry Tracker. The
 - Clicking near Submit by screen coordinates.
 - Submitting the form without the requester's review. Forms have been seen to clear themselves after sitting open for a while, so check every field again right before submitting.
 - Skipping the Master Budget and budget tracker write-back for an Accelerate PR, or marking only the honorarium row when one PR covers honorarium and T&E.
+- Skipping the budget tracker row for any US Vision Marketing PR because it isn't a trade show or Accelerate.
 
 ## Maintenance and review
 
