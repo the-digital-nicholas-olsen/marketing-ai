@@ -1,6 +1,6 @@
 ---
 name: lumenis-tradeshow-print-kit
-description: Plan and order a tradeshow's printed materials - the print list for Nicholas and Audrey's approval, the Mimeo order to the booth vendor's warehouse (or the hotel for Tier 3 tabletops), and the consent and Calendly QR signs (printed by marketing on site at Tier 1; sent to sales or clinical to print at Tier 2/3). Use from F1 (T-60, Tier 1-2) and F2 (T-42 at Tier 1-2, T-25 at Tier 3) to L3 (T-1, or T-3 at Tier 2/3) of a tradeshow. Drafts orders; a person places them.
+description: Plan and order a tradeshow's printed materials - the print list for Nicholas and Audrey's approval, the Mimeo order to the booth vendor's warehouse (or the hotel for Tier 3 tabletops), and the consent and Calendly QR signs (printed by marketing on site at Tier 1; sent to sales or clinical to print at Tier 2/3). Use from F1 (T-60, Tier 1-2) and F2 (T-42 at Tier 1-2, T-25 at Tier 3) to L3 (T-1 at Tier 1, T-3 at Tier 2) of a tradeshow; at Tier 3 the QR signs are E7a, the consent + sign-up graphic (T-5). Drafts orders; a person places them.
 ---
 
 # Tradeshow print kit
@@ -18,7 +18,10 @@ Start from last year's print list at this show: brochures, quotes, the show flye
 
 Tier 1 (Dircy) and Tier 2 (RS Displays): ship to the booth vendor's warehouse by the date in F1, and send the tracking to the vendor. Tier 3 (tabletop, no vendor): ship a small kit to the hotel or the attending rep. Record the Mimeo tracking in Key Info, and at Tier 2/3 also send it to the on-site owner from sales (see below). Updated quotes from the Sales Support Manager must be in Mimeo first (F3).
 
-## L3 QR signs (Tier 1: T-1; Tier 2 and Tier 3: T-3)
+## L3 QR signs (Tier 1: T-1; Tier 2: T-3) and E7a (Tier 3: T-5)
+
+Tier 3 has no L3 row: the whole procedure below (build, scan and send) is E7a "The consent + sign-up graphic is created" (T-5, depends on E7 and D9). It can be done 5 days before the show, once the schedule (E7) is set and Calendly (D9) is live. Skip it if no clinical trainer attends (no treatments).
+
 
 1. Clinical builds the consent Jotform and sends its link. Build the sign with the [consent QR signs](../../../templates/consent-qr-sign.md) procedure.
 2. Make a second sign with the Calendly treatment sign-up link (D9), so attendees book their own slot and fill every required field. Fill the matching [Treatment sign-up master](../../../templates/qr-placeholder-masters.md#treatment-sign-up-signs) with the shared script.
