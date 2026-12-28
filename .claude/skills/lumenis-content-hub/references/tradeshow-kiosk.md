@@ -106,7 +106,7 @@ What it can't tell: the exact phone model (phones no longer share it with websit
 
 ## Put the kiosk on another computer
 
-The kiosk is a whole folder, about 50 MB, not one file: `index.html` alone opens to an empty menu. That is too big to email, so share it one of two ways. Which one depends on whether the kiosk computer can sign in to OneDrive with a Lumenis account.
+The kiosk is a whole folder, about 63 MB (2026-12-28), not one file: `index.html` alone opens to an empty menu. That is too big to email, so share it one of two ways. Which one depends on whether the kiosk computer can sign in to OneDrive with a Lumenis account.
 
 **If it can sign in: share the OneDrive folder (updates arrive by themselves).**
 
@@ -121,6 +121,8 @@ Changes reach the kiosk computer within a minute or so whenever it is online. Of
 
 - **Download link:** share the folder with **Anyone with the link can view** and send the link. On the kiosk computer, download it as a zip and extract it to its own drive, for example `C:\Kiosk`. This option exists only if the organization allows "Anyone" links.
 - **USB stick:** copy the folder to the kiosk computer's own drive.
+
+Leave the `hubspot` subfolder out of a copy: it holds internal build notes, and the kiosk does not use it. If you zip the folder, extract the zip on the kiosk computer before opening `index.html`.
 
 This copy never updates itself. After each change, send it again and replace the whole folder, including `pages`.
 
