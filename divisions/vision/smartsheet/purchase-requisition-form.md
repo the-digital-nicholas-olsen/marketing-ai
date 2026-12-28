@@ -71,7 +71,7 @@ When a physician is named, write their full name with the title: `Dr. <First> <L
 | Split payment | `Example Congress booth build deposit 60%` / `(remainder)` |
 | Non-event KOL fee (case book, content project) | `Example Case Book Dr. Gregory House` |
 
-Keep within 40 characters. If a description won't fit, shorten the event or project name (for example `VSX` for Vision Source Exchange) before dropping what the money is for. If a physician's full name alone pushes it over, ask the requester how to shorten the name (for example, dropping a second surname) rather than cutting the project name on your own.
+Keep within 40 characters. If a description won't fit, shorten the event or project name (for example `VSX` for Vision Source Exchange) before dropping what the money is for. If a per-KOL Accelerate description is one character over, drop the period in `Hon.` (`<City> Hon + T&E Dr. <First> <Last>`) and tell the requester when they review the form. If a physician's full name still pushes it over, ask the requester how to shorten the name (for example, dropping a second surname) rather than cutting the project name on your own.
 
 ### Non-event KOL fees
 
