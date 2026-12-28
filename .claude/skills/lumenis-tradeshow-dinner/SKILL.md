@@ -18,9 +18,13 @@ Capacity and budget come from N1. Every venue must have:
 
 Ask follow-up questions until the AV is clear: number and size of screens, laptop hookup, microphone, who runs it on the night. Compare options in one table (venue, distance, seats, room, AV, minimum spend, deposit) and send to Nicholas and Laarni.
 
-## N8 Menu (T-30)
+## N8 Menu, AV and on-site setup (T-30)
 
-Per-head food and drink must fit the budget and Sunshine Act reporting. Record the per-head cost in Key Info.
+Per-head food and drink must fit the budget and Sunshine Act reporting. Record the per-head cost in Key Info. In the same exchange with the venue, confirm the AV agreed at N2 (screens, laptop hookup, microphone, who runs it on the night) and the on-site setup. Done when the venue has confirmed the menu, AV and setup in writing. This step absorbed the former N10 (AV and on-site setup, T-7) in the Tier 1 template on 2026-12-11.
+
+## N12 Final headcount (T-7)
+
+One week before the event date, send the restaurant the final headcount, taken from the registered dinner list (D5). Done when the venue confirms the number in writing; record it in Key Info. Added to the Tier 1 template on 2026-12-11 at Kaelyn's request.
 
 ## N11 OneTap check-in (T-1)
 

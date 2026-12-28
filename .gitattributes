@@ -1,0 +1,13 @@
+# Check out text files with LF line endings on every OS. Git for Windows
+# often defaults to CRLF, which breaks the skill frontmatter check in
+# scripts/validate.mjs.
+* text=auto eol=lf
+
+# Images stay byte-for-byte.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
