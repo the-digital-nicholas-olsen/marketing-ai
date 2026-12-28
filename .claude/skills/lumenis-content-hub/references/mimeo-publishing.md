@@ -2,7 +2,7 @@
 
 Owner: Kaelyn Gray (Vision event marketing).
 Proposed reviewer: Nicholas Olsen.
-Status: draft, written 2026-12-02. The print specs come from the **Print Specs by Asset Type** sheet as read on 2026-12-02. The publish steps come from Mimeo's *Marketplace Publisher's Guide* (v5.3) and the portal behavior observed in the [October 2026 cleanup](../../../../guides/mimeo-library-and-portal-cleanup.md#portal-mechanics). Run end to end once on 2026-12-08: a two-page B2B one-pager, built as a One Sheet and published to the Employee Marketplace only. The screen notes below come from that run.
+Status: draft, written 2026-12-02. The print specs come from the **Print Specs by Asset Type** sheet as read on 2026-12-02. The publish steps come from Mimeo's *Marketplace Publisher's Guide* (v5.3) and the portal behavior observed in the [October 2026 cleanup](../../../../guides/mimeo-library-and-portal-cleanup.md#portal-mechanics). Run end to end once on 2026-12-08: a two-page B2B one-pager, built as a One Sheet and published to the Employee Marketplace only. Run again on 2026-12-11 for two Canada equipment quotes, uploaded straight into `Print Files` and built as Bound Documents in `Quotes/Canada`. The screen notes below come from those runs.
 
 Use this from the [content-hub procedure](adding-content.md#add-to-mimeo) when a new or revised print piece is processed with Mimeo as a destination: a brochure, trifold, one sheet, quote or any other asset type in the specs sheet. The content-hub steps still apply: OneDrive filing, catalog row, placements and intake. This reference adds the Mimeo build and the marketplace publishing.
 
@@ -31,11 +31,14 @@ A content-hub request that selects Mimeo authorizes uploading the file and build
 | Poster or banner | Ask (no spec row yet) | `<Product line>/Posters & Banners` | Same audience rule, under the product's `Posters & Banners` sub-category |
 | Equipment sales quote | Quote | `Quotes/US` or `Quotes/Canada` | **None. Quotes never go to any marketplace.** |
 | Form or consent | Ask (no spec row yet) | `<Product line>/Forms & Consents` | Ask |
-| Kit | Not built here | `<Product line>/Kits` | Ask |
+| Closing folder kit | Not built here ([how](#build-a-closing-folder-kit)) | `<Product line>` itself, beside the product's other closing folders | **None.** It holds a quote. |
+| Other kit | Not built here | `<Product line>/Kits` | Ask |
 
 The folder column is where the **built document** is saved. The uploaded **print file** always goes in the top-level `Print Files` folder in My Library, which holds print files only (no subfolders).
 
 `<Product line>` is the product's existing library folder, such as `Dry Eye - OptiLight & OptiPLUS` or `OptiLIFT`. Company-wide pieces go in `General & Corporate`. Confirm the folder exists today before uploading. Marketplace categories follow the same product grouping.
+
+Not every product folder has file-type subfolders. On 2026-12-15 `Duet-Trio` had none: its brochures, clinical book and ROI piece sit directly in it. Where the subfolder doesn't exist, save in the product folder itself and don't create it.
 
 ## 1. Look up the print spec
 
@@ -54,14 +57,20 @@ If the piece's asset type has no row, stop and ask for its specs; never borrow t
 
 A two-page letter PDF is a one-pager with two sides, not a mismatch: build it as a One Sheet, double-sided, 2 impressions, and don't ask. Three or more pages isn't a one-pager; find its row or ask.
 
+An 8-page quote PDF (the 2-page quote, the credit application and authorization, and 4 pages of terms) fits the Quote row's 4 sheets double-sided, even though the row says 7 impressions. Existing Canada quotes in `Quotes/Canada` are built that way. Build it and don't ask.
+
 ## 2. Upload and build in My Library
 
 1. **Check for an existing copy first.** Search the Content Library Catalog, the Mimeo Library sheet and Mimeo (My Library, then Folders Shared To Me) for the control ID and title. If the same revision is already built, reuse it and go to step 3. Never upload a duplicate.
 2. **Upload** the print-ready PDF (never the digital version) to the `Print Files` folder in My Library. Select that folder, then click **Upload**. The built document goes in the product folder's file-type subfolder (step 5). Inspect today's folders; don't create new ones. If the print file lands somewhere else, select it, click **Move/Copy**, choose `Print Files` and click **Move** (print files can be moved but not copied). Attaching a local file needs a browser that can upload files: Claude in Chrome can, but the Claude desktop app's built-in browser can't, so there the person attaches the file and the agent carries on once the upload shows **Upload Complete**.
 3. **Build the document** from the uploaded print file with **Create a Document Now** (Build A Document). Set every field from the spec row: document type, color, paper stock, single- or double-sided, bleed, binding and fold, and ship folded. Enter the codes in Special Instructions exactly as the sheet lists them, and also select any matching option the build screen offers, such as full bleed. A Single Sheet (Letter) row is the product **Flyers & Sell Sheets › Data Sheet or Flyer**. On that screen (2026-12-08) Paper Stock and **Print To Edge** are the settings to change. A two-page PDF prints front and back on one sheet automatically. There is no Special Instructions field on this screen; the "Print to edge (bleed)" instruction is met by Print To Edge **Enabled**.
+
+   **Quotes** (observed 2026-12-11): from **Create** next to the uploaded file, choosing **Stapled & Loose Pages** opens the **Bound Document (Letter)** builder with the file already added; click **Continue**. Staple (Portrait: 1 staple) and Duplex are the defaults. Set **Black and White Printing** first, then the paper: switching to B&W resets the paper to 20 lb, so choose **24 lb Bright White Paper** after it. Leave No Cover. To check the result, open an existing quote in `Quotes/Canada` and compare: the settings and price should match.
 4. **Name it** with the content-hub [file name pattern](adding-content.md#file-names), without the extension: `<Product> <Piece> <Audience or market> <Control ID> Rev <X>`. Quotes use the quote name pattern in [Add to Mimeo](adding-content.md#add-to-mimeo). The name is set on the save screen (**Save As**), not in the builder's title bar, which keeps the uploaded file's name.
-5. **Save** the new document. On the save screen choose **Save To** (the product folder's file-type subfolder from the [mapping table](#mimeo-mapping-at-a-glance), such as `<Product line>/Brochures & Sell Sheets`; see the [current structure](../../../../guides/mimeo-library-and-portal-cleanup.md#the-structure-we-landed-on)), **Save As** (the name) and a one-line **Description**. (The ordering guide's "never save from the editor" protects existing items; a new build has to be saved.) Reopen it, check every setting against the spec row, and leave with **Cancel**.
+5. **Save** the new document. A bound document with no cover first asks "You have not selected a cover with your binding. Continue?"; answer yes for quotes. The Claude desktop app's built-in browser can't show this dialog and answers no, so the save doesn't happen: there, ask the person to click Save themselves, or have that one confirmation return yes in the page for this message only. On the save screen choose **Save To** (the product folder's file-type subfolder from the [mapping table](#mimeo-mapping-at-a-glance), such as `<Product line>/Brochures & Sell Sheets`; see the [current structure](../../../../guides/mimeo-library-and-portal-cleanup.md#the-structure-we-landed-on)), **Save As** (the name) and a one-line **Description**. (The ordering guide's "never save from the editor" protects existing items; a new build has to be saved.) Reopen it, check every setting against the spec row, and leave with **Cancel**.
 6. Copy the library item's link for the catalog: the item's link in the library list, `…/Builders/OpenStoreItemDocument.aspx?StoreItemId=<id>&section=library`. Keep the `StoreItemId` for step 4.
+
+**Trifold Brochure** (observed 2026-12-15, a 2-page letter landscape print PDF): **Create** next to the uploaded file, then the **Brochures** product group, opens the builder as a flat Single Sheet / Flyer on 28 lb paper. Change **Product Type** to **Landscape › 3 Panel Letter Fold Brochure** (Ship becomes **Folded**), **Paper Stock** to **100 lb Glossy White Paper** and **Print To Edge** to **Enabled**. Both pages print front and back on one sheet. This confirms the Trifold Brochure row as double-sided.
 
 ## 3. Choose the marketplaces
 
@@ -80,6 +89,12 @@ Take B2C or B2B from the catalog's `Audience` for the piece. If it isn't recorde
 
 1. **Open the publish page yourself; the agent publishes, not the person.** In My Library, **Publish** opens the marketplace in a new tab, which a browser driven by an agent may block. Instead, open `https://marketplace.mimeo.com/PublishNewCatalogItems.aspx?StoreItemId=<id>&` in the same tab, using the `StoreItemId` from step 2.6. It's the same **Publish Products** page; opening it publishes nothing. Don't ask the person to click Publish. Use Publish only to create a new marketplace item; to recategorize an existing one, use the storefront item editor ([portal mechanics](../../../../guides/mimeo-library-and-portal-cleanup.md#portal-mechanics)), or a duplicate is created.
 2. Tick the marketplaces from step 3, choose each one's category in its row, and click **Publish To All Checked**. On this page the Employee Marketplace is listed as **Lumenis Employee Print Portal** and the Customer Marketplace as **Lumenis Vision Customer Print Portal**. Leave **Lumenis** and **Lumenis Distributor Portal** unticked.
+
+   **No matching category in a marketplace.** If a marketplace's category list has nothing for the product (on 2026-12-15 the Customer Marketplace had no Digital Duet category), don't publish that marketplace under another product's category. Stop and ask the person; adding a category is a portal admin change ([Authorization](#authorization)). With their OK:
+   1. In Marketplace administration (`marketplace.mimeo.com/AdminConsole.aspx`), click **Edit** on that marketplace, then **Categories**.
+   2. In **Category Name**, use the name the other marketplace already uses for the product (for example `Digital Duet & Digital Trio`), with **Parent Category** None. The name field opens a **Model Editor** that saves `&` as the text `&amp;`; after its **Save**, correct the field to the plain name before clicking **Save »**.
+   3. A new category lands at the bottom of **Current Hierarchy**. Move it into alphabetical place with **Up**, as in the other marketplace, then click **Save & Publish**. Nothing goes live until then.
+   4. Reopen the publish page. The new category is now in that marketplace's row. Publishing one marketplace at a time is fine.
 3. Mimeo then opens each product's settings on its storefront. Each marketplace gets its own Product Settings screen; configure each one you published to.
 4. Set:
 
@@ -87,7 +102,7 @@ Take B2C or B2B from the catalog's `Audience` for the piece. If it isn't recorde
 |---|---|
 | Display Name | The catalog's plain asset name, such as `OptiLIGHT Patient Brochure US`. No control ID or file extension. |
 | Status | Active, with no date range unless the piece expires. |
-| Categories | The product's existing category and, where it has one, the matching sub-category. Wait for the checkboxes to load before ticking. Don't add or rename categories here. |
+| Categories | The product's existing category and, where it has one, the matching sub-category. Wait for the checkboxes to load before ticking. Don't add or rename categories here; a missing category is added in portal admin (step 2). |
 | Tags | Control ID, product name and the 9-digit product code if there is one. |
 | Product Description | One line on what the piece is and who it's for. |
 | Document Preview | Mimeo-generated preview. |
@@ -104,15 +119,56 @@ Take B2C or B2B from the catalog's `Audience` for the piece. If it isn't recorde
 Do this in the same run as the content-hub catalog update:
 
 - **Catalog row:** `Mimeo` gets the library item link. The customer print-order field gets the Customer Marketplace Product Details Link, and only when the piece was published there and read back. An Employee Marketplace or library link is never a customer print link.
-- **Placements:** one row each for the library item and each marketplace product.
+- **Placements:** one row each for the library item and each marketplace product. Platform is `Mimeo` for the library item, `Mimeo Employee Print Portal` or `Mimeo Vision Customer Print Portal` for a product. Source ID is `mimeo:<StoreItemId>` for the library item, `mimeo-employee:<item id>` or `mimeo-customer:<item id>` for a product. The item ID is the GUID in the product thumbnail's `ItemId=` on the storefront. The Link holds the labeled category link when there's no stable product link.
 - **Mimeo Library sheet:** add or update the item's row.
 - Record anything not finished on the catalog row, such as "Customer Marketplace publish pending: approval".
 
 ## New revision of an existing piece
 
-Build and publish the new revision as above. Set the older revision's marketplace products to **Inactive** only when the person authorizes retiring it, and don't delete them or the library item. Update the catalog lifecycle as in [Retire an old version](adding-content.md#retire-an-old-version).
+Build and publish the new revision as above. Set the older revision's marketplace products to **Inactive** only when the person authorizes retiring it, and don't delete them or the library item. Update the catalog lifecycle as in [Retire an old version](adding-content.md#retire-an-old-version). For Vision, also put the new revision in every Mimeo closing folder, Tradeshow in a Box and rep kit that held the old one, and update the Print Planner's Internal Draft and Mimeo Cart sheets. Then, with the same authorization, archive the old Mimeo document; don't delete it. See [swap a revision everywhere it's ordered](adding-content.md#swap-a-revision-everywhere-its-ordered-vision).
+
+## Build a closing folder kit
+
+A closing folder is a Mimeo kit that a rep orders to close a sale for one product. It bundles existing library items. Nothing is uploaded or printed to build it, and it never goes to a marketplace because it holds a quote.
+
+**Contents** (as in every Vision closing folder on 2026-12-17: OptiLIFT, OptiLIGHT & OptiPLUS, OptiPLUS, triLIFT, UltraPulse Alpha and Digital Duet & Trio):
+
+| Item | Quantity | Which one |
+|---|---|---|
+| `Lumenis Pocket Folders` | 1 | The warehouse (inventoried) item every closing folder uses |
+| Equipment quote | 1 each | The product's current US quote in `Quotes`. If two copies share a name, use the one the other closing folders use (on 2026-12-17, the copy last modified most recently). When one closing folder covers more than one product or configuration, it holds one quote for each, for example the Digital Duet and Digital Trio quotes. Ask which to include. |
+| B2C patient brochure | 1 | The product's current patient piece, letter print version |
+| B2B practice brochure | 1 | The product's current practice piece, **letter** print version, not A4 |
+
+Packaging: **Shrinkwrap Entire Kit** on. Leave "Arrange items exactly as specified" off.
+
+**Inputs:** the product, and the quote and two brochures. Find candidates with a library-wide search (**Search › Advanced Search Options**, folder option **All Library Folders**), and skip anything in `Archive` or `My Uploaded Print Files`. If the product has more than one current B2C or B2B piece, or no current quote, stop and ask; don't pick the closest match.
+
+**Name and folder:** `<Product> Closing Folder`, naming every product it covers (for example `Digital Duet & Trio Closing Folder`), saved in the product's library folder itself, not a subfolder. Search `*closing*` across all folders first; if the product already has one, update that kit instead of adding a second. To update one, open it, add or remove items as in steps 2 and 3, and use **Save / Exit › Save**, which overwrites that kit. To rename it, select it in the library and use **Rename**. Read it back afterwards.
+
+**Build it.** **Clone** is unavailable for kits in My Library, so start from an existing closing folder and save a copy:
+
+1. Open an existing closing folder from the library. The kit builder opens.
+2. Click **Content**, open each item's folder, hover over the item and click **Add Item**. When all three new items are selected, click **Add Items**.
+3. Click each item you're replacing, then the ⊗ at its top-right corner to remove it. Keep `Lumenis Pocket Folders`. Removing an item doesn't save anything.
+4. Click **Save / Exit › Save As New**. Never **Save**: that overwrites the closing folder you started from.
+5. On the save screen set **Save To** (the product folder) and **Save As** (the name), then **Save**.
+6. Read it back. Reopen the source kit and the new one and check the item lists: the source is unchanged and the new kit has the pocket folder, quote, B2C and B2B items, each quantity 1, with shrink-wrap on. The kit's library link holds the list in the hidden field `mimeoKittingKitJSONHidden`, which can be read without opening the builder.
+
+Then catalog it as a Mimeo kit (one Catalog, Placements and Mimeo Library row). Don't publish it.
+
+**Add it to the Print Planner.** Each closing folder has a block in both the **Internal Draft** and **Mimeo Cart** sheets of Vision Marketing Events > Print Planner. The blocks sit together after the other closing folders, each followed by one blank row:
+
+1. A kit row: `Notes` reads `Plastic wrap together + FOLDERS`, and `Print File Name` holds the kit's name linked to its Mimeo library page. Copy the highlight from an existing kit row with the format painter, from `Notes` through the last column (`Owner` included).
+2. One row per item in the kit: `Notes` reads `Included in closing folder`, and `Print File Name` holds the item's exact Mimeo name linked to its library page (for `Lumenis Pocket Folders`, the warehouse item's folder link). These rows keep the plain component format.
+
+Leave quantities blank unless the person gives them. Save each sheet and read the block back, links included. See [Smartsheet working tips](../../../../divisions/vision/smartsheet/smartsheet-working-tips.md) for the browser steps.
 
 ## Examples
+
+Good: "Digital Duet & Trio Closing Folder in `Duet-Trio`: built with Save As New from the UltraPulse Alpha closing folder, then the Digital Trio quote added with Save and the kit renamed in the library. It holds a pocket folder, the Digital Duet and Digital Trio US quotes, the Digital Duet SLT patient brochure and the Duet-Trio practice brochure (letter print), 1 of each, shrink-wrapped. Read back; the source kit is unchanged. Not published, because it holds quotes."
+
+Good: "OptiPLUS Closing Folder in `OptiLIGHT & OptiPLUS`: built with Save As New from the OptiLIGHT & OptiPLUS closing folder, which is unchanged. It holds a pocket folder, both current OptiPLUS US quotes (OptiPlus, and OptiPlus & AES Upgrade), the OptiPLUS patient flyer and the OptiLIGHT And OptiPLUS letter practice brochure, 1 of each, shrink-wrapped. Cataloged and added to both Print Planner sheets, kit row highlighted and every item linked; quantities left for the person."
 
 Good: "OptiLIGHT Patient Brochure US PB-00032060 Rev C built as a Trifold Brochure from the specs sheet (letter fold, ship folded, bleed). B2C, so it's published to both marketplaces under OptiLIGHT. Both products are Active and open Rev C. Customer Marketplace link added to the catalog."
 
@@ -131,6 +187,10 @@ Open items:
 - Where the LUM-D and MIM-D finishing codes go on today's Build A Document screen hasn't been confirmed; Special Instructions is the assumption. The Data Sheet or Flyer screen has no such field.
 - The sheet had a Raffle Certificate row on 2026-11-09 that was gone by 2026-12-02. Confirm whether it should come back.
 - Trifold Brochure (double-sided) was inferred from its impression count when the sheet was set up. Confirm it. One Sheet was confirmed 2026-12-08: 1 page single-sided, 2 pages double-sided.
-- Print files were moved into `Print Files` with Move/Copy on 2026-12-08; uploading straight into that folder and building from there hasn't been run yet. Whether quote print files also go there is unconfirmed.
+- Uploading straight into `Print Files` (select the folder, then **Upload**) and building from there was run on 2026-12-11 with two quotes; their print files stay in `Print Files` like every other piece.
+- On 2026-12-11 the `Quotes` folder had only a `Canada` subfolder. Where US quotes are built today is unconfirmed; check before creating `Quotes/US`.
+- The Quote row in the specs sheet says 7 impressions; current quote PDFs are 8 pages (8 impressions on 4 sheets). Confirm and correct the sheet.
 - The Publisher's Guide screens are older than the current Mimeo site and may have moved.
+- Closing folder kits: the contents and steps come from the five Vision closing folders read on 2026-12-17, and the UltraPulse Alpha and Digital Duet & Trio kits Kaelyn Gray asked to be built that day. The Duet kit was first built with the Digital Duet quote only; Kaelyn Gray then asked for the Digital Trio quote to be added and the kit renamed. Starting a kit from scratch (the builder's **Create a Kit**) hasn't been tried. Aesthetics closing folders haven't been checked.
 - Run end to end once on the Employee Marketplace only. The Customer Marketplace publish, bound documents and Aesthetics are untested.
+- 2026-12-15: a B2C trifold (Digital Duet SLT Patient Brochure, PB-00076030 Rev B) was built and published to both marketplaces. Adding the missing Customer Marketplace category followed Kaelyn Gray's OK for that piece. The Customer Marketplace's settings screen and storefront behaved like the Employee one, again with no stable product link. Folding the earlier "Employee Marketplace only" and "Trifold inferred" notes into the status line is left to the open Canada-quotes branch, which edits those lines.
