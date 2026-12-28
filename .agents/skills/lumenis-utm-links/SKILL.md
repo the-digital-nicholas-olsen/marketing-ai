@@ -45,11 +45,11 @@ Accelerate links (destination: the promo landing page, or the agenda page for pr
 |---|---|---|---|
 | Flyer, clickable link (PDF) | `flyer` | `referral` | `learn-more` |
 | Flyer, QR code (print) | `flyer` | `qr` | `qr` |
-| Agenda poster QR code | `poster` | `qr` | `agenda-<division>` |
-| Table tent QR code | `table-tent` | `qr` | `agenda-<division>` |
 | Sales email to RSMs | `sales` | `email` | `learn-more` |
 | Modus | `modus` | `referral` | `learn-more` |
 | Social | **Clean link, no UTMs**, as for webinars | | |
+
+Marketing no longer prints agenda posters or table tents for Accelerate shows (since 2026-11-19), so they need no QR links; see [Accelerate print kit](../lumenis-accelerate-print-kit/SKILL.md).
 
 Set the landing page and agenda page slugs before building links, so a later slug change doesn't break printed QR codes.
 
