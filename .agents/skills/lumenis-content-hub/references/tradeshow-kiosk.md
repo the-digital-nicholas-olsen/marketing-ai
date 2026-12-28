@@ -46,7 +46,7 @@ The kiosk holds its own copies of the brochures, so it is one more place to upda
 
 ## Before & After photos
 
-The kiosk menu has a **Before & after photos** bar, and each product with photos has a button for them. Both open a gallery with one tab per product; tapping a pair enlarges it. Added 2026-12-28 at Kaelyn Gray's request. The photos are in the kiosk's `before-after` folder, and `before-after.js` holds each pair's product, caption, credit and source piece.
+The kiosk menu has a **Before & after photos** bar, and each product with photos has a button for them. Both open a gallery with one tab per product; tapping a pair enlarges it. Added 2026-12-28 at Kaelyn Gray's request. The photos are in the kiosk's `before-after` folder, and `before-after.js` holds each pair's product, caption, credit and source piece, plus a blurb for each product.
 
 **Which photos may go on the kiosk**
 
@@ -55,13 +55,33 @@ The kiosk menu has a **Before & after photos** bar, and each product with photos
 - Copy the credit and the after label (treatment count or time) as printed. Don't add a result claim.
 - Every pair shows with "Results shown are from actual patients. Individual results will vary."
 - Leave out a case when two pieces disagree about it (treatment count or device), and tell the owners of both pieces.
-- **OptiLIGHT photos show the optional aesthetic upgrade, not dry eye treatment.** Keep them apart from dry eye wording, as the [OptiLIGHT regulatory page](../../../../assets/regulatory/optilight.md) requires. The note above the photos says what they show and carries the warnings printed on PB-00054840 Rev A. Keep that note.
+- **OptiLIGHT photos show the optional aesthetic upgrade, not dry eye treatment.** Keep them apart from dry eye wording, as the [OptiLIGHT regulatory page](../../../../assets/regulatory/optilight.md) requires. The blurb above the photos says so. Keep that sentence.
+
+- Don't use a piece with no Control ID, a slide deck or a design source file. Those photos may be uncleared, and some show uncovered eyes.
+- Before adding a pair, check that the same patient isn't already on the kiosk from another piece.
+
+**The blurb above each product's photos**
+
+Every product with photos has a blurb in the `notes` list in `before-after.js`. It has two parts:
+
+- `about`: one or two short sentences on what the device does, using only wording the product's page in [assets/regulatory](../../../../assets/regulatory/README.md) supports. Regulatory reviews new or changed wording.
+- `warnings`: the warnings or risk information copied from a current printed piece, not shortened. Add "Rx only" only when the piece or the user manual supports it.
+
+| Product | Warnings copied from |
+|---|---|
+| OptiLIGHT (aesthetic upgrade) | PB-00054840 Rev A |
+| OptiLIFT | PB-00086630 Rev A |
+| OptiPLUS | PB-00077490 Rev B |
+| UltraPulse Alpha | PB-00054900 Rev A |
+| triLIFT 2.0 | PB-00093456 Rev A |
+
+When one of these pieces is revised, check the kiosk's warnings against the new revision.
 
 **Add or replace a pair**
 
 1. Render the PDF page as a picture (for example with `pdftoppm`) and crop the photos from it. Don't pull images out with a tool such as `pdfimages`: eye bars are often drawn on top of the photo, so the extracted image can show the patient's eyes.
 2. Save the crops in `before-after` as `<name>-before.jpg` and `<name>-after.jpg`.
-3. Copy a line in `before-after.js` and change the product `id`, file name, caption, credit and source. A product with no lines has no tab.
+3. Copy a line in `before-after.js` and change the product `id`, file name, caption, credit and source. A product with no lines has no tab. A product's first pair also needs a blurb.
 4. Open the kiosk in Edge or Chrome and check the tab, the enlarged pair and the credit against the printed piece.
 
 If the source piece isn't available or its last page can't be checked, don't add the photos. When a source piece is revised or archived, search `before-after.js` for its Control ID and update or remove those pairs in the same pass as the brochure swap.
@@ -151,6 +171,8 @@ Also: [brochure-tap tracking](#optional-track-brochure-taps-not-built) above, an
 ## Open items
 
 - 2026-12-28: the Before & After section was tested in a browser on the editor's computer in landscape and portrait, not on a kiosk touch screen. Patient consent records for the photos were not reviewed.
+- 2026-12-28: regulatory hasn't reviewed the five product blurbs. "Rx only" on OptiLIFT and triLIFT comes from their user manuals, not from the pieces their warnings were copied from.
+- 2026-12-28: a few photos are printed without an eye bar (three UltraPulse cases with closed eyes in PB-00054900 Rev A, and the OptiPLUS case in PB-00077490 Rev B). Confirm they are cleared for a public screen.
 - 2026-12-28: two brochure conflicts need the product owners. One case is printed as "After 3 treatments" in PB-00093457 Rev A and "After 5 sessions" in PB-00093456 Rev A, so it is off the kiosk. Another is printed as a triLIFT result in PB-00093457 Rev A and an OptiLIFT result in PB-00088980 Rev B; the kiosk shows it under OptiLIFT only.
 - 2026-12-28: Digital Duet & Trio has no before and after photos on the kiosk.
 - 2026-12-16: the OptiLIGHT brochures on the kiosk are now OptiLIGHT only. The patient brochure is PB-00032060 Rev C (web) and the practice brochure is PB-00029930BE Rev C (A4 digital). The combined OptiLIGHT-OptiPLUS practice brochure (PB-00070000 Rev A) stays as OptiPLUS's practice brochure. The kiosk now holds 12 brochure files. The same day, both new PDFs were uploaded to HubSpot and checked against the kiosk copies, the page's `BROCHURES` list was changed to them, and the page was published. On the live page, OptiLIGHT's practice and patient buttons give the new files and OptiPLUS's practice button still gives the combined brochure.
