@@ -11,6 +11,8 @@ Status: draft procedure, written 2026-10-27 from the Vision webinar playbook ses
 
 Every campaign type has a template sheet in Smartsheet. Each row is one step, written as the finished state ("The flyer has been approved by the KOL"), with an owner, an AI mode, the agent that runs it and a **Timing** relative to the event day T. This skill copies those rows into the live sprint plan and gives each one a real due date, so the daily brief and the team can work from it.
 
+The copy doesn't stay linked to the template. A later change to one campaign's copy stays on that copy. When a template is later changed, or a copy shows the template itself is wrong, follow [check the templates and the live plan together](../../../divisions/vision/smartsheet/README.md#sprint-plan-check-the-templates-and-the-live-plan-together).
+
 ## Inputs
 
 - **Campaign type** and its template sheet (for example *TEMPLATE - Webinar* in the team's Campaign Templates folder). Find it by name with Smartsheet search; if two match, ask which one. Trade shows have one template per tier: *TEMPLATE - Tradeshow (Tier 1)* for a large show, *(Tier 2)* for a small show and *(Tier 3)* for a tabletop show. Use the tier the show is listed under on the event schedule (see the [trade show planner](../../../divisions/vision/smartsheet/trade-show-planner.md)); if the tier isn't known, stop and ask rather than guess, because the tiers have different steps.
