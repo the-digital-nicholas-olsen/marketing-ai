@@ -8,7 +8,7 @@ Read the supplied file or existing intake row. Reuse known choices and ask only 
 
 - Source file/link, division, product, audience, language and market.
 - Control ID and revision from the document itself, and what it replaces, if anything.
-- Optional destinations: Modus, PartnerZone and Mimeo. Ask in one question when they are unspecified. A destination may require only finding and linking an existing copy; do not equate selection with permission to publish an unapproved file.
+- Optional destinations: Modus, PartnerZone and Mimeo. Modus takes the digital PDF, not the print-ready version; the one exception is a piece with no digital version, where the print-ready PDF may go to Modus if the person asking explicitly approves it (record that in `Needs Review`). Mimeo takes the print-ready PDF only. Ask in one question when they are unspecified. A destination may require only finding and linking an existing copy; do not equate selection with permission to publish an unapproved file.
 
 OneDrive and the content library are required for every processed piece. Work within the user's existing authorization; do not ask again for a platform choice or action already authorized. Confirm approval evidence needed for the selected audience before publication. Filing or cataloguing does not establish brand, legal or regulatory approval. Drafts belong in `6 Source Files` and must not enter customer-ready views.
 
@@ -63,11 +63,23 @@ Follow [Build and publish in Mimeo](mimeo-publishing.md) for every print piece. 
 4. Publish to the marketplaces by audience: B2C pieces to the Customer and Employee Marketplaces, B2B pieces to the Employee Marketplace only. Quotes are never added to any marketplace. The agent publishes itself; it doesn't ask the person to click Publish ([how](mimeo-publishing.md#4-publish-and-configure-each-product)).
 5. Copy the library and marketplace links and log them.
 
+## Add to Modus
+
+Reps see Modus in the rep app (`web.gomodus.com`), which has no upload. Uploads happen in **Media Manager**, the Modus admin site (`admin.gomodus.com`, which redirects to the Lumenis tenant). It has its own sign-in, separate from the rep app, and needs a Modus admin account. The person signs in; the agent never types the password.
+
+**Which account.** Vision marketing does Modus work under Nicholas Olsen's Modus account, in the rep app and in Media Manager (approved by Kaelyn Gray, 2026-12-15). If the built-in browser is already signed in to Modus as Nicholas, use that session; don't stop because the account isn't the requester's own. If it isn't signed in, the person signs in.
+
+1. Search the rep app and the Media Manager **Library** for the piece first, so you don't add a duplicate.
+2. In Media Manager, choose **Library → Add assets**. Browser automation can't use the file picker and must not push file bytes into the page, so the person clicks **Click to choose files** and picks the file. Then choose **Upload**, wait for the thumbnail, and **Save**.
+3. Open the new asset from the Library. Set **Title** to the rep-facing name (for example `triLIFT for Eye Care - Practice Brochure`). The file name can stay as uploaded.
+4. Under **Categories**, switch the group to **Vision** (it opens on Aesthetics), search for the product and tick the category reps browse, for example Dry Eye Portfolio › triLift › triLIFT 2.0 › Essential Sales Tools. Save the categories, then **Save** the asset.
+5. Check it in the rep app: the category lists the new title and the viewer shows the right pages. Record the rep-app media link (`https://web.gomodus.com/#media/<id>/<category path>`) on the Catalog row and as a Modus placement.
+
 ## Verify selected platform copies
 
 For **PartnerZone and Modus**, use the connected tool or supported browser session and the user's existing login. If authentication is needed, let the user sign in. If the client has no browser/platform capability, record that specific blocker; a login in an inaccessible browser is not a completed check.
 
-Search by control ID, then title/product. Open candidates and inspect the actual document's revision, language, market and content. Listing names can be stale. Capture the exact file/detail link that resolves to the verified asset, not a search result or generic portal home. Confirm suitability for the intended audience; an employee account's visibility does not establish customer permissions.
+Search by control ID, then title/product. Open candidates and inspect the actual document's revision, language, market and content. Listing names can be stale. Capture the exact file/detail link that resolves to the verified asset, not a search result or generic portal home. Confirm suitability for the intended audience; an employee account's visibility does not establish customer permissions. In Modus, upload and keep the digital version; if a print-ready copy is found there without a recorded no-digital exception, record it in `Needs Review` for removal rather than linking it.
 
 - **Exact current copy exists:** reuse its link and record the platform placement.
 - **Only an older revision exists:** record it as an older placement with its own revision. Do not put its link on the new-revision row as if it delivers the new file.
