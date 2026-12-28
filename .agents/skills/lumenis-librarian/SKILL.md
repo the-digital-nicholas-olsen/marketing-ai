@@ -1,6 +1,6 @@
 ---
 name: lumenis-librarian
-description: File raw team material (meeting transcripts, notes, documents) from a shared Inbox into clean markdown context notes beside the matching project, update people, taste and decision records, and add action items or notes to Smartsheet. Use when asked to run the librarian, file the inbox, or process a transcript into team context.
+description: File raw team material (meeting transcripts, notes, documents) from a shared Inbox into clean markdown context notes beside the matching project, update people, taste and decision records, and add action items or notes to Smartsheet. Use when asked to run the librarian, file the inbox, process a transcript into team context, or note or add context for a project.
 ---
 # Librarian
 
@@ -17,6 +17,10 @@ later. It keeps three kinds of information in their own places:
 | Reusable methods and rules for any future campaign | This repository, by pull request only |
 
 Project details never go into this repository. It's public.
+
+## Quick context notes (no Inbox file)
+
+When someone asks in chat to note, add or save context for a project (an attendee, a decision, an update), write a dated note `_Context/YYYY-MM-DD-<slug>.md` in that project's folder in the shared work folder, and add a link line for it under `## Context notes` in that folder's `_Context/README.md`. Choose the folder as in step 3 (Choose the home) below. Don't edit earlier notes; if the new fact updates one, link it from the new note. Never put project context in a local CLAUDE.md, a desktop folder or AI memory instead (added 2026-12-28 after a note landed in a desktop folder's CLAUDE.md).
 
 ## Prerequisites
 
