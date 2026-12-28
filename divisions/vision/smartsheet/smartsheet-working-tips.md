@@ -31,6 +31,17 @@ Mistake: picking the darker purple (index 24, `#D190DA`) for OptiLIFT. It doesn'
 
 **`Who's Involved` holds the presenter's or team's name, never `Notes`.** If the column is a contact list, the API rejects plain text and name-only contacts (it needs an email for each), so make the column a text column (`TEXT_NUMBER`) rather than falling back to Notes. New Agenda sheets should start with it as text. Accelerate agendas use a different layout without this column.
 
+## Links, row inserts and formats in the browser grid
+
+Use these when the connector isn't available and rows have to be added to a sheet in classic Grid view, for example a closing folder block in the Print Planner or new rows in the content library sheets. Observed 2026-12-17 on the Print Planner and the content library Catalog, Placements and Mimeo Library sheets.
+
+- **Fill a row with Tab.** Click the row's first cell, press **F2**, type the value and press **Tab** to commit and move one column right. Repeat for each column, pressing Tab alone to skip a column you leave blank. A short pause between cells keeps every value; typing without F2 enters nothing. Count the Tab presses from the column order, and check the row with a reload afterwards.
+- **Insert several rows at once.** Click the first row number, Shift-click the last, right-click the selection and choose **Insert N Rows Above** (or Below). The new rows take the indent of the row they're inserted next to. For one row, right-click its row number and choose **Insert Below**.
+- **Add a link.** Select a cell that already holds the display text, press **Ctrl+K**, type the URL and press **Enter**. If the cell then shows the URL instead of the text, press Ctrl+K again, select all of the display text field, type the text and click **OK**.
+- **Copy a row's highlight.** Select the source cells as a range (click the first cell, Shift-click the last; a whole-row selection doesn't work), click the format painter in the toolbar once, then click the first cell of the target row. Do one row at a time and check a screenshot before the next; batching these clicks or double-clicking the painter didn't apply the format. Scroll right first if the last column is off screen, or it's missed.
+- **Get back to the first column.** After filling a wide row the grid stays scrolled right. Reload the sheet with `&rowId=<masked row ID>` on its URL to return to the left edge at that row.
+
+Save the sheet when done, then reload and read the new rows back, links and formats included.
 ## Things the connector can't do
 
 | Task | Do it in the browser |
