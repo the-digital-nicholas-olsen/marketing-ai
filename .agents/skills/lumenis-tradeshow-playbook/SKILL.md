@@ -14,7 +14,7 @@ The steps, owners, timing and agent for each live in the show's tier template in
 
 ## Tiers
 
-Each tier has its own template, and the tier is recorded in R1 Key Info. Sprint plan setup copies the whole template for the show's tier; there are no tier-tagged rows to drop. Step IDs are the same across the three templates, so a step missing from a tier's template doesn't apply to that tier. In Tier 1, rows marked **(if filming)** apply only when the BU plans social filming (K5).
+Each tier has its own template, and the tier is recorded in R1 Key Info. Sprint plan setup copies the whole template for the show's tier; there are no tier-tagged rows to drop. The one exception is [a Tier 1 show without a dinner](#a-tier-1-show-without-a-dinner). Step IDs are the same across the three templates, so a step missing from a tier's template doesn't apply to that tier. In Tier 1, rows marked **(if filming)** apply only when the BU plans social filming (K5).
 
 | | Tier 1: large | Tier 2: small | Tier 3: tabletop |
 |---|---|---|---|
@@ -37,6 +37,18 @@ Each tier has its own template, and the tier is recorded in R1 Key Info. Sprint 
 ## Electrical orders
 
 Whenever Lumenis orders show electricity itself (almost always a Tier 3 tabletop, where there is no booth vendor), order **120 volts / 10 amps for each device** on the table or in the booth. Count every device that will be plugged in, not one service for the whole table. Set by Kaelyn Gray, 2026-12-17.
+
+### A Tier 1 show without a dinner
+
+Most Tier 1 shows have a dinner, but not all. When the event owner says a show won't have one, change only that show's rows in the live plan. The Tier 1 template and other Tier 1 shows keep their dinner steps.
+
+- **Leave out** (at setup) or remove (if already added, once the person confirms the deletion): the whole Offsite Dinner workstream (N1-N12), the dinner Know Before You Go (C15), the dinner check-in (L7), the dinner check-ins shared after the show (P2) and the Sunshine Act attendee log of dinner participants (P6). If someone has already started one of these rows, ask before removing it.
+- **Clear Depends On** entries that point to a removed step: N6 in K3, C1 and C24, N7 in C19, and P2 in P3. Search the show's Depends On cells for any others.
+- **Reword the shared steps** so nobody builds dinner pieces: K3, K5, K7, E7, C1, C7, C8, C12, C19, C20, C24, D1, D2, D4, D5, L4, L5, P3, P4, P11 and the Presentations workstream name. Check Task, Key Info, Done When and AI Instructions.
+- **Lead offer:** as in Tier 2, the flyer, landing page and email lead with "get a demo at the booth" and Meet the Experts.
+- **Thank You page (C8)** serves the dinner registration form. Without a dinner, ask the owner whether another form, such as a speaking session sign-up, still needs it.
+
+Finish by searching the show's rows for "dinner" and for N-numbered steps.
 
 ## Procedure
 
@@ -63,7 +75,7 @@ Whenever Lumenis orders show electricity itself (almost always a Tier 3 tabletop
 
 - **One campaign per show.** Booth, dinner and sessions all roll up into one Salesforce and one HubSpot campaign; only the promotional pieces differ.
 - **One flyer, one landing page.** The flyer can be double-sided to promote two things. No secondary flyers or pages, and no custom pages for individual rep events.
-- **Lead offer.** Tier 1: flyer and email lead with the dinner invitation; "get a demo at the booth" and Meet the Experts are the secondary call to action. Tier 2 has no dinner, so lead with "get a demo at the booth" and Meet the Experts. The booth promotes itself.
+- **Lead offer.** Tier 1: flyer and email lead with the dinner invitation; "get a demo at the booth" and Meet the Experts are the secondary call to action. Tier 2, or [a Tier 1 show without a dinner](#a-tier-1-show-without-a-dinner), has no dinner invitation, so lead with "get a demo at the booth" and Meet the Experts. The booth promotes itself.
 - **Timing.** Flyer and landing page released to sales at T-35; the one promotional email goes out at T-14 (Tier 1: dinner invite plus a reminder to visit the booth); dinner registrants get a Know Before You Go. No thank-you email to attendees; KOLs still get thank-yous (P7, P8).
 - **Distribution.** Each piece goes to the BU, to the Modus owner and to the Sales & Marketing Hub on SharePoint as soon as it's ready ([lumenis-content-hub](../lumenis-content-hub/SKILL.md)).
 - **Rep requests** for one-off event assets go through the SharePoint request form for prioritization, not straight to the content lead.
