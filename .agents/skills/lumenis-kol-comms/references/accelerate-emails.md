@@ -9,6 +9,7 @@ Step IDs match the Vision *TEMPLATE - Accelerate* sheet. Brackets are filled fro
 
 Recurring brackets:
 
+- **[city] / [dates] / [venue] / [city, state]:** the show's Key Info in the sprint plan, or, when that is blank or says TBD, the show's row in the `<year> Event Schedule` (VENUE, CITY, WHEN). See the skill's Inputs. Never send an invitation without the venue when the schedule has it.
 - **[honorarium]:** the KOL's amount in the show record (K2 Key Info). The usual Accelerate honorarium is $3,500, and some KOLs have agreed a higher amount; always use the record. No amount blocks the invite.
 - **[T&E]:** the travel and expense allowance in the record. The usual amount is $1,500 and it is the same for every KOL.
 - **[arrival] / [departure]:** the times the KOL must be at, and may leave, the **hotel**: usually 7:00 PM on the Friday and any time after 7:00 PM Saturday. Always say these are hotel times, not flight times. KOLs present nothing on Sunday unless the record says so.
