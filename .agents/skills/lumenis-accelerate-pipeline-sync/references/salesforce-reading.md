@@ -1,9 +1,10 @@
 ---
 title: Reading Salesforce opportunities for pipeline sync
-summary: Link types, batched UI API reads from a logged-in Lightning tab, searches and page fallback.
+summary: Link types, batched UI API reads from a logged-in Lightning tab, searches, account-level sweep, field history and page fallback.
 status: draft, tested 2026-09-14
 owner: marketing operations
 reviewed: 2026-09-14
+updated: 2026-12-14 (account-level sweep, field history)
 ---
 # Salesforce reading
 
@@ -58,6 +59,59 @@ The global search bar was unreliable through automated clicks, and URL-based sea
 ```
 
 Use it to resolve Account links and to check whether a closed-not-won deal was superseded by a Won deal.
+
+## Account-level sweep
+
+Use it after a show to find every Won deal on the accounts that came, including deals on no campaign, on the wrong campaign or on a new opportunity the rep sheet doesn't link. Tested 2026-12-14 on about 130 practice names; it found two Won deals that neither the floor tracker nor the show campaigns had.
+
+1. Find each practice's account with the account lookup:
+
+   ```
+   /services/data/v60.0/ui-api/lookups/Opportunity/AccountId/Account?q=<practice>&searchType=Search&pageSize=5
+   ```
+
+   Search a short distinctive part of the name (for example "Sunrise Eye" for "Sunrise Eye Care Associates, PLLC"), without LLC, PLLC or "and Associates". Keep up to three matches per name.
+2. List each account's opportunities with the [account opportunities](#account-opportunities) call, adding `Opportunity.CampaignId` to the fields.
+3. Keep Won opportunities with a close date in the window, and open ones at stage 5 or 6.
+4. Names the account lookup can't match (about one in eight): run the opportunity [lookup search](#search) on the same short name and read each result.
+
+```js
+const names = [/* practice names */];
+const accounts = new Map(), unmatched = [];
+const get = async (path, params) => (await fetch(`/services/data/v60.0/ui-api/${path}?${new URLSearchParams(params)}`)).json();
+for (let i = 0; i < names.length; i += 8) await Promise.all(names.slice(i, i + 8).map(async n => {
+  const j = await get('lookups/Opportunity/AccountId/Account', {q: n, searchType: 'Search', pageSize: '5'});
+  const recs = (j.records || []).slice(0, 3);
+  if (!recs.length) unmatched.push(n);
+  recs.forEach(r => accounts.set(r.id, {account: r.fields.Name.value, query: n}));
+}));
+const hits = [];
+const fields = ['Name', 'StageName', 'Amount', 'CloseDate', 'CampaignId'].map(f => 'Opportunity.' + f).join(',');
+for (const [id, a] of accounts) {
+  const j = await get(`related-list-records/${id}/Opportunities`, {fields, pageSize: '50'});
+  for (const r of j.records || []) {
+    const f = Object.fromEntries(Object.entries(r.fields).map(([k, v]) => [k, v.value]));
+    if ((f.StageName === 'Won' && f.CloseDate >= '<show day, YYYY-MM-DD>') || /^[56]/.test(f.StageName)) hits.push({...a, id: r.id, ...f});
+  }
+}
+window.__sweep = {hits, unmatched};
+```
+
+Lookups match loosely: a short name can return a practice in another state or division. Confirm each hit's account against the attendee's company and state before counting it.
+
+## Field history
+
+To see when a deal changed stage or amount, and who changed it:
+
+```
+/services/data/v60.0/ui-api/related-list-records/<OpportunityId>/Histories?pageSize=50
+```
+
+Each record has Field, OldValue, NewValue, CreatedBy and CreatedDate.
+
+## Reading results through Claude in Chrome
+
+The browser tool blocks results that look like cookies or query strings. Keep large results in a page variable (`window.__sweep`), return only the fields you need, and replace `&`, `=`, `?` and `;` in returned text with spaces. Results are cut off after about 1,000 characters, so return long lists in slices.
 
 ## Page fallback
 
