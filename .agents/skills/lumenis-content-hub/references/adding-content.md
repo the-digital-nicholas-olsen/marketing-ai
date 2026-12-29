@@ -97,7 +97,7 @@ The final searchable sheet is **Vision Content Library**. It replaced Content As
 
    | Column | What goes in it |
    |---|---|
-   | `Asset Name`, `Product`, `Asset Type`, `Audience` | Classification. `Product` uses the product names in the [folder scheme](hub-structure.md#onedrive-folder-scheme); `Audience` uses the [audience labels](hub-structure.md#audience-labels), with `Patient` for B2C |
+   | `Asset Name`, `Product`, `Asset Type`, `Audience` | Classification. `Product` uses the product names in the [folder scheme](hub-structure.md#onedrive-folder-scheme); `Asset Type` is one of the [17 asset types](hub-structure.md#asset-types); `Audience` uses the [audience labels](hub-structure.md#audience-labels), with `Patient` for B2C |
    | `Category` | The OneDrive folder, for example `5 Sales` |
    | `Control ID`, `Revision`, `Language / Region` | As printed on the piece; leave blank what it doesn't carry |
    | `Digital`, `Digital - A4` | Screen file: Letter or standard size, and A4 |
@@ -108,7 +108,7 @@ The final searchable sheet is **Vision Content Library**. It replaced Content As
    An item that exists only in Mimeo gets no library row (Kaelyn Gray, 2026-12-28). File its PDF in OneDrive first if it belongs in the library. Source files (`6 Source Files`) get no row either (Kaelyn Gray, 2026-12-29).
 3. **Keep every link on that row.** Compare the row with the files and platform copies found, so nothing is left out. Before putting two copies on one row, open both: files with the same control ID and revision can still differ in wording, logo or page count. If they differ in anything but size, give each its own row and say in `Notes` how to tell them apart. If two links belong in the same column, put one per line in that cell. Leave out an exact duplicate. Check for the link before adding it, so a retry doesn't repeat it. Never list Mimeo backend print files (the artwork uploaded to `Print Files`) or Customer Print Portal links.
 4. **Expose verification gaps.** Attempt authorized checks and uploads. A blocked login or unavailable platform tool does not prevent recording a known piece based on clearly attributed submission evidence. Name unverified links and missing destinations in `Notes`. Do not invent a link, mark a known older copy current, or imply publication or approval. If asset identity itself is unresolved, retain Intake as `New` with the specific question instead of creating a guessed asset.
-5. **Update relevant views.** Update Post-Sale Hub items only when the content is suitable for that audience and its approval is established. Exclude drafts/internal-only content. Do not add every B2B sales piece to a post-sale customer list by default.
+5. **Update relevant views.** Update Post-Sale Hub items only when the content is suitable for that audience and its approval is established. Exclude drafts/internal-only content. Do not add every B2B sales piece to a post-sale customer list by default. Hub links [open the whole folder](hub-structure.md#post-sale-hub-links), so check what else is in it. When a piece is renamed, moved, archived or removed, [update its hub row too](#update-the-post-sale-hub-row).
 6. **Read back the final result.** Confirm exactly one row for the asset, with each link saved in the right column. A successful write response or matching link label alone is not enough. Preserve contributor names and submission dates.
 7. **Log it in Intake (required).** Every new piece and every new revision is logged in the Content Intake sheet in the same run, even when the person supplied the files directly and no Intake row existed (Kaelyn Gray, 2026-12-28). Use one row per asset, with its digital, print, Letter, A4 and platform links in that row's columns; a size or format never gets its own row. Reuse the asset's existing row if there is one. Intake is a log, not a gate or a second person's queue: a missing row doesn't hold up the library row, but the task isn't finished until it is there. Once the Vision Content Library row is saved and read back, set the Intake row to `Catalogued` and record the library asset name in `Notes`. Save the sheet, reload it and read the row back. `Catalogued` means the asset is searchable in the library; it does not certify all platform checks or authorize use. Keep pending checks visible in `Notes` on both rows. Use `New` when the library row itself is still missing and `Rejected` only for an actual rejection decision with a reason.
 8. **Preserve maintenance continuity.** Synchronize a maintained inventory/mirror in the same run where available and record the live row mapping. An unavailable offline inventory must not strand the item in Intake or block a permitted final-sheet write. Record any mirror synchronization still needed. Before any later export/import, reconcile the current live Vision Content Library and Vision Content Archive, including every link column and `Notes`. Never overwrite newer live records with a historical crawl or bulk-replace sheets for one item.
@@ -140,7 +140,7 @@ Source: the Vision Mimeo account, 2026-12-16. All current kits and bundles were 
 
 ## Retire an old version
 
-A verified new revision may supersede an older edition; a format or language difference alone does not. Move the older revision's row from the Vision Content Library to the Vision Content Archive, with `Archive Reason` set to `Superseded (Rev <X> on file)`: add it to the archive with all its links, read it back, then remove it from the library. Preserve old files. If the old revision is on the trade show brochure kiosk, swap it there too: [trade show brochure kiosk](tradeshow-kiosk.md).
+A verified new revision may supersede an older edition; a format or language difference alone does not. Move the older revision's row from the Vision Content Library to the Vision Content Archive, with `Archive Reason` set to `Superseded (Rev <X> on file)`: add it to the archive with all its links, read it back, then remove it from the library. Preserve old files. If the old revision is on the trade show brochure kiosk, swap it there too: [trade show brochure kiosk](tradeshow-kiosk.md). If it is on the Post-Sale Hub, [update that row](#update-the-post-sale-hub-row).
 
 **Always ask about archiving.** When a verified new revision supersedes an older one, ask about retiring the old copies even if the request didn't mention archiving. Ask once, together with any unresolved destination question, naming the old file and revision:
 
@@ -159,11 +159,22 @@ Use this when someone asks to archive a named file that is legacy, outdated or a
 2. **Move it to `7 Archive`.** Move it into the same product's `7 Archive` folder, with its name and contents unchanged. Check first that no file with that name is already there. If one is, stop and ask; never overwrite it. Confirm afterwards that the file is in `7 Archive` and gone from its old folder. OneDrive may lock a file while it syncs: retry the move once, and if it still fails, report it and leave the sheets alone.
 3. **Move the row to the archive sheet.** Find the asset in the Vision Content Library by control ID and asset name. Add it to the **Vision Content Archive** with all its links, `Category` set to `7 Archive`, `Archive Reason` set to `Archive` (or `Retired <YYYY-MM-DD>` when someone asked to retire it), and each moved file's link pointing at its new place in `7 Archive`. Both sheets have the same columns, so the row's other values carry straight over. Start `Notes` with a dated line saying what was moved, from where and to where, and that the new link hasn't been opened in a browser until someone opens it. Read the archive row back, then remove the row from the library.
 4. **If only one file of a current asset is archived,** keep the asset in the library. Remove that file's link from its row and note the move with the date.
-5. **Read back and report.** Confirm the asset is in the archive sheet once and no longer in the library. Report the files moved, the rows moved, and anything left open, such as links not yet opened or rows not found.
+5. **Update the Post-Sale Hub.** If the piece has a hub row, [update or remove it](#update-the-post-sale-hub-row).
+6. **Read back and report.** Confirm the asset is in the archive sheet once and no longer in the library. Report the files moved, the rows moved, and anything left open, such as links not yet opened or rows not found.
 
 **Don't call a file "earlier" without evidence.** A different file size, wording or crop doesn't show which version came first. Say `earlier version` in `Archive Reason` or `Notes` only when a correction, a printed date or revision, or the owner supports it. Otherwise describe the difference and ask. On 2026-12-29 a social post archived as an "earlier version" had to go back in the library because nothing supported the label.
 
 If a file to be archived is also on Mimeo, PartnerZone or Modus, list those copies and ask before retiring them there; moving the OneDrive file doesn't change other platforms.
+
+### Update the Post-Sale Hub row
+
+The Post-Sale Hub is a separate sheet, so changes in the library don't reach it. Whenever a piece is archived, replaced, moved, renamed or removed, search the hub by `File Name`, `Control ID` and `Item` in the same task:
+
+- **Replaced by a new revision:** update `Item`, `Control ID`, `Revision`, `File Name` and, if the folder changed, `Open in OneDrive`.
+- **Moved or renamed:** update `File Name` and `Open in OneDrive`.
+- **Archived or removed with nothing to replace it:** remove the hub row. Name the row to the person first if they didn't mention the hub.
+
+Keep one hub row per item, not one per size or format. Save, reload and read the row back. On 2026-12-29 the hub still listed 33 pieces whose files had been archived, because this step was missing.
 
 ### Duplicate copies in a folder
 

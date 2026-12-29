@@ -44,7 +44,7 @@ All in the **Vision Content Repository Hub** workspace.
 | **Vision Content Archive** | Superseded, old-brand or legacy asset, with `Archive Reason` | Checking what a piece replaced; not for sharing as current |
 | **Post-Sale Hub** | Item suitable to give a customer after a sale (sections: for your patients, to promote your practice, to run the device) | Customer success |
 | **Post-Sale Hub Dashboard** | View | Opening a product's post-sale list |
-| **Post-Sale Hubs by Product** (folder of reports) | Product | One report per product, grouped by section, each row with an `Open in OneDrive` link |
+| **Post-Sale Hubs by Product** (folder of reports) | Product | One report per product, grouped by section, each row with an `Open in OneDrive` link. The link opens the [whole folder](#post-sale-hub-links) |
 | **Content Intake** | Asset submitted or processed, with the same link columns as the library | Required log of every new piece and revision; the same agent writes the library row immediately, then records completion and any remaining checks |
 | **Vision Content Library Reports** (folder of reports) | Filtered view of the library | Browsing current content by use: patient-facing, practice marketing, clinical and operator, clinical training, production assets, operations and forms |
 
@@ -58,7 +58,7 @@ In these guides, "the Catalog", "Catalog row" and "catalog row" mean the asset's
 |---|---|
 | `Asset Name` | Title of the asset, without a size, format or platform suffix |
 | `Product`, `Category` | Where it is filed; `Category` is the OneDrive folder, for example `5 Sales` |
-| `Asset Type`, `Audience` | What it is and who it is for. Use `Patient` for B2C pieces ([audience labels](#audience-labels)) |
+| `Asset Type`, `Audience` | What it is ([asset types](#asset-types)) and who it is for. Use `Patient` for B2C pieces ([audience labels](#audience-labels)) |
 | `Control ID`, `Revision` | Lumenis document control number (for example `PB-00032060`) and revision letter, when known |
 | `Language / Region` | Language or market edition, when it isn't the standard US English piece |
 | `Digital`, `Digital - A4` | Screen files in SharePoint/OneDrive |
@@ -71,6 +71,32 @@ In these guides, "the Catalog", "Catalog row" and "catalog row" mean the asset's
 The library has no rows for source files (`6 Source Files`), items that exist only in Mimeo, or Mimeo kits and bundles ([how kits are recorded](adding-content.md#mimeo-kits-and-bundles)). `More Links` and `OneDrive Folder` were removed on 2026-12-29; don't add them back. Every link goes in the column for its platform and size.
 
 The **Vision Content Archive** has the same 27 columns in the same order, so a row can move straight across. The last one, `Archive Reason`, is blank in the library and filled in the archive: `Archive`, `Superseded (Rev <X> on file)`, or `Retired <YYYY-MM-DD>` for a piece someone asked to retire with no newer version. An asset is on one sheet or the other, never both. If a column is added or renamed, change both sheets and the library reports together.
+
+#### Asset types
+
+Use one of these 17 types in `Asset Type` (Kaelyn Gray, 2026-12-29). Don't add a file format such as `PDF`, an audience such as `Patient Brochure`, or a new type; ask if nothing fits. Older rows in the archive keep their old types.
+
+| Type | Use for |
+|---|---|
+| `Brochure` | Brochures and trifolds, patient or B2B |
+| `One Sheet` | Flyers, one-pagers, ROI sheets, treatment menus and study summaries |
+| `Poster` | Clinic posters |
+| `Roll-Up Banner` | Roll-up and stand-up banners |
+| `Ad / Digital Graphic` | Ads, web and email banners, meeting backgrounds |
+| `Social Post` | Social posts, carousels and their captions |
+| `Video` | Any video, including training and testimonials |
+| `Presentation` | Sales decks, business plans and patient conversation decks |
+| `Training Guide` | Clinical in-services, operator training and set-up instructions |
+| `Quick Reference` | Quick guides, code sheets and other short look-up sheets |
+| `User Manual` | Device and accessory manuals |
+| `Form` | Consent forms, assessments, questionnaires and treatment logs |
+| `Guide / Playbook` | Practice launch kits, implementation guides, playbooks and eBooks |
+| `Clinical Publication` | Studies, white papers and clinical compendiums |
+| `Case Study / Casebook` | Case studies and before-and-after casebooks |
+| `Web Link` | A link to a web page or social account, with no file |
+| `Business Document` | Stationery, templates and other company documents |
+
+The Post-Sale Hub's `Type` column uses the same names for Eye Care pieces that are in the library. Aesthetics rows with no library row still carry older names.
 
 #### Audience labels
 
@@ -85,6 +111,10 @@ Use the labels already in the `Audience` column. `Patient` replaced `Patient-Fac
 | `Clinical / Operator` | Training, protocols, manuals and evidence |
 | `Internal Only` | Lumenis staff only |
 | `Needs Review` | Audience not settled yet |
+
+### Post-Sale Hub links
+
+An `Open in OneDrive` link opens the item's whole folder, so a customer-facing person sees every file in it, listed or not. Keep internal files (staff contact details, internal instructions, drafts) out of the folders the hub links to. Taking an item off the hub doesn't hide its file; the file has to leave the folder too. Before adding a hub row, look through the folder it will open.
 
 ### Equipment sales quotes
 
