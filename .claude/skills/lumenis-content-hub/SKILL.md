@@ -30,7 +30,7 @@ Read [how the hub is organised](references/hub-structure.md) before the first se
 
    A row in the library means the asset is on file, not that it is approved or that every link was checked. Never present a supplied-but-unverified link as checked. Never send a superseded or archived piece without saying so.
 3. **Open it.** `Digital` and `Digital - A4` open the screen versions. `Print - Letter`, `Print - A4` and `Print - Other Size` open the print-ready files. `OneDrive Folder` opens the shared folder, and `More Links` holds extra copies and source files, one link per line. `PartnerZone`, `Modus` and `Mimeo` hold the links on those platforms; the `Modus` link is to the digital copy unless `Notes` records a no-digital exception.
-4. **If the library has no match**, search the Vision Content Archive, then ask Nicholas. For an equipment sales quote, search the **Mimeo Library** sheet and Mimeo itself. Do not guess a file from a similar title.
+4. **If the library has no match**, search the Vision Content Archive, then ask Nicholas. Equipment sales quotes aren't in the hub's sheets: look in Mimeo's `Quotes` folder ([how](references/hub-structure.md#equipment-sales-quotes)). Do not guess a file from a similar title.
 5. **Report** the asset name, product, revision, whether it is current or archived, and the link. If several versions or languages exist, list them and say which is current.
 
 | Question | Where to look |
@@ -38,7 +38,7 @@ Read [how the hub is organised](references/hub-structure.md) before the first se
 | "Do we have X for product Y?" | Vision Content Library, filter Product, search Asset Name |
 | "What can I give a customer after the sale?" | Post-Sale Hub Dashboard, then the product hub report |
 | "Is this the latest version?" | Vision Content Library: Control ID and Revision; then Archive Reason in the Vision Content Archive |
-| "What are the latest OptiLIFT sales quotes in Mimeo?" | Mimeo Library: Kind = Equipment sales quote, Product, sort by Quote Date |
+| "What are the latest OptiLIFT sales quotes in Mimeo?" | Mimeo, not the hub: **My Library** > `Quotes`, find the product, compare the dates in the names ([how](references/hub-structure.md#equipment-sales-quotes)) |
 | "Where are all the copies of this file?" | The asset's row in the Vision Content Library: format, platform and More Links columns |
 | "What can we claim, and what must the copy say?" | Not the hub: [claims](../../../assets/claims-reference/index.md) and [regulatory](../../../assets/regulatory/README.md) |
 
