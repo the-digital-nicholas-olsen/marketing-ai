@@ -46,7 +46,7 @@ All in the **Vision Content Repository Hub** workspace.
 | **Post-Sale Hub Dashboard** | View | Opening a product's post-sale list |
 | **Post-Sale Hubs by Product** (folder of reports) | Product | One report per product, grouped by section, each row with an `Open in OneDrive` link |
 | **Content Intake** | Asset submitted or processed, with the same link columns as the library | Required log of every new piece and revision; the same agent writes the library row immediately, then records completion and any remaining checks |
-| Content Asset Catalog, Source Inventory and Reconciliation, and the "Content Hub" and "Customer Success" reports | Older views | History only; use the sheets above. The Vision Content Library replaced Content Library Catalog and Content Library Placements, which were deleted on 2026-12-28 |
+| Content Asset Catalog, and the "Content Hub" and "Customer Success" reports | Older views | History only; use the sheets above. The Vision Content Library replaced Content Library Catalog and Content Library Placements, which were deleted on 2026-12-28 |
 
 In these guides, "the Catalog", "Catalog row" and "catalog row" mean the asset's row in the **Vision Content Library**.
 
