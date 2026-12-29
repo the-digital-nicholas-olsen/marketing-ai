@@ -90,7 +90,7 @@ For **Mimeo**, distinguish internal artwork/library links from customer purchase
 
 ## Update the library and close intake
 
-The final searchable sheet is **Vision Content Library**. It replaced Content Library Catalog and Content Library Placements, which were deleted on 2026-12-28. Do not recreate them, and do not add or update rows in the historical **Content Asset Catalog**. Superseded and legacy assets go in the separate **Vision Content Archive** sheet.
+The final searchable sheet is **Vision Content Library**. It replaced Content Asset Catalog, Content Library Catalog and Content Library Placements, which were deleted on 2026-12-28. Do not recreate them. Superseded and legacy assets go in the separate **Vision Content Archive** sheet.
 
 1. **Resolve one asset.** Search the Vision Content Library by control ID, language/region and revision, then title where needed. Combine the digital, print, size and platform copies of a piece into one asset. Preserve one plain asset title without size, format or platform suffixes. Do not merge unrelated pieces or different national editions on title alone.
 2. **Write the one library row in this run.** Reuse a matching row, or add one when the asset's identity is established. Read the current columns first, then fill:
@@ -160,8 +160,7 @@ Use this when someone asks to archive a named file that is legacy, outdated or a
 2. **Move it to `7 Archive`.** Move it into the same product's `7 Archive` folder, with its name and contents unchanged. Check first that no file with that name is already there. If one is, stop and ask; never overwrite it. Confirm afterwards that the file is in `7 Archive` and gone from its old folder. OneDrive may lock a file while it syncs: retry the move once, and if it still fails, report it and leave the sheets alone.
 3. **Move the row to the archive sheet.** Find the asset in the Vision Content Library by control ID and asset name. Add it to the **Vision Content Archive** with all its links, `Category` set to `7 Archive`, `Archive Reason` set to `Archive`, and the moved file's link and `OneDrive Folder` pointing at `7 Archive`. Start `Notes` with a dated line saying what was moved, from where and to where, and that the new link hasn't been opened in a browser until someone opens it. Read the archive row back, then remove the row from the library.
 4. **If only one file of a current asset is archived,** keep the asset in the library. Remove that file's link from its row and note the move with the date.
-5. **Leave history alone.** Don't edit the older **Content Asset Catalog** sheet.
-6. **Read back and report.** Confirm the asset is in the archive sheet once and no longer in the library. Report the files moved, the rows moved, and anything left open, such as links not yet opened or rows not found.
+5. **Read back and report.** Confirm the asset is in the archive sheet once and no longer in the library. Report the files moved, the rows moved, and anything left open, such as links not yet opened or rows not found.
 
 If a file to be archived is also on Mimeo, PartnerZone or Modus, list those copies and ask before retiring them there; moving the OneDrive file doesn't change other platforms.
 

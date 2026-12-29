@@ -46,7 +46,9 @@ All in the **Vision Content Repository Hub** workspace.
 | **Post-Sale Hub Dashboard** | View | Opening a product's post-sale list |
 | **Post-Sale Hubs by Product** (folder of reports) | Product | One report per product, grouped by section, each row with an `Open in OneDrive` link |
 | **Content Intake** | Asset submitted or processed, with the same link columns as the library | Required log of every new piece and revision; the same agent writes the library row immediately, then records completion and any remaining checks |
-| Content Asset Catalog, and the "Content Hub" and "Customer Success" reports | Older views | History only; use the sheets above. The Vision Content Library replaced Content Library Catalog and Content Library Placements, which were deleted on 2026-12-28 |
+| **Vision Content Library Reports** (folder of reports) | Filtered view of the library | Browsing current content by use: patient-facing, practice marketing, clinical and operator, clinical training, production assets, operations and forms |
+
+The Vision Content Library replaced Content Asset Catalog, Content Library Catalog and Content Library Placements. The library reports replaced the older "Content Hub" and "Customer Success" reports. All of these were deleted on 2026-12-28; do not look for them or recreate them.
 
 In these guides, "the Catalog", "Catalog row" and "catalog row" mean the asset's row in the **Vision Content Library**.
 
