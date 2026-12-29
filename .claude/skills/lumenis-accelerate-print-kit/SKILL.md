@@ -19,9 +19,11 @@ Out of scope since 2026-11-19: the marketing team no longer handles agenda poste
 
 Raffle tickets and boxes travel with the service team's supplies; reorder only if they run out. The raffle happens in front of the audience and winners must be present.
 
+Vonazon makes the raffle waiver graphic and the Vision and Aesthetics clinical consent forms with the show's QR codes, and the production company prints them (since 2026-12-29). They aren't in this kit or its orders. On show day, whoever holds the onsite marketing logistics role gets the prints from the production company, scans each QR code, gives the consent forms to clinical (L5) and puts the raffle graphic at front desk check-in with the raffle boxes (L6).
+
 The walk-up registration sign uses the same OneTap QR code, link and sign at every show (since 2026-12-02). Don't make a new one per show; on show day just make sure it's displayed at front desk check-in (L7). Rebuild it from the [OneTap registration QR sign template](../../../templates/onetap-registration-qr-sign.md) only if the standing link changes.
 
-Every QR sign (consent, OneTap) is saved [phone-ready](../../../templates/phone-ready-sign.md) by its script: one PDF that works on phones and is also the print file. When someone asks for a sign updated with new QR codes, send only that PDF.
+Every QR sign marketing builds itself is saved [phone-ready](../../../templates/phone-ready-sign.md) by its script: one PDF that works on phones and is also the print file. When someone asks for a sign updated with new QR codes, send only that PDF.
 
 The QR masters in the Graphic Templates folder hold no live QR code. Each shows a dashed "PLACE QR CODE HERE" box, and the shared [QR placeholder script](../../../templates/qr-placeholder-masters.md) fills it. Never send a master to a printer or put it on a table: it has no working code.
 

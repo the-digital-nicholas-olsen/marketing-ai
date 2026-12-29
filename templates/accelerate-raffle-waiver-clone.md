@@ -5,7 +5,7 @@ Status: draft procedure, written 2026-11-06 after making the Scottsdale and Miam
 
 Use this to make the raffle waiver form for an upcoming Accelerate by copying the last event's form in Jotform. The waiver wording stays the same. Only the event name, location and state law change, and the attached PDF is turned off.
 
-The result is the form's public link. There's no raffle QR sign to make; the [Accelerate raffle QR sign](accelerate-raffle-qr-sign.md) was retired on 2026-12-29.
+The result is the form's public link. Vonazon makes the raffle waiver graphic from that link and the production company prints it, so marketing doesn't build the [Accelerate raffle QR sign](accelerate-raffle-qr-sign.md) itself (since 2026-12-29).
 
 This is not the procedure for a new or rewritten waiver. If legal or compliance changed the wording, the new form has to be built from the approved document, not copied from an old one.
 
@@ -57,7 +57,7 @@ Turning it off doesn't delete the file. Don't use Jotform's PDF download of an e
    - The old city and state appear nowhere on any page. Look at the page as well as searching its text: a PDF preview is drawn as a picture, so a text search misses it.
    - The form opens straight to the waiver, with no PDF preview.
    - The form opens without a "closed" message.
-6. **Hand over the link.** Once a form passes step 5, give the event owner its public link and save the link in the event's work folder or Key Info. Don't share the link of a form that failed step 5.
+6. **Hand over the link.** Once a form passes step 5, give the event owner its public link and save the link in the event's work folder or Key Info. Don't share the link of a form that failed step 5. Vonazon needs the link to make the raffle waiver graphic; ask the event owner who sends it. On show day, the person setting up the front desk scans the printed graphic to check it opens this event's form (L6).
 
 Don't submit test entries to a live waiver unless the event owner asks. A test entry counts as a submission and has to be deleted.
 
@@ -81,4 +81,4 @@ Mistake: cloning the kiosk version. Mistake: leaving the "Clone of" title, the o
 
 ## Source and review
 
-Source: the Accelerate Scottsdale and Miami waivers, made 2026-11-06 by cloning the non-kiosk Nashville waiver. On 2026-12-29 the Charlotte waiver was made the same way. Its read-back found that the clone still showed a PDF naming an earlier event's city and state; Kaelyn decided the waiver doesn't need a PDF and that raffle signs are no longer made. The PDF was turned off with the properties above and the public page was checked again. Proposed subject reviewer: Kaelyn. GitHub approval isn't legal approval of the waiver, the Official Rules or the governing-law choice.
+Source: the Accelerate Scottsdale and Miami waivers, made 2026-11-06 by cloning the non-kiosk Nashville waiver. On 2026-12-29 the Charlotte waiver was made the same way. Its read-back found that the clone still showed a PDF naming an earlier event's city and state; Kaelyn decided the waiver doesn't need a PDF, and confirmed that Vonazon makes the raffle waiver graphic and the production company prints it. The PDF was turned off with the properties above and the public page was checked again. Proposed subject reviewer: Kaelyn. GitHub approval isn't legal approval of the waiver, the Official Rules or the governing-law choice.
