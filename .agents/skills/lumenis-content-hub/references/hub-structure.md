@@ -70,7 +70,7 @@ In these guides, "the Catalog", "Catalog row" and "catalog row" mean the asset's
 
 The library has no rows for items that exist only in Mimeo, or for Mimeo kits and bundles ([how kits are recorded](adding-content.md#mimeo-kits-and-bundles)).
 
-The **Vision Content Archive** has the same columns plus `Print - Other Size` and `Archive Reason`: `Archive`, or `Superseded (Rev <X> on file)`.
+The **Vision Content Archive** has the same columns plus `Archive Reason`: `Archive`, or `Superseded (Rev <X> on file)`.
 
 ### Equipment sales quotes
 
