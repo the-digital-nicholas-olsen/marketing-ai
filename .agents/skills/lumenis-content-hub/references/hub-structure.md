@@ -70,7 +70,7 @@ The **Vision Content Archive** has the same columns plus `Archive Reason`: `Arch
 
 ### Equipment sales quotes
 
-Quotes live only in Mimeo and have no row in any hub sheet. The **Mimeo Library** sheet that used to list them was emptied on 2026-12-28; don't add rows to it.
+Quotes live only in Mimeo and have no row in any hub sheet. The **Mimeo Library** sheet that used to list them was deleted on 2026-12-28; don't recreate it.
 
 1. In Mimeo **My Library**, open `Quotes` for US quotes (check for a `US` subfolder too) or `Quotes/Canada` for Canada quotes.
 2. Find the product and configuration in the item names. Each name carries the quote date and deal number: `<Product and configuration> <M.D.YY> (<deal number>)`.
