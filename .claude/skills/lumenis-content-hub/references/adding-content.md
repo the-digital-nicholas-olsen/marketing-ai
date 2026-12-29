@@ -97,18 +97,16 @@ The final searchable sheet is **Vision Content Library**. It replaced Content As
 
    | Column | What goes in it |
    |---|---|
-   | `Asset Name`, `Product`, `Asset Type`, `Audience` | Classification. `Product` uses the product names in the [folder scheme](hub-structure.md#onedrive-folder-scheme) |
+   | `Asset Name`, `Product`, `Asset Type`, `Audience` | Classification. `Product` uses the product names in the [folder scheme](hub-structure.md#onedrive-folder-scheme); `Audience` uses the [audience labels](hub-structure.md#audience-labels), with `Patient` for B2C |
    | `Category` | The OneDrive folder, for example `5 Sales` |
    | `Control ID`, `Revision`, `Language / Region` | As printed on the piece; leave blank what it doesn't carry |
    | `Digital`, `Digital - A4` | Screen file: Letter or standard size, and A4 |
-   | `Print - Letter`, `Print - A4` | Print-ready file by size. Posters, roll-ups, A5 and unspecified sizes go in `Print - Letter` |
-   | `More Links` | Extra copies and source files for the same asset, one link per line |
-   | `OneDrive Folder` | Link to the folder that holds the files |
-   | `PartnerZone`, `Modus`, `Mimeo` | The main verified link on each platform. For Mimeo, the built library document |
+   | `Print - Letter`, `Print - A4`, `Print - 11x17`, `Print - 24x36` | Print-ready file by size. If no column fits the size, use `Print - Letter` and give the size in `Notes` |
+   | `PartnerZone`, `Modus`, `Mimeo` | The verified link on each platform. PartnerZone and Mimeo have extra columns for the other sizes ([list](hub-structure.md#vision-content-library-columns)). For Mimeo, link the built library document |
    | `Notes` | Open checks, exceptions, attribution and the [Mimeo kits](#mimeo-kits-and-bundles) that hold the asset |
 
-   An item that exists only in Mimeo gets no library row (Kaelyn Gray, 2026-12-28). File its PDF in OneDrive first if it belongs in the library.
-3. **Keep every link on that row.** Compare the row with the files and platform copies found, so nothing is left out; a second copy goes in `More Links`. Check for the link before adding it, so a retry doesn't repeat it. Never list Mimeo backend print files (the artwork uploaded to `Print Files`) or Customer Print Portal links.
+   An item that exists only in Mimeo gets no library row (Kaelyn Gray, 2026-12-28). File its PDF in OneDrive first if it belongs in the library. Source files (`6 Source Files`) get no row either (Kaelyn Gray, 2026-12-29).
+3. **Keep every link on that row.** Compare the row with the files and platform copies found, so nothing is left out. Before putting two copies on one row, open both: files with the same control ID and revision can still differ in wording, logo or page count. If they differ in anything but size, give each its own row and say in `Notes` how to tell them apart. If two links belong in the same column, put one per line in that cell. Leave out an exact duplicate. Check for the link before adding it, so a retry doesn't repeat it. Never list Mimeo backend print files (the artwork uploaded to `Print Files`) or Customer Print Portal links.
 4. **Expose verification gaps.** Attempt authorized checks and uploads. A blocked login or unavailable platform tool does not prevent recording a known piece based on clearly attributed submission evidence. Name unverified links and missing destinations in `Notes`. Do not invent a link, mark a known older copy current, or imply publication or approval. If asset identity itself is unresolved, retain Intake as `New` with the specific question instead of creating a guessed asset.
 5. **Update relevant views.** Update Post-Sale Hub items only when the content is suitable for that audience and its approval is established. Exclude drafts/internal-only content. Do not add every B2B sales piece to a post-sale customer list by default.
 6. **Read back the final result.** Confirm exactly one row for the asset, with each link saved in the right column. A successful write response or matching link label alone is not enough. Preserve contributor names and submission dates.
@@ -155,15 +153,21 @@ Move, rename or retire shared OneDrive/Mimeo/portal items only within this answe
 
 ## Archive a file with no newer version
 
-Use this when someone asks to archive a named file that is legacy, outdated or an old draft, and no new revision replaces it. Archiving changes where a file lives and which sheet lists it. It does not delete anything or approve anything.
+Use this when someone asks to archive a named file that is legacy, outdated or an old draft, and no new revision replaces it. A piece made for one event (for example a flyer with a show date) is archived the same way once the event is over, without a separate request (Kaelyn Gray, 2026-12-29). Archiving changes where a file lives and which sheet lists it. It does not delete anything or approve anything.
 
 1. **Find the file.** Locate it by its exact name in the synced `<Division>/<Product>/<Folder>` folders of the library. If more than one file matches, or none does, stop and ask. Don't archive a file on a similar name.
 2. **Move it to `7 Archive`.** Move it into the same product's `7 Archive` folder, with its name and contents unchanged. Check first that no file with that name is already there. If one is, stop and ask; never overwrite it. Confirm afterwards that the file is in `7 Archive` and gone from its old folder. OneDrive may lock a file while it syncs: retry the move once, and if it still fails, report it and leave the sheets alone.
-3. **Move the row to the archive sheet.** Find the asset in the Vision Content Library by control ID and asset name. Add it to the **Vision Content Archive** with all its links, `Category` set to `7 Archive`, `Archive Reason` set to `Archive`, and the moved file's link and `OneDrive Folder` pointing at `7 Archive`. Start `Notes` with a dated line saying what was moved, from where and to where, and that the new link hasn't been opened in a browser until someone opens it. Read the archive row back, then remove the row from the library.
+3. **Move the row to the archive sheet.** Find the asset in the Vision Content Library by control ID and asset name. Add it to the **Vision Content Archive** with all its links, `Category` set to `7 Archive`, `Archive Reason` set to `Archive` (or `Retired <YYYY-MM-DD>` when someone asked to retire it), and each moved file's link pointing at its new place in `7 Archive`. Both sheets have the same columns, so the row's other values carry straight over. Start `Notes` with a dated line saying what was moved, from where and to where, and that the new link hasn't been opened in a browser until someone opens it. Read the archive row back, then remove the row from the library.
 4. **If only one file of a current asset is archived,** keep the asset in the library. Remove that file's link from its row and note the move with the date.
 5. **Read back and report.** Confirm the asset is in the archive sheet once and no longer in the library. Report the files moved, the rows moved, and anything left open, such as links not yet opened or rows not found.
 
+**Don't call a file "earlier" without evidence.** A different file size, wording or crop doesn't show which version came first. Say `earlier version` in `Archive Reason` or `Notes` only when a correction, a printed date or revision, or the owner supports it. Otherwise describe the difference and ask. On 2026-12-29 a social post archived as an "earlier version" had to go back in the library because nothing supported the label.
+
 If a file to be archived is also on Mimeo, PartnerZone or Modus, list those copies and ask before retiring them there; moving the OneDrive file doesn't change other platforms.
+
+### Duplicate copies in a folder
+
+Files such as `5(1).jpg` or `1 [195bf5db].jpg` are often extra copies. Compare them first: identical checksums mean an exact copy, and for images with different file sizes compare the pixels at full size. Check which file the sheets link to and keep that one, or repoint the link before the other goes. Delete a duplicate only when someone asks for that file to be deleted; otherwise list it for them. A copy of an already archived file moves to `7 Archive` without a row of its own.
 
 ## Swap a revision everywhere it's ordered (Vision)
 

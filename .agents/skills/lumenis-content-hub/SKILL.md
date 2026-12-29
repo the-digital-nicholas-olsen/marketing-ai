@@ -26,10 +26,10 @@ Read [how the hub is organised](references/hub-structure.md) before the first se
    |---|---|
    | Vision Content Library | Read `Revision` and `Notes`, and check for another row with the same `Control ID` and a later revision. |
    | Vision Content Archive, `Superseded (...)` | A newer revision exists. Find and use its row in the library. |
-   | Vision Content Archive, `Archive` | Old brand or legacy material. Do not share it as current; say it is archived. |
+   | Vision Content Archive, `Archive` or `Retired <date>` | Old brand, legacy, past-event or retired material. Do not share it as current; say it is archived. |
 
    A row in the library means the asset is on file, not that it is approved or that every link was checked. Never present a supplied-but-unverified link as checked. Never send a superseded or archived piece without saying so.
-3. **Open it.** `Digital` and `Digital - A4` open the screen versions. `Print - Letter` and `Print - A4` open the print-ready files (`Print - Letter` also holds posters, roll-ups and other sizes). `OneDrive Folder` opens the shared folder, and `More Links` holds extra copies and source files, one link per line. `PartnerZone`, `Modus` and `Mimeo` hold the links on those platforms; the `Modus` link is to the digital copy unless `Notes` records a no-digital exception.
+3. **Open it.** `Digital` and `Digital - A4` open the screen versions. The `Print - …` columns (Letter, A4, 11x17, 24x36) open the print-ready files. `PartnerZone`, `Modus` and `Mimeo` hold the links on those platforms, with separate columns for the other sizes ([all columns](references/hub-structure.md#vision-content-library-columns)); the `Modus` link is to the digital copy unless `Notes` records a no-digital exception.
 4. **If the library has no match**, search the Vision Content Archive, then Mimeo (items that exist only in Mimeo, and kits, have no library row), then ask Nicholas. Equipment sales quotes are in Mimeo's `Quotes` folder ([how](references/hub-structure.md#equipment-sales-quotes)). Do not guess a file from a similar title.
 5. **Report** the asset name, product, revision, whether it is current or archived, and the link. If several versions or languages exist, list them and say which is current.
 
@@ -39,7 +39,7 @@ Read [how the hub is organised](references/hub-structure.md) before the first se
 | "What can I give a customer after the sale?" | Post-Sale Hub Dashboard, then the product hub report |
 | "Is this the latest version?" | Vision Content Library: Control ID and Revision; then Archive Reason in the Vision Content Archive |
 | "What are the latest OptiLIFT sales quotes in Mimeo?" | Mimeo, not the hub: **My Library** > `Quotes`, find the product, compare the dates in the names ([how](references/hub-structure.md#equipment-sales-quotes)) |
-| "Where are all the copies of this file?" | The asset's row in the Vision Content Library: format, platform and More Links columns |
+| "Where are all the copies of this file?" | The asset's row in the Vision Content Library: format, size and platform columns |
 | "What can we claim, and what must the copy say?" | Not the hub: [claims](../../../assets/claims-reference/index.md) and [regulatory](../../../assets/regulatory/README.md) |
 
 ## Process new content or an intake row

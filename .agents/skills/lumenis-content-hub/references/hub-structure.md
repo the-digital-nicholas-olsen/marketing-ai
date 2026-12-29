@@ -58,19 +58,33 @@ In these guides, "the Catalog", "Catalog row" and "catalog row" mean the asset's
 |---|---|
 | `Asset Name` | Title of the asset, without a size, format or platform suffix |
 | `Product`, `Category` | Where it is filed; `Category` is the OneDrive folder, for example `5 Sales` |
-| `Asset Type`, `Audience` | What it is and who it is for |
+| `Asset Type`, `Audience` | What it is and who it is for. Use `Patient` for B2C pieces ([audience labels](#audience-labels)) |
 | `Control ID`, `Revision` | Lumenis document control number (for example `PB-00032060`) and revision letter, when known |
 | `Language / Region` | Language or market edition, when it isn't the standard US English piece |
-| `Digital`, `Digital - A4` | Screen files |
-| `Print - Letter`, `Print - A4` | Print-ready files. `Print - Letter` also holds any other size, such as posters and roll-ups |
-| `More Links` | Extra copies and source files, one link per line |
-| `OneDrive Folder` | The folder that holds the files |
-| `PartnerZone`, `Modus`, `Mimeo` | The link on each platform. Customer Print Portal links and Mimeo backend print files are left out |
+| `Digital`, `Digital - A4` | Screen files in SharePoint/OneDrive |
+| `Print - Letter`, `Print - A4`, `Print - 11x17`, `Print - 24x36` | Print-ready files in SharePoint/OneDrive, by size |
+| `PartnerZone`, `PartnerZone - Digital A4`, `PartnerZone - Print Letter`, `PartnerZone - Print A4`, `PartnerZone - Print 11x17`, `PartnerZone - Print 24x36` | The PartnerZone copy, by format and size |
+| `Modus` | The digital copy in Modus |
+| `Mimeo`, `Mimeo - A4`, `Mimeo - 11x17`, `Mimeo - 24x36` | The built document in Mimeo, by size. `Mimeo` holds the main or Letter size. Customer Print Portal links and Mimeo backend print files are left out |
 | `Notes` | Open checks, exceptions and the Mimeo kits that hold the asset |
 
-The library has no rows for items that exist only in Mimeo, or for Mimeo kits and bundles ([how kits are recorded](adding-content.md#mimeo-kits-and-bundles)).
+The library has no rows for source files (`6 Source Files`), items that exist only in Mimeo, or Mimeo kits and bundles ([how kits are recorded](adding-content.md#mimeo-kits-and-bundles)). `More Links` and `OneDrive Folder` were removed on 2026-12-29; don't add them back. Every link goes in the column for its platform and size.
 
-The **Vision Content Archive** has the same columns plus `Archive Reason`: `Archive`, or `Superseded (Rev <X> on file)`.
+The **Vision Content Archive** has the same 27 columns in the same order, so a row can move straight across. The last one, `Archive Reason`, is blank in the library and filled in the archive: `Archive`, `Superseded (Rev <X> on file)`, or `Retired <YYYY-MM-DD>` for a piece someone asked to retire with no newer version. An asset is on one sheet or the other, never both. If a column is added or renamed, change both sheets and the library reports together.
+
+#### Audience labels
+
+Use the labels already in the `Audience` column. `Patient` replaced `Patient-Facing` in the library on 2026-12-29 (Kaelyn Gray); older rows in the archive still say `Patient-Facing`.
+
+| Label | Use for |
+|---|---|
+| `Patient` | B2C: brochures, posters, waiting-room and testimonial videos, and other pieces meant for patients |
+| `Clinician / Practice owner (B2B)` | Pieces that sell to a practice |
+| `Practice Marketing` | Material a practice uses to promote itself, such as social posts |
+| `Customer Operations` | Forms and tools a practice runs on, such as consent forms, assessments and treatment logs, even when a patient fills them in |
+| `Clinical / Operator` | Training, protocols, manuals and evidence |
+| `Internal Only` | Lumenis staff only |
+| `Needs Review` | Audience not settled yet |
 
 ### Equipment sales quotes
 
