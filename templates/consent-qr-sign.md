@@ -3,7 +3,7 @@
 Owner: Kaelyn (event logistics).
 Status: draft procedure, written 2026-10-30 for Vision and extended 2026-12-01 to Aesthetics and the masters replaced on 2026-11-18. Vision TriLIFT and OptiLIGHT masters added 2026-12-09. Review required.
 
-**Accelerates, since 2026-12-29:** Vonazon makes the clinical consent forms with the event's QR codes, and the production company prints them (Kaelyn). Don't build these signs for an Accelerate unless Kaelyn asks. Trade shows are unchanged.
+**Accelerates, since 2026-12-29:** Vonazon makes the clinical consent forms with the event's QR codes, and the production company prints them (Kaelyn). Christian sends Vonazon the QR codes for each show. Don't build these signs for an Accelerate unless Kaelyn asks. Trade shows are unchanged.
 
 Use this to make an event's consent signs: a Vision sign (OptiLIFT, TriLIFT or OptiLIGHT), the Aesthetics sign, or both. Each sign sends patients to that division's informed consent form for the event. The design is fixed. The QR code is the only thing that changes.
 

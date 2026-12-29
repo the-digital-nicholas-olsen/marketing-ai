@@ -1,6 +1,6 @@
 ---
 name: lumenis-accelerate-print-kit
-description: Plan, check and order an Accelerate's printed and shipped materials - backup consent forms, swag counts - and confirm the hotel's shipping instructions. Also use when asked to update the consent or OneTap signs (or any QR sign design) with new QR codes: each sign is delivered as one phone-ready PDF. Use from T-30 to T-14 before an Accelerate. Drafts orders; a person places them.
+description: Plan, check and order an Accelerate's printed and shipped materials - brochures and other print items, swag counts - and confirm the hotel's shipping instructions. Also use when asked to update the consent or OneTap signs (or any QR sign design) with new QR codes: each sign is delivered as one phone-ready PDF. Use from T-30 to T-14 before an Accelerate. Drafts orders; a person places them.
 ---
 
 # Accelerate print kit
@@ -14,12 +14,16 @@ Out of scope since 2026-11-19: the marketing team no longer handles agenda poste
 
 | Item | Qty | Vendor | Notes |
 |---|---|---|---|
-| Backup consent forms | Per clinical's count | Mimeo | Paper fallback if the clinical tablets fail. Clinical owns the digital form; the on-site QR version is printed at the venue. The [consent QR signs](../../../templates/consent-qr-sign.md) (Vision and Aesthetics) are separate signs and do not replace the clinical-approved paper form |
+| Brochures and other print items | Per show | Mimeo | List each one in the print planner (E7) |
 | Lanyards, pens, journals | 200 each | Usual swag vendor | Use leftovers from the last show first |
 
 Raffle tickets and boxes travel with the service team's supplies; reorder only if they run out. The raffle happens in front of the audience and winners must be present.
 
-Vonazon makes the raffle waiver graphic and the Vision and Aesthetics clinical consent forms with the show's QR codes, and the production company prints them (since 2026-12-29). They aren't in this kit or its orders. On show day, whoever holds the onsite marketing logistics role gets the prints from the production company, scans each QR code, gives the consent forms to clinical (L5) and puts the raffle graphic at front desk check-in with the raffle boxes (L6).
+Vonazon makes the raffle waiver graphic and the Vision and Aesthetics clinical consent forms with the show's QR codes, and the production company prints them (since 2026-12-29). Christian sends Vonazon the raffle waiver link and the consent QR codes for each show. These prints aren't in this kit or its orders.
+
+Backup paper consent forms are no longer ordered from Mimeo (since 2026-12-29). If the clinical tablets fail and paper is needed, print the clinical-approved form on site with the venue printer. The [consent QR signs](../../../templates/consent-qr-sign.md) don't replace that form.
+
+On show day, whoever holds the onsite marketing logistics role gets the prints from the production company, scans each QR code, gives the consent forms to clinical (L5) and puts the raffle graphic at front desk check-in with the raffle boxes (L6).
 
 The walk-up registration sign uses the same OneTap QR code, link and sign at every show (since 2026-12-02). Don't make a new one per show; on show day just make sure it's displayed at front desk check-in (L7). Rebuild it from the [OneTap registration QR sign template](../../../templates/onetap-registration-qr-sign.md) only if the standing link changes.
 

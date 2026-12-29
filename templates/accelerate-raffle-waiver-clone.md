@@ -57,7 +57,7 @@ Turning it off doesn't delete the file. Don't use Jotform's PDF download of an e
    - The old city and state appear nowhere on any page. Look at the page as well as searching its text: a PDF preview is drawn as a picture, so a text search misses it.
    - The form opens straight to the waiver, with no PDF preview.
    - The form opens without a "closed" message.
-6. **Hand over the link.** Once a form passes step 5, give the event owner its public link and save the link in the event's work folder or Key Info. Don't share the link of a form that failed step 5. Vonazon needs the link to make the raffle waiver graphic; ask the event owner who sends it. On show day, the person setting up the front desk scans the printed graphic to check it opens this event's form (L6).
+6. **Hand over the link.** Once a form passes step 5, give the event owner its public link and save the link in the event's work folder or Key Info. Don't share the link of a form that failed step 5. Give Christian the link too: Christian sends it to Vonazon, who make the raffle waiver graphic from it. On show day, the person setting up the front desk scans the printed graphic to check it opens this event's form (L6).
 
 Don't submit test entries to a live waiver unless the event owner asks. A test entry counts as a submission and has to be deleted.
 
