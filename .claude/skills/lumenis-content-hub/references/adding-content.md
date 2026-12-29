@@ -97,8 +97,8 @@ The final searchable sheet is **Vision Content Library**. It replaced Content As
 
    | Column | What goes in it |
    |---|---|
-   | `Asset Name`, `Product`, `Asset Type`, `Audience` | Classification. `Product` uses the product names in the [folder scheme](hub-structure.md#onedrive-folder-scheme); `Asset Type` is one of the [17 asset types](hub-structure.md#asset-types); `Audience` uses the [audience labels](hub-structure.md#audience-labels), with `Patient` for B2C |
-   | `Category` | The OneDrive folder, for example `5 Sales` |
+   | `Asset Name`, `Product`, `Asset Type`, `Audience` | Classification. `Product` uses the product names in the [folder scheme](hub-structure.md#onedrive-folder-scheme); `Asset Type` is one of the [17 asset types](hub-structure.md#asset-types); `Audience` uses the [audience labels](hub-structure.md#audience-labels), with `Patient` for B2C. Both are [restricted dropdowns](hub-structure.md#vision-content-library-columns): pick from the list, don't type |
+   | `Category` | The OneDrive folder, for example `5 Sales`. Also a restricted dropdown |
    | `Control ID`, `Revision`, `Language / Region` | As printed on the piece; leave blank what it doesn't carry |
    | `Digital`, `Digital - A4` | Screen file: Letter or standard size, and A4 |
    | `Print - Letter`, `Print - A4`, `Print - 11x17`, `Print - 24x36` | Print-ready file by size. If no column fits the size, use `Print - Letter` and give the size in `Notes` |

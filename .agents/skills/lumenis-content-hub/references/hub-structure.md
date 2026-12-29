@@ -70,6 +70,8 @@ In these guides, "the Catalog", "Catalog row" and "catalog row" mean the asset's
 
 The library has no rows for source files (`6 Source Files`), items that exist only in Mimeo, or Mimeo kits and bundles ([how kits are recorded](adding-content.md#mimeo-kits-and-bundles)). `More Links` and `OneDrive Folder` were removed on 2026-12-29; don't add them back. Every link goes in the column for its platform and size.
 
+In the library, `Category`, `Asset Type` and `Audience` are dropdowns that accept only the values in their lists (Kaelyn Gray, 2026-12-29). Pick from the list, don't type. `Category` lists the five library folders, `1 Patients` to `5 Sales`; the other two lists are below. If nothing fits, ask before adding a value to a list. In the archive these columns are still free text. `7 Archive` isn't on the library's `Category` list, so set it after the row has moved to the archive.
+
 The **Vision Content Archive** has the same 27 columns in the same order, so a row can move straight across. The last one, `Archive Reason`, is blank in the library and filled in the archive: `Archive`, `Superseded (Rev <X> on file)`, or `Retired <YYYY-MM-DD>` for a piece someone asked to retire with no newer version. An asset is on one sheet or the other, never both. If a column is added or renamed, change both sheets and the library reports together.
 
 #### Asset types
