@@ -29,8 +29,8 @@ Read [how the hub is organised](references/hub-structure.md) before the first se
    | Vision Content Archive, `Archive` | Old brand or legacy material. Do not share it as current; say it is archived. |
 
    A row in the library means the asset is on file, not that it is approved or that every link was checked. Never present a supplied-but-unverified link as checked. Never send a superseded or archived piece without saying so.
-3. **Open it.** `Digital` and `Digital - A4` open the screen versions. `Print - Letter`, `Print - A4` and `Print - Other Size` open the print-ready files. `OneDrive Folder` opens the shared folder, and `More Links` holds extra copies and source files, one link per line. `PartnerZone`, `Modus` and `Mimeo` hold the links on those platforms; the `Modus` link is to the digital copy unless `Notes` records a no-digital exception.
-4. **If the library has no match**, search the Vision Content Archive, then ask Nicholas. Equipment sales quotes aren't in the hub's sheets: look in Mimeo's `Quotes` folder ([how](references/hub-structure.md#equipment-sales-quotes)). Do not guess a file from a similar title.
+3. **Open it.** `Digital` and `Digital - A4` open the screen versions. `Print - Letter` and `Print - A4` open the print-ready files (`Print - Letter` also holds posters, roll-ups and other sizes). `OneDrive Folder` opens the shared folder, and `More Links` holds extra copies and source files, one link per line. `PartnerZone`, `Modus` and `Mimeo` hold the links on those platforms; the `Modus` link is to the digital copy unless `Notes` records a no-digital exception.
+4. **If the library has no match**, search the Vision Content Archive, then Mimeo (items that exist only in Mimeo, and kits, have no library row), then ask Nicholas. Equipment sales quotes are in Mimeo's `Quotes` folder ([how](references/hub-structure.md#equipment-sales-quotes)). Do not guess a file from a similar title.
 5. **Report** the asset name, product, revision, whether it is current or archived, and the link. If several versions or languages exist, list them and say which is current.
 
 | Question | Where to look |
