@@ -10,7 +10,7 @@ This covers these masters in the `Lumenis Vision US MKT - Graphic Templates` One
 | Master | Procedure | Links, in this order |
 |---|---|---|
 | `Accelerate - OneTap Registration QR Sign.pdf` | [OneTap registration QR sign](onetap-registration-qr-sign.md) | Registration |
-| `Accelerate - Raffle Waiver QR Sign - Current Customers.pdf` | [Accelerate raffle QR sign](accelerate-raffle-qr-sign.md) | Raffle waiver |
+| `Accelerate - Raffle Waiver QR Sign - Current Customers.pdf` | [Accelerate raffle QR sign](accelerate-raffle-qr-sign.md) (retired 2026-12-29) | Raffle waiver |
 | `Consent Forms/VIS Accelerate - Consent QR Sign.pdf` | [Consent QR signs](consent-qr-sign.md) | Vision consent |
 | `Consent Forms/VIS TriLIFT - Consent QR Sign.pdf` | [Consent QR signs](consent-qr-sign.md) | Vision TriLIFT consent |
 | `Consent Forms/VIS OptiLIGHT - Consent QR Sign.pdf` | [Consent QR signs](consent-qr-sign.md) | Vision OptiLIGHT consent |

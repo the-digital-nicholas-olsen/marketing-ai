@@ -1,6 +1,6 @@
 ---
 name: lumenis-accelerate-print-kit
-description: Plan, check and order an Accelerate's printed and shipped materials - backup consent forms, swag counts - and confirm the hotel's shipping instructions. Also use when asked to update the consent, raffle or OneTap signs (or any QR sign design) with new QR codes: each sign is delivered as one phone-ready PDF. Use from T-30 to T-14 before an Accelerate. Drafts orders; a person places them.
+description: Plan, check and order an Accelerate's printed and shipped materials - backup consent forms, swag counts - and confirm the hotel's shipping instructions. Also use when asked to update the consent or OneTap signs (or any QR sign design) with new QR codes: each sign is delivered as one phone-ready PDF. Use from T-30 to T-14 before an Accelerate. Drafts orders; a person places them.
 ---
 
 # Accelerate print kit
@@ -21,7 +21,7 @@ Raffle tickets and boxes travel with the service team's supplies; reorder only i
 
 The walk-up registration sign uses the same OneTap QR code, link and sign at every show (since 2026-12-02). Don't make a new one per show; on show day just make sure it's displayed at front desk check-in (L7). Rebuild it from the [OneTap registration QR sign template](../../../templates/onetap-registration-qr-sign.md) only if the standing link changes.
 
-Every QR sign (consent, OneTap, raffle) is saved [phone-ready](../../../templates/phone-ready-sign.md) by its script: one PDF that works on phones and is also the print file. When someone asks for a sign updated with new QR codes, send only that PDF.
+Every QR sign (consent, OneTap) is saved [phone-ready](../../../templates/phone-ready-sign.md) by its script: one PDF that works on phones and is also the print file. When someone asks for a sign updated with new QR codes, send only that PDF.
 
 The QR masters in the Graphic Templates folder hold no live QR code. Each shows a dashed "PLACE QR CODE HERE" box, and the shared [QR placeholder script](../../../templates/qr-placeholder-masters.md) fills it. Never send a master to a printer or put it on a table: it has no working code.
 

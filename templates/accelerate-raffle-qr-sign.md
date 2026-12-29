@@ -1,9 +1,9 @@
 # Accelerate raffle QR sign
 
 Owner: Kaelyn (event logistics).
-Status: draft procedure, written 2026-10-30 from the approved sign. Review required.
+Status: **retired 2026-12-29.** Kaelyn confirmed that raffle signs are no longer made. Don't build this sign for a new event unless Kaelyn asks for it. For the waiver form and its link, use [Accelerate raffle waiver clone](accelerate-raffle-waiver-clone.md). The procedure below is kept for reference only.
 
-Use this to make the raffle waiver sign for an upcoming event. The QR code is the only thing that ever changes. The link comes from that event's new raffle waiver form: [Accelerate raffle waiver clone](accelerate-raffle-waiver-clone.md) runs this procedure as soon as the form passes its read-back.
+Use this to make the raffle waiver sign for an upcoming event. The QR code is the only thing that ever changes. The link comes from that event's new raffle waiver form: [Accelerate raffle waiver clone](accelerate-raffle-waiver-clone.md). That procedure no longer runs this one.
 
 Don't redesign the sign, rebuild it in another tool, or change the copy. Every version is made by filling the master PDF's QR placeholder with a script, so the fonts, spacing and sizes can't drift.
 
