@@ -69,6 +69,32 @@ The in-page `/2.0/sheets/<id>` endpoint returns 404, so the API isn't an option.
 
 Mistake: trusting a scan whose row count came out short. Large scroll steps or short waits skip rows, and the missing rows don't show up as errors.
 
+## Loading many finished rows without the connector
+
+Use this when a sheet has to be rebuilt or many prepared rows added, the connector isn't available, and pasting into the grid is blocked (Ctrl+C and Ctrl+V did nothing in Claude's browser). It needs edit access to the destination sheet and the right to create a sheet. Observed 2026-12-29 on the content library sheets, with about 480 and 290 rows.
+
+Before starting, save a copy of the destination sheet's current rows outside Smartsheet, and check that nobody has changed the sheet since the rows were prepared.
+
+1. **Match the columns.** Add any new columns to the destination first. Give the CSV the same column names, spelled the same way.
+2. **Import the CSV into a new, blank sheet.** Choose **Create (+)** > **Import** > **Microsoft Excel**; the dialog accepts CSV files too. If it warns that sheet data will be replaced, continue only when the target is the new blank sheet. In this import, row 1 was blank and the data started at row 2.
+3. **Copy the rows across.** Open the new sheet in Grid view, select its rows by row number, right-click and choose **Copy to Another Sheet...**, then pick the destination. The rows land at the bottom.
+4. **Check before deleting anything.** Read the destination back and compare every cell and link with the CSV. If the new rows replace old ones, look for attachments and comments on the old rows, and delete the old rows only after the comparison is clean and the person has agreed to the replacement.
+5. **Save, reload and count the rows again.** Then delete the temporary sheet.
+
+Missing input: if the destination has changed since the copy was saved, stop and fold those changes into the CSV first. Otherwise the load undoes someone's work.
+
+### Links that contain a comma
+
+Smartsheet ends a link at the first comma, so the cell shows the full address but a click opens a broken one. Write each comma in a web address as `%2C`. For example, `…/PB-00012340%20Rev%20A,%20Letter.pdf` becomes `…/PB-00012340%20Rev%20A%2C%20Letter.pdf`. To find broken ones, compare the link's address with the text in the cell.
+
+### After adding, renaming or removing columns
+
+A report doesn't pick up new columns by itself. Open each report built on the sheet, use its **Columns** button to add the new columns, and save it. Also open its **Filter**: if you changed a value the filter uses (such as a category or audience label), the rows disappear from the report without an error.
+
+### Before typing into a cell from a browser tool
+
+Check the window size and the target cell first. In Claude's browser a custom window size resets when a turn ends, so a click at a saved position can land somewhere else. On 2026-12-29 one such click landed on the workspace name, and the typed text renamed the workspace. Set the size again, take a new screenshot, and confirm the row and column under the click before pressing F2. If text goes into the wrong place, undo it at once, reload and tell the person.
+
 ## Copying a template into the live sprint plan without the connector
 
 Use this when a campaign's template rows have to go into the live sprint plan and the Smartsheet connector isn't available, but the person is signed in to Smartsheet in the browser with edit access to both sheets. It carries out [sprint plan setup](../../../.agents/skills/lumenis-sprint-plan-setup/SKILL.md) by hand: that skill still decides the template, the dates, the default values and the checks. Observed 2026-12-28 on the Sprint Plans live sheet, adding six trade shows.
