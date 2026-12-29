@@ -45,7 +45,6 @@ All in the **Vision Content Repository Hub** workspace.
 | **Post-Sale Hub** | Item suitable to give a customer after a sale (sections: for your patients, to promote your practice, to run the device) | Customer success |
 | **Post-Sale Hub Dashboard** | View | Opening a product's post-sale list |
 | **Post-Sale Hubs by Product** (folder of reports) | Product | One report per product, grouped by section, each row with an `Open in OneDrive` link |
-| **Mimeo Library** | Equipment sales quote in Mimeo | Finding a quote by product, quote date and deal reference. It is no longer an inventory of everything in Mimeo |
 | **Content Intake** | Asset submitted or processed, with the same link columns as the library | Required log of every new piece and revision; the same agent writes the library row immediately, then records completion and any remaining checks |
 | Content Library Catalog, Content Library Placements, Content Asset Catalog, Source Inventory and Reconciliation, and the "Content Hub" and "Customer Success" reports | Older views | History only; use the sheets above. The Vision Content Library replaced Content Library Catalog and Content Library Placements on 2026-12-28, and their remaining rows are waiting for a check before the sheets are deleted |
 
@@ -69,11 +68,13 @@ In these guides, "the Catalog", "Catalog row" and "catalog row" mean the asset's
 
 The **Vision Content Archive** has the same columns plus `Archive Reason`: `Archive`, or `Superseded (Rev <X> on file)`.
 
-### Mimeo Library columns
+### Equipment sales quotes
 
-`Kind` (Print document, Print file (artwork), Warehouse inventory item, Equipment sales quote, Equipment sales quote (archived)), `Product`, `Quote Date`, `Deal Reference`, `Mimeo Folder`, `Owner` (own library or shared by a colleague), `Created`, `Modified`, `Since Last Crawl`, `In Content Catalog`, `Retirement Candidate`, `Mimeo Link`.
+Quotes live only in Mimeo and have no row in any hub sheet. The **Mimeo Library** sheet that used to list them was emptied on 2026-12-28; don't add rows to it.
 
-Product and Kind in the Mimeo Library are assigned from item names and folders by rule, so check the item before relying on them.
+1. In Mimeo **My Library**, open `Quotes` for US quotes (check for a `US` subfolder too) or `Quotes/Canada` for Canada quotes.
+2. Find the product and configuration in the item names. Each name carries the quote date and deal number: `<Product and configuration> <M.D.YY> (<deal number>)`.
+3. The latest date in the name is the newest quote. Go by that date, not `Modified`. If two copies share a name, use the one the [closing folders](mimeo-publishing.md#build-a-closing-folder-kit) use, or ask.
 
 ## Versions
 
