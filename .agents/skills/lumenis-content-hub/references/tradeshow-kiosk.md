@@ -22,12 +22,12 @@ The kiosk shows page images, not the PDFs, so it can zoom smoothly with no PDF v
 
 ## The kiosk counts as a copy of a brochure
 
-The kiosk holds its own copies of the brochures, so it is one more place to update when a brochure changes. Every new brochure revision processed through the content hub checks the kiosk: does it hold the older revision? A brand-new brochure doesn't trigger this check. Because the kiosk isn't in the Catalog, this check is the only thing that catches a stale kiosk copy. Each product has at most one practice (B2B) and one patient (B2C) brochure, copied from the Eye Care library.
+The kiosk holds its own copies of the brochures, so it is one more place to update when a brochure changes. Every new brochure revision processed through the content hub checks the kiosk: does it hold the older revision? A brand-new brochure doesn't trigger this check. Because the kiosk isn't in the Vision Content Library, this check is the only thing that catches a stale kiosk copy. Each product has at most one practice (B2B) and one patient (B2C) brochure, copied from the Eye Care library.
 
 - Use the **digital** PDF when one exists. The kiosk shows it on a screen, and the visitor downloads it.
 - If a piece has no digital version, the print PDF may go on the kiosk when the person asking approves it. The page build trims its bleed and crop marks. Record the exception on the Catalog row, as for Modus.
 - Name the copy `<Product> B2B|B2C <subject> Brochure <Control ID> Rev <X>.pdf`, so the revision shows in the file name. A copy of an already-filed OneDrive file can keep its OneDrive name.
-- The kiosk isn't in the Content Library Catalog or Placements sheets. Don't add a Placements row for it unless the hub owners decide to track it.
+- The kiosk isn't in the Vision Content Library. Don't add a row or link for it unless the hub owners decide to track it.
 
 ## Add a brochure or swap in a new revision
 
