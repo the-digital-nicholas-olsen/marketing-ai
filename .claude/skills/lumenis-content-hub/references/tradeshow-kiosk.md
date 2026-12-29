@@ -46,10 +46,10 @@ The kiosk holds its own copies of the brochures, so it is one more place to upda
 
 ## The phone download (HubSpot)
 
-Each QR code opens one HubSpot landing page, built with the `lumenis-hubspot-landing-page` skill. The visitor fills in a short form once, and the page then lists every brochure on the kiosk, each product with a **For practices** and a **For patients** download button. The product they scanned comes first. **Standard order:** on the kiosk and the phone page, every product lists **For practices** on the left and **For patients** on the right. The scanned audience doesn't change this order. Set by Kaelyn Gray on 2026-12-16. The phone remembers the visit, so a later scan on the same phone goes straight to the list; that second scan makes no new form submission.
+Each QR code opens one HubSpot landing page, built with the `lumenis-hubspot-landing-page` skill. The visitor fills in a short form once, and the page then lists every brochure on the kiosk, each product with a **For practices** and a **For patients** download button. The products follow the order of the kiosk's home page, and the scanned product's name shows in the heading (Kaelyn Gray, 2026-12-29). **Standard order:** on the kiosk and the phone page, every product lists **For practices** on the left and **For patients** on the right. The scanned audience doesn't change this order. Set by Kaelyn Gray on 2026-12-16. The phone remembers the visit for 30 days, so a later scan on the same phone goes straight to the list, and the page sends that request to HubSpot by itself (see [Repeat requests](#repeat-requests)).
 
 - **Evergreen, on purpose.** The page, its form and its address carry no show or quarter: `information.lumenis.com/vis-us-tradeshow-kiosk-brochure-download`, and every QR link carries `utm_campaign=vis-us-tradeshow-kiosk-brochure-download`. The kiosk works at any show without changes, and the printed or on-screen QR codes never point at a dead page. This is an exception to the `VIS-US-<campaign>-<Qn YYYY>` naming in `scripts/name.mjs`, decided by Kaelyn on 2026-12-15. Don't clone a new page per show.
-- **Which PDF.** The QR link sends the product as `utm_content` (the product `id` in the kiosk's `products.js`) and the audience as `utm_term` (`b2b` for practices, `b2c` for patients); the page uses the product for the heading, the colour and which product comes first, and the form records both. The page source's `BROCHURES` list maps each product `id` to a B2B and a B2C file name in the `vision-tradeshow-kiosk-brochures` File Manager folder. Keep the `id` values the same in both places, and keep `BROCHURES` matching the kiosk's brochures.
+- **Which PDF.** The QR link sends the product as `utm_content` (the product `id` in the kiosk's `products.js`) and the audience as `utm_term` (`b2b` for practices, `b2c` for patients); the page uses the product for the heading and the colour, and the form records both. **The audience is the type of brochure, not who the visitor is.** Kiosk visitors are almost always practices; the patient brochures are there for education (Kaelyn Gray, 2026-12-29). Don't read `b2c` as a patient lead. The page source's `BROCHURES` list maps each product `id` to a B2B and a B2C file name in the `vision-tradeshow-kiosk-brochures` File Manager folder. Keep the `id` values the same in both places, and keep `BROCHURES` matching the kiosk's brochures.
 - **Page wording.** Before submit: "Enter your information once to download any Lumenis Vision brochure to your phone." After submit: "Thank you. Your brochures are below." Written to the corporate brand voice (second person, sentence case, one short line) and the `copy-clarity-gate` skill.
 - **Saving to the phone.** HubSpot serves File Manager PDFs to open in the browser, with no setting that forces a download, so a plain link only opens the PDF. Each button fetches the PDF and hands it to the phone as a file with a readable name (for example "Lumenis OptiLIFT brochure for patients.pdf"), and falls back to opening it. Phones may still open it, so the top of the list tells visitors how to save: "To save a brochure to your phone: press and hold its button, then tap Download Linked File. On Android, tap Download link." (Kaelyn, 2026-12-15, after a phone test where the PDF opened but wouldn't save.)
 - **New-editor form.** The form was built in HubSpot's new form editor. It runs in its own frame, and the old embed's `onFormSubmitted` callback never runs for it, so the page never learns the form was sent. Embed it with the portal's `forms/embed/<portal>.js` script and an `hs-form-frame` element, and listen on `window` for `hs-form-event:on-submission:success` (the embed fires it on the frame's container and it bubbles up). Found 2026-12-15 when a phone test submitted the form but no download appeared.
@@ -60,18 +60,42 @@ Each QR code opens one HubSpot landing page, built with the `lumenis-hubspot-lan
 
   Wording set by Kaelyn on 2026-12-15. A brochure page has no treatment, so the treatment sign-up version's sentence "My consent is not a condition of receiving a demonstration treatment." is left out.
 - **HubL:** `{#` anywhere in the Custom HTML source starts a HubL comment and cuts the module off. Keep a space after `{` in CSS.
-- **Pasting the source:** the module's code box takes the whole file. Read it back from the editor and compare a checksum with the local file before publishing.
-- **Check after a change:** open the live page once for each product and audience with the kiosk's own link, and check the heading, that the scanned product comes first in the list, and that every product shows practices on the left and patients on the right. Then scan a code on the kiosk screen with a phone, submit the form and download a brochure. In a desktop browser, clear the site's stored data (or use a private window) to see the form again.
+- **Changing the page:** edit the readable source, `hubspot/brochure-page-module.html` in the kiosk folder, never the code in HubSpot. Run `node build-page.mjs brochure-page-module.html brochure-page-module.hubspot.html` in that folder and put the output in the module's code box. Before you start, check that the editor still holds the last published version. Afterwards, compare a checksum with the local file, reload the editor and compare again. **Update** publishes at once, with no confirmation, so get approval first. The live page can show the old version for about a minute.
+- **Check after a change:** open the live page once for each product and audience with the kiosk's own link, and check the heading, that the products follow the kiosk's home page order, and that every product shows practices on the left and patients on the right. Then scan a code on the kiosk screen with a phone, submit the form and download a brochure. In a desktop browser, clear the site's stored data (or use a private window) to see the form again.
 
-### Optional: track brochure taps (not built)
+### Repeat requests
 
-Not on the page today. Considered 2026-12-15 and left for later. If the team wants to know which brochures each visitor takes, the page could record each button tap:
+A phone that already sent the form skips it on the next scan. So that HubSpot still hears about the next product, the page sends a second, hidden form (`VIS-US-Tradeshow Kiosk Repeat Brochure Request`) by itself, using the email remembered on that phone. Added 2026-12-29.
 
-- **Per person, in HubSpot:** an event on the contact's activity timeline with the product, practice or patient, and device type. HubSpot custom behavioral events need Marketing Hub Enterprise; on Professional, a tracked page view per tap gives a similar timeline entry. Later scans still count toward the same contact, because the phone is remembered after the first form.
-- **Totals, in Google Analytics:** a "brochure tap" event with the same details, sent through the page's existing Google Tag Manager setup.
-- **Device on the contact:** a hidden form field filled with the device type. This needs a contact property, created by marketing operations so it doesn't duplicate an existing one.
+- The phone remembers the visitor for 30 days. Each product and audience is sent once per phone. A link on the page lets a different person clear it and enter their own details.
+- The second form requires only an email; the product, Event Name and UTM fields are hidden. Leave reCAPTCHA off, because it would block a form the page sends by itself.
+- If the page can't read the email from the first form, the form shows again on the next scan, so no request is lost.
+- Both forms count as conversions. Reports and the workflow need both.
 
-What it can't tell: the exact phone model (phones no longer share it with websites), and whether a file actually saved, because press and hold, then Download Linked File, happens in the phone's own menu. It counts taps, not saved files. Visitors who decline cookies in the privacy banner aren't tracked, so counts run low.
+### Brochure clicks: taps, and press and hold
+
+The page records each brochure button a visitor taps, or presses and holds to save. Added 2026-12-29.
+
+- **In HubSpot:** the custom event *VIS-US-Tradeshow Kiosk Brochure Download Click*, with the product, audience, trade show and action (`brochure_action`: `tap` or `hold`). It lands on the contact's record once that phone has sent the form. Custom events depend on the HubSpot subscription.
+- **In Google Tag Manager:** a `kiosk_brochure_download` event with the same details. Nobody has set up a Google Analytics report for it yet.
+- **What counts as a hold:** half a second without moving, or the phone's own menu opening. **iPhones need a separate signal.** They cancel the touch after about 0.16 seconds, so a half-second timer never finishes, and they don't send a `contextmenu` event. They do send `dragstart` at about 0.4 seconds, so the page counts a `dragstart` soon after a still touch. Measured on one iPhone, 2026-12-29. One press is never counted as both a hold and a tap.
+- **What it can't tell:** whether the file was saved, because that happens in the phone's own menu. Visitors who decline cookies aren't counted.
+- **Test it on a real phone.** Simulated touches passed on a version that missed every real iPhone hold. New events took from two to several minutes to show in HubSpot.
+
+### Brochure emails (built, not turned on)
+
+Six automated emails, one per product, link to that product's practice and patient brochures. Digital Duet and Digital Trio share one. The workflow that sends them is **off** until the emails have regulatory approval and marketing operations confirms consent, sender, subscription type and marketing-contact status. See the kiosk entry in the [workflow patterns](../../lumenis-hubspot-workflow/references/patterns.md#built-not-activated-brochure-delivery-from-the-trade-show-kiosk).
+
+When the workflow is turned on, set `EMAILS_ON` to `true` in the page source, rebuild and publish. Returning visitors then see that their links are on the way by email.
+
+### Reports
+
+One HubSpot dashboard, named like the campaign, covers page visits, requests by product and audience, requests by trade show, new and existing contacts, brochure clicks, taps against holds, and email results.
+
+- **Read product and audience from form submissions,** not from the contact. The contact's fields hold only the latest request.
+- **Trade show** comes from the contact's current Event Name, so someone who visits at two shows counts under the later one. It is blank unless `showName` is set.
+- **Page visits** use the *Web activities* source. The *Landing pages* source showed no figures for this page.
+- A new dashboard is visible only to its owner and super admins until it is shared.
 
 ## Put the kiosk on another computer
 
@@ -104,28 +128,23 @@ That is the plain-PDF fallback: the kiosk found no page images for that file.
 
 ## Ideas to improve it (not built)
 
-Suggested 2026-12-15, after the first phone test. None of these are on the kiosk or the page yet. Most useful first.
+Suggested 2026-12-15, after the first phone test, and trimmed 2026-12-29 as some were built. None of these are on the kiosk or the page yet. Most useful first.
 
 **For the visitor**
 
-1. **Email the brochures after the form.** A HubSpot follow-up email with every download link avoids the press-and-hold step, and the visitor can open the files later, away from weak show-floor signal. The same workflow can alert the rep and tag the lead for the show. Marketing operations approves the email and who is notified.
-2. **Shorten the form.** It asks for 9 fields (name, email, phone, country, practice, position, specialty, postal code). Confirm with marketing operations which ones Salesforce routing needs, and let HubSpot skip fields it already knows for a returning contact.
-3. **Match the submit button to the brand.** The form's button is blue with rounded corners; the corporate brand system calls for black, square-cornered, all-caps buttons. Change it in the form's Style settings, not the page code.
-4. **Use smaller PDFs.** The UltraPulse Alpha practice brochure is about 8.5 MB, and the triLIFT practice brochure is the print file (about 3.4 MB). Smaller digital versions download faster on a busy show floor.
+1. **Shorten the form.** It asks for 9 fields (name, email, phone, country, practice, position, specialty, postal code). Confirm with marketing operations which ones Salesforce routing needs, and let HubSpot skip fields it already knows for a returning contact.
+2. **Match the submit button to the brand.** The form's button is blue with rounded corners; the corporate brand system calls for black, square-cornered, all-caps buttons. Change it in the form's Style settings, not the page code.
+3. **Use smaller PDFs.** The UltraPulse Alpha practice brochure is about 8.5 MB, and the triLIFT practice brochure is the print file (about 3.4 MB). Smaller digital versions download faster on a busy show floor.
 
 **At the booth**
 
-5. **Put up a printed backup sign.** One QR code to the same page works when the kiosk screen is busy or down. Use the QR sign masters and fill script in [QR placeholder masters](../../../../templates/qr-placeholder-masters.md).
-6. **Set `showName` at each show.** It costs nothing and shows which show each lead came from; without it every lead is tagged only as the kiosk.
+4. **Put up a printed backup sign.** One QR code to the same page works when the kiosk screen is busy or down. Use the QR sign masters and fill script in [QR placeholder masters](../../../../templates/qr-placeholder-masters.md).
+5. **Set `showName` at each show.** It costs nothing and shows which show each lead came from; without it every lead is tagged only as the kiosk.
 
 **Upkeep**
 
-7. **Keep one brochure list.** The kiosk's `products.js` and the page source's `BROCHURES` list the same files, so a new revision means two edits and a paste. A small script could build the page's list from `products.js`.
-8. **Publish the page without copy and paste.** The page is one Custom HTML module, so every change is pasted by hand. As a coded HubSpot module uploaded with `hs upload`, updates can be published directly, and the brochure list could become module fields anyone edits in HubSpot.
-9. **Let the remembered visit expire.** After one submission a phone skips the form for good, so a booth tablet used once for a test never shows the form again. An expiry of about 30 days avoids that.
-
-Also: [brochure-tap tracking](#optional-track-brochure-taps-not-built) above, and the open items below.
-
+6. **Keep one brochure list.** The kiosk's `products.js` and the page source's `BROCHURES` list the same files, so a new revision means two edits and a paste. A small script could build the page's list from `products.js`.
+7. **Publish the page without copy and paste.** The page is one Custom HTML module, so every change is pasted by hand. As a coded HubSpot module uploaded with `hs upload`, updates can be published directly, and the brochure list could become module fields anyone edits in HubSpot.
 ## Open items
 
 - 2026-12-16: the OptiLIGHT brochures on the kiosk are now OptiLIGHT only. The patient brochure is PB-00032060 Rev C (web) and the practice brochure is PB-00029930BE Rev C (A4 digital). The combined OptiLIGHT-OptiPLUS practice brochure (PB-00070000 Rev A) stays as OptiPLUS's practice brochure. The kiosk now holds 12 brochure files. The same day, both new PDFs were uploaded to HubSpot and checked against the kiosk copies, the page's `BROCHURES` list was changed to them, and the page was published. On the live page, OptiLIGHT's practice and patient buttons give the new files and OptiPLUS's practice button still gives the combined brochure.
@@ -134,3 +153,7 @@ Also: [brochure-tap tracking](#optional-track-brochure-taps-not-built) above, an
 - 2026-12-15: the triLIFT practice brochure on the kiosk is the print PDF (no digital version exists yet). Swap in the digital PDF when there is one.
 - Pinch-to-zoom was built for touch screens but tested only with a mouse; check it on the kiosk's touch screen before a show.
 - 2026-12-15: the idle reload was tested in a browser on the editor's computer, not on a kiosk computer. Sharing the kiosk through a synced OneDrive folder hasn't been tried on a kiosk computer yet, and it isn't confirmed whether "Anyone with the link" sharing is allowed.
+- 2026-12-29: brochure clicks were tested on the live page and on one iPhone: a tap and a press and hold both reached HubSpot. Press and hold on a real Android phone is still to be tested.
+- 2026-12-29: once that day, the same iPhone was shown the form again although it should have been remembered. The cause isn't known, and it didn't happen on the next visit.
+- 2026-12-29: Digital Duet and Digital Trio are now separate on the kiosk and the page, so there are seven products. Digital Trio has a practice brochure only.
+- 2026-12-29: the brochure emails and workflow are built but off, and no real request has gone through the workflow yet.
