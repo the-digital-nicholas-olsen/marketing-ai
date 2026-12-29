@@ -119,7 +119,7 @@ Take B2C or B2B from the catalog's `Audience` for the piece. If it isn't recorde
 Do this in the same run as the content-hub catalog update:
 
 - **Vision Content Library row:** `Mimeo` gets the library item link of the built document. When there are two sizes, `Mimeo` gets Letter and `More Links` gets A4. The Employee Marketplace link also goes in `More Links`. Don't record the Customer Marketplace link or the uploaded print file; say in `Notes` which marketplaces the piece is published on.
-- **Mimeo Library sheet:** quotes only. Quotes don't go in the Vision Content Library.
+- **Quotes:** no row in the Vision Content Library or any other hub sheet. The `Quotes` folder in Mimeo is the only record ([find a quote](hub-structure.md#equipment-sales-quotes)).
 - Record anything not finished on the catalog row, such as "Customer Marketplace publish pending: approval".
 
 ## New revision of an existing piece
