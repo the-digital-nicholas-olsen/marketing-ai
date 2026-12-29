@@ -154,7 +154,7 @@ Packaging: **Shrinkwrap Entire Kit** on. Leave "Arrange items exactly as specifi
 5. On the save screen set **Save To** (the product folder) and **Save As** (the name), then **Save**.
 6. Read it back. Reopen the source kit and the new one and check the item lists: the source is unchanged and the new kit has the pocket folder, quote, B2C and B2B items, each quantity 1, with shrink-wrap on. The kit's library link holds the list in the hidden field `mimeoKittingKitJSONHidden`, which can be read without opening the builder.
 
-Then record it as a Mimeo kit: one Vision Content Library row that lists its contents ([how](adding-content.md#mimeo-kits-and-bundles)). Don't publish it.
+Then record the kit in the `Notes` of each library asset it contains; the kit gets no row of its own ([how](adding-content.md#mimeo-kits-and-bundles)). Don't publish it.
 
 **Add it to the Print Planner.** Each closing folder has a block in both the **Internal Draft** and **Mimeo Cart** sheets of Vision Marketing Events > Print Planner. The blocks sit together after the other closing folders, each followed by one blank row:
 

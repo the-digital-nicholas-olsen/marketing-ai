@@ -62,13 +62,15 @@ In these guides, "the Catalog", "Catalog row" and "catalog row" mean the asset's
 | `Control ID`, `Revision` | Lumenis document control number (for example `PB-00032060`) and revision letter, when known |
 | `Language / Region` | Language or market edition, when it isn't the standard US English piece |
 | `Digital`, `Digital - A4` | Screen files |
-| `Print - Letter`, `Print - A4`, `Print - Other Size` | Print-ready files by size |
+| `Print - Letter`, `Print - A4` | Print-ready files. `Print - Letter` also holds any other size, such as posters and roll-ups |
 | `More Links` | Extra copies and source files, one link per line |
 | `OneDrive Folder` | The folder that holds the files |
 | `PartnerZone`, `Modus`, `Mimeo` | The link on each platform. Customer Print Portal links and Mimeo backend print files are left out |
-| `Notes` | Open checks, exceptions and kit contents |
+| `Notes` | Open checks, exceptions and the Mimeo kits that hold the asset |
 
-The **Vision Content Archive** has the same columns plus `Archive Reason`: `Archive`, or `Superseded (Rev <X> on file)`.
+The library has no rows for items that exist only in Mimeo, or for Mimeo kits and bundles ([how kits are recorded](adding-content.md#mimeo-kits-and-bundles)).
+
+The **Vision Content Archive** has the same columns plus `Print - Other Size` and `Archive Reason`: `Archive`, or `Superseded (Rev <X> on file)`.
 
 ### Equipment sales quotes
 
