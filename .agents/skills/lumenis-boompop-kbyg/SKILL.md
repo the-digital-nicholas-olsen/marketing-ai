@@ -27,7 +27,7 @@ The Know Before You Go is the guest-facing page attendees land on from the invit
 10. **Devices come from the event schedule.** The `DEVICES` column fills whichever devices slot the reference uses:
     - Tier 3: a *Devices Onsite* item in Important Information.
     - Tiers 1 and 2: a *Participating KOLs & Devices* section (the repurposed Welcome Note). Put `@ Booth` in bold and underlined, then a bulleted list of the devices as listed. Hide the section's logo image, as the references do. Add no counts the schedule doesn't give. Add *Confirmed KOLs* only when the Agenda sheet names them.
-11. **Always include Lodging; never hide it.** Use the reference's wording. Where hotel details aren't in Smartsheet, keep the sentences and bracket the variable parts: `[Hotel Name]`, `[X] miles`, `[Date]`, `[Time]`, `[Day, Date]`, `[Name]`. Set *Key Details → Location* to the venue. If the section already has real hotel details, leave them. These placeholders show on the live page, so list them in your report to be filled before invites go out.
+11. **Always include Lodging; never hide it.** Use the reference's wording. Where hotel details aren't in Smartsheet, keep the sentences and bracket the variable parts: `[Hotel Name]`, `[X] miles`, `[Date]`, `[Time]`, `[Day, Date]`, `[Name]`. Set *Key Details → Location* to the venue. If the section already has real hotel details, leave them. These placeholders show on the live page, so list them in your report to be filled before invites go out. **Tier 1 with the room block not booked yet:** instead of `[Hotel Name]`, set the *Hotel name* field to `Room Block Details Coming Soon` and add `Hotel room block details are coming soon.` to the body. Keep any check-in and check-out dates already there, and make sure the section isn't hidden. Replace the notice when the hotel is booked.
 
 ## Inputs
 
@@ -176,12 +176,17 @@ Run **Preview as Guest** and confirm:
 ### 9. Set up the RSVP and file the link
 
 1. Click **Invite**. BoomPop says *You haven't set up your guest experience!* Click **Set-up RSVP**.
-2. **Questions:** uncheck everything except *How can we contact you?* The form ships with dietary, shirt size and other questions we don't collect. **Next**.
+2. **Questions:** uncheck everything except *How can we contact you?* The form ships with dietary, shirt size and other questions we don't collect.
+   - **Tier 1 only:** under *Custom Questions*, click **Add question** and enter `Will you be in our room block? If so, please list your check-in and check-out dates.` Keep the answer type on *Short answer* and check **Required Question**. Tier 2 and 3 shows have no room block, so leave it off.
+   - Leave BoomPop's own *When are you checking in and out?* off. Kaelyn has seen glitches with the built-in questions, so guests write their dates in instead.
+   - **Next**.
 3. **Ticketing:** not used. **Next**.
 4. **Settings:** defaults are fine, but check guest-list visibility and sharing match what the event owner wants. Set an RSVP deadline only when the show has a hard cutoff. **Done**.
 5. **Invite** → **Invite and Share** → **Copy invite link**. Open it once to confirm it lands on the right show.
 6. Paste it into the `BoomPop URL` row of the show's `Fast Facts` sheet: URL only, no label or trailing spaces. If the row is missing, add it directly below the Main POC rows, after checking the whole sheet for a duplicate. If the cell already holds a link, it's stale: overwrite it and say so in your report.
 7. Read the cell back. It must start with `https://app.boompop.com/invitation/` and match the event you were just in.
+
+**Adding a question to an event that already has an RSVP form:** open **Guest Management** → **Manage guest experience** → **Questions**, add it, then **Save & Close**. BoomPop warns that guests who RSVP'd "Going" will get an email about the new questions. Check the guest list first. If anyone besides the requester is marked Going, stop and ask before pressing **Continue**. Wait for the panel to close before leaving the page, then reopen it to confirm the question saved.
 
 The invite code differs from the event code in the BoomPop header, so copy the link rather than building it.
 
