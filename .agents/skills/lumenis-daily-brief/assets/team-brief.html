@@ -221,7 +221,7 @@ footer a { color: var(--accent); }
   <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastText"></span><button type="button" id="toastUndo">Undo</button></div>
   <main id="main"></main>
   <footer>
-    <span>Built from Sprint Plan (Live) in Smartsheet: open steps due in the next two weeks, plus anything marked waiting or blocked. Steps owned by "Everyone" show for each person.</span>
+    <span>Built from Sprint Plan (Live) in Smartsheet: open steps due in the next two weeks or with no due date, plus anything marked waiting or blocked. Steps owned by "Everyone" show for each person.</span>
     <span id="sheetlink"></span>
   </footer>
 </div>
@@ -297,7 +297,7 @@ footer a { color: var(--accent); }
     extra.forEach(function (b) { if (byId[b.id]) { if (b.notes) byId[b.id].notes = b.notes; } else byId[b.id] = b; });
     return Object.keys(byId).map(function (k) { return byId[k]; });
   }
-  // Notes come from a third read (open rows with a note); they only fill in notes on rows already shown.
+  // Notes come from their own read (open rows with a note); they only fill in notes on rows already shown.
   function addNotes(rows, noteRows) {
     var byId = {}; (noteRows || []).forEach(function (n) { if (n.notes) byId[n.id] = n.notes; });
     rows.forEach(function (r) { if (byId[r.id]) r.notes = byId[r.id]; });
@@ -1182,7 +1182,9 @@ footer a { color: var(--accent); }
     if (!mcp) { explainNoMcp(); return; }
     state.mcp = mcp; render(); askSetup();
     var cutoff = addDays(TODAY, CONFIG.windowDays);
-    var live = { rows: null, blockers: null, notes: null, rowsAt: 0, blockersAt: 0 };
+    var live = { rows: null, undated: null, blockers: null, notes: null, rowsAt: 0, undatedAt: 0, blockersAt: 0 };
+    // Until the live read of undated steps arrives (or if it fails), keep the ones in the snapshot rather than dropping them.
+    function undatedRows() { return live.undated || (snap && snap.rows ? snap.rows.map(function (r) { return norm(r.id, r.v); }).filter(function (r) { return !r.due; }) : []); }
     // A step ticked here is hidden for the day. If a read taken after the tick still returns it (the reads skip Complete rows),
     // someone reopened it in Smartsheet, so show it again. Ticks saved before "at" was recorded count as older than any read.
     function reopened(rows, readAt) {
@@ -1190,7 +1192,7 @@ footer a { color: var(--accent); }
       (rows || []).forEach(function (r) { var rec = state.done[r.id]; if (rec && (rec.at || 0) < readAt) { delete state.done[r.id]; changed = true; } });
       if (changed) save("brief.done", state.done);
     }
-    function apply() { if (!live.rows) return; reopened(live.rows, live.rowsAt); reopened(live.blockers, live.blockersAt); state.rows = addNotes(merge(live.rows, live.blockers || []), live.notes); state.source = "live"; banner(null); render(); }
+    function apply() { if (!live.rows) return; reopened(live.rows, live.rowsAt); reopened(live.undated, live.undatedAt); reopened(live.blockers, live.blockersAt); state.rows = addNotes(merge(merge(live.rows, undatedRows()), live.blockers || []), live.notes); state.source = "live"; banner(null); render(); }
     function onErr(err) {
       var code = err && err.code;
       if (code === "needs_reauth") banner("Reconnect Smartsheet in claude.ai Settings → Connectors to see live data. Showing the last snapshot.");
@@ -1208,6 +1210,8 @@ footer a { color: var(--accent); }
         { columnName: "Due Date", operator: "LESS_THAN_OR_EQUAL", columnValue: cutoff }
       ]
     });
+    // Smartsheet's "on or before" filter leaves out rows with no date, so undated steps need their own read.
+    var undatedInput = Object.assign({}, windowInput, { filters: windowInput.filters.slice(0, 2).concat([{ columnName: "Due Date", operator: "IS_BLANK" }]) });
     // A watch never asks for approval; this one call (from the viewer's click) does, then the watches refetch.
     function allowNow() {
       mcp.callTool("Smartsheet", "get_sheet_summary", windowInput).then(function () {
@@ -1227,6 +1231,12 @@ footer a { color: var(--accent); }
       state.updated = (ev.result.cache && ev.result.cache.storedAt) || Date.now();
       live.rowsAt = state.updated;
       apply();
+    }, { refetchInterval: 600000 });
+    mcp.watchTool("Smartsheet", "get_sheet_summary", undatedInput, function (ev) {
+      if (ev.type === "error") return onErr(ev.error);
+      var p = ev.result && ev.result.payload; if (!p || !p.rows) return;
+      if (p.metadata && p.metadata.isSampled) return; // partial: keep the last complete set
+      live.undated = fromPayload(p); live.undatedAt = (ev.result.cache && ev.result.cache.storedAt) || Date.now(); apply();
     }, { refetchInterval: 600000 });
     mcp.watchTool("Smartsheet", "get_sheet_summary", Object.assign({}, base, {
       columns: ["Task", "Step", "Status", "Owner", "Due Date", "Project", "Notes / Blocker"],
