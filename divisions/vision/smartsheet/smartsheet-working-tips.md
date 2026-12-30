@@ -29,7 +29,20 @@ Mistake: picking the darker purple (index 24, `#D190DA`) for OptiLIFT. It doesn'
 
 **Agenda sheets are flat**, with no collapsible parent rows. To flatten one without scrambling the order, don't batch `outdent`: one update moves the rows as a block and bunches children from different parents together. Instead record the current order, then send one update listing every row except row 1, in that order, each with `siblingId` = row 1's ID. Find child rows with the filter `=COUNT(ANCESTORS([Activity]@row)) > 0`.
 
-**`Who's Involved` holds the presenter's or team's name, never `Notes`.** If the column is a contact list, the API rejects plain text and name-only contacts (it needs an email for each), so make the column a text column (`TEXT_NUMBER`) rather than falling back to Notes. New Agenda sheets should start with it as text. Accelerate agendas use a different layout without this column.
+**`Who's Involved` holds the presenter's or team's name, never `Notes`.** If the column is a contact list, the API rejects plain text and name-only contacts (it needs an email for each), so make the column a text column (`TEXT_NUMBER`) rather than falling back to Notes. New Agenda sheets should start with it as text. Accelerate agendas use a different layout without this column (see below).
+
+**Accelerate agenda columns.** A new Accelerate agenda can still have default headers (`Column2` to `Column7`). In order, the columns are:
+
+| Position | Header on a finished agenda | What goes in it |
+|---|---|---|
+| Primary | `Session` | Short session title, without the tagline |
+| 2 | `Deck Link` | Link to the session's deck |
+| 3 | `Track` | `VIS`, `AES`, `All (AES + VIS)` for shared sessions, or `Internal (Lumenis)` |
+| 4 | `Room Assignment` | Room name |
+| 5 and 6 | `Start`, `End` | Times, such as `9:00 AM` |
+| 7 | `Speaker / KOL Credentials` | Presenters, separated by commas |
+
+Compare with a finished agenda from an earlier city before filling one in. The `Run of Show` sheet can hold the same rows, so check whether a presenter or session change belongs there too, and ask if the request names only one sheet. Observed 2026-12-28 on one 2026 and one 2027 Accelerate agenda.
 
 ## Links, row inserts and formats in the browser grid
 
@@ -72,6 +85,21 @@ Mistake: running Replace All with one cell selected when the old name must stay 
 ## Save after browser edits
 
 Edits made in the Smartsheet grid in a browser stay in that browser until the sheet is saved. Other people and other browser sessions don't see them. This includes rows inserted or filled through right-click > **Edit...**: clicking **OK** on that form doesn't save the sheet. After the last edit, click the **Save** icon at the top left of the toolbar (or press Ctrl+S). It's dark while there are unsaved changes and turns grey once saved. Don't report the work as done until the icon is grey. Leaving or reloading the page before saving throws the edits away. Observed 2026-12-17 on the FY27 budget tracker: two of twelve rows didn't show in another browser until the sheet was saved.
+
+**Table view is different: it saves each change by itself.** This applies when the URL has `newview=true` and the toolbar's view menu says **Table**. There's no Save icon, and pressing Ctrl+S only shows a message that changes save automatically. That also means a reload doesn't throw away a mistake: use Undo, or clear the cell. Still reload and read the values back before reporting the work as done. Observed 2026-12-28 on two Accelerate sheets.
+
+## Filling cells in Table view
+
+Use this to add or fill a few rows when the sheet opens in Table view and the connector isn't available. The Tab steps under [Links, row inserts and formats](#links-row-inserts-and-formats-in-the-browser-grid) were seen in classic Grid view; in Table view, tabbing quickly from cell to cell put a value in the wrong column and dropped the ones after it. Observed 2026-12-28 on two Accelerate sheets.
+
+1. **Insert the rows first.** Click a cell in the row above and press **Ctrl+Alt+I** for a blank row below it, or right-click the row number and choose **Insert 1 row above** or **below**. Take a screenshot and check the blank rows are where you want them.
+2. **Fill one cell at a time.** Click the cell, wait about a second, press **F2**, type the value and press **Tab** to commit. Wait about two seconds, then click the next cell. Don't use Tab to move along the row.
+3. **Check each row in a screenshot** before starting the next, and refill any cell that stayed blank.
+4. **Reload and read back** every row you added.
+
+If someone else has the sheet open (their initial shows at the top right), rows can move while you work, so check the row before each group of edits.
+
+Mistake: filling a whole row with shorter waits. Single cells stayed blank with no error on the sheet.
 
 ## Reading a whole sheet without the connector
 
