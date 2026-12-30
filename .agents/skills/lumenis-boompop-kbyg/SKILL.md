@@ -141,12 +141,10 @@ Saturday, March 6: 3-10 PM
 
 **Check-in and check-out days (every show, every tier).** Always list both, as dates with no times. Check Out is the last exhibit day. Check In depends on when people first need to be onsite:
 
-| Tier | What sets it | After 1 PM | Before 1 PM |
+| Tier | What sets it | 1 PM or later | Before 1 PM |
 |---|---|---|---|
 | 1 | Sales Bootcamp start | Same day as the bootcamp | The day before the bootcamp |
 | 2 and 3 | Exhibit hours start on the first exhibit day | Same day exhibits open | The day before exhibits open |
-
-If the start is exactly 1 PM, use the day before and say so in your report.
 
 **Tier 1 always has a Sales Bootcamp.** If its time isn't in Smartsheet yet, it's still coming; never treat that as no bootcamp. Until then, estimate:
 
