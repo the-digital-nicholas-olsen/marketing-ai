@@ -29,7 +29,7 @@ The steps are the same for both divisions. Only these inputs change:
 | Flight sheet rows | `Division` = `Vision` | `Division` = `Aesthetics` |
 | Rep approval sheet | `VIS Rep Approval - <Event>` | `AES Rep Approval - <Event>` |
 | RSM approval column | `RSM Approval` | `RSM Approved (RSM to complete)`. The AES sheet also has a separate `RSM Approval` column; do not use it for this check |
-| Org chart sheet | `Vision Sales Org Chart` | `AES Sales Org Chart` |
+| Org chart sheet | `VIS Sales Org Chart` | `AES Sales Org Chart` |
 
 Observed 2026-10-28: the AES column's description says marketing only sends a flight to the travel agency when it says `Yes`.
 
@@ -155,7 +155,7 @@ Fictional example: rep Jordan Example has three travelers from Lake Example Eye 
 
 ## Reading the org chart
 
-Look reps up in the division's **sales org chart sheet**, not the PDF. Each is a Smartsheet transcription of one sales page of the org chart (`Vision Sales Org Chart` or `AES Sales Org Chart`), with one row per named person:
+Look reps up in the division's **sales org chart sheet**, not the PDF. Each is a Smartsheet transcription of one sales page of the org chart (`VIS Sales Org Chart` or `AES Sales Org Chart`, both in **Accelerate Series (Master) > Sales Org Charts**), with one row per named person:
 
 | Column | Holds |
 |---|---|
@@ -177,7 +177,7 @@ Find the rep and use `Reports To` and `Manager Cost Center`.
 - Use the same columns in the same order. Don't add columns. Keep `Status` (where present) and `Email` as column formulas.
 - One row per person, grouped by region: each RSM's row first, then that RSM's reports.
 - Leave out vacant (`OPEN`) positions.
-- Name the sheet `<Team> Org Chart`, with no date. Put the chart's edition date in the `Notes` column header instead: `Notes (Last updated YYYY.MM.DD)`.
+- Name the sheet `VIS Sales Org Chart` or `AES Sales Org Chart`, with no date. Put the chart's edition date in the `Notes` column header instead: `Notes (Last updated YYYY.MM.DD)`.
 - Carry forward any name spelling corrections from the previous edition, then run the email check below.
 
 - **Open RSM** (confirmed from the PDF): leave `Sales Manager EMail` and `Cost Center` blank for that region's reps and list them in the review for the reviewer to decide. Never borrow the other division's RSM.

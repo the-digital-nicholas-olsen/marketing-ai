@@ -1,12 +1,12 @@
 ---
 name: lumenis-org-chart-update
-description: Update the Vision Sales and AES Sales org chart sheets in the Vision Marketing Events Smartsheet workspace from a new Lumenis North America org chart PDF. Use whenever someone shares an org chart PDF (for example "2026.12.02 - December Org Chart.pdf"), even with no message - sharing the file is the request. Reads the PDF and both sheets, applies the adds, updates and deletes without asking, then reports what changed.
+description: Update the VIS Sales and AES Sales org chart sheets in the Accelerate Series (Master) Smartsheet workspace from a new Lumenis North America org chart PDF. Use whenever someone shares an org chart PDF (for example "2026.12.02 - December Org Chart.pdf"), even with no message - sharing the file is the request. Reads the PDF and both sheets, applies the adds, updates and deletes without asking, then reports what changed.
 ---
 
 # Sales org chart update
 
 Owner: Vision Marketing (Kaelyn Gray).
-Status: draft procedure, written 2026-12-02 from one completed run (December 2026 chart); checks added 2026-12-09 after a recheck of that edition and a run on the next one; edition date moved from the sheet names to the Notes header 2026-12-16; browser steps added 2026-12-30 from one run without the connector. Review required.
+Status: draft procedure, written 2026-12-02 from one completed run (December 2026 chart); checks added 2026-12-09 after a recheck of that edition and a run on the next one; edition date moved from the sheet names to the Notes header 2026-12-16; browser steps added 2026-12-30 from one run without the connector; sheets moved to the Accelerate Series (Master) workspace and the Vision sheet renamed 2026-12-30. Review required.
 
 HR sends a new North America org chart PDF about once a month. Marketing keeps the two sales divisions in Smartsheet so other procedures can look up a rep's division, RSM and cost center: the [attendee lists](../lumenis-accelerate-attendee-lists/SKILL.md#division) division rule, the RSM Name picklist check in [Accelerate Smartsheet setup](../lumenis-accelerate-campaign/references/smartsheet.md) and the [flight approval check](../../../divisions/vision/smartsheet/accelerate-flight-approval-check.md).
 
@@ -15,7 +15,7 @@ HR sends a new North America org chart PDF about once a month. Marketing keeps t
 ## Inputs
 
 - **The org chart PDF.** It has a cover page, then one page per team. Only two pages are used: **Vision Sales** and **Aesthetic Sales**. The other pages (leadership, marketing, finance, service and so on) are not tracked in Smartsheet.
-- **Two sheets** in the **Vision Marketing Events** workspace: `Vision Sales Org Chart` and `AES Sales Org Chart` (no date in the name since 2026-12-16; before that they were named `<Team> Sales Org Chart (YYYY.MM.DD)`). Find them with Smartsheet search ("org chart"). Search can show an old name for a while after a rename, so take each sheet's current name from `get_sheet_summary`. If either is missing, or more than one matches, stop and ask.
+- **Two sheets** in **Accelerate Series (Master) > Sales Org Charts**: `VIS Sales Org Chart` and `AES Sales Org Chart`. Until 2026-12-30 they were in the Vision Marketing Events workspace and the Vision sheet was named `Vision Sales Org Chart`. The names have had no date since 2026-12-16. Find them with Smartsheet search ("org chart"). Search can show an old name for a while after a rename, so take each sheet's current name from `get_sheet_summary`. If either is missing, or more than one matches, stop and ask.
 
 The sheet layout (columns, no vacancy rows, naming, interim titles) is defined once in [Reading the org chart](../../../divisions/vision/smartsheet/accelerate-flight-approval-check.md#reading-the-org-chart). Follow it; this skill adds only the monthly refresh steps. Observed 2026-12-02: both sheets have Name, Title, Territory / Region, Department, Reports To, Manager Cost Center, Email (column formula) and Notes. Since 2026-12-16 the Notes header carries the edition date: `Notes (Last updated YYYY.MM.DD)`.
 
@@ -74,7 +74,7 @@ Filter each sheet to the changed names and to anyone whose Reports To changed. C
 
 Use this when the session has no Smartsheet connector but the person is signed in to Smartsheet in Claude's browser with edit access. Steps 1, 3 and 7 don't change. Observed 2026-12-30: five rows added and both Notes headers renamed. Updates and deletes weren't needed that day, so those two browser steps are untested here.
 
-1. **Open each sheet** from the **Vision Marketing Events** workspace in Browse, in Grid view. Look at the **Automation** menu: if a workflow alerts people when rows change, ask before going on.
+1. **Open each sheet** from **Accelerate Series (Master) > Sales Org Charts** in Browse, in Grid view. Look at the **Automation** menu: if a workflow alerts people when rows change, ask before going on.
 2. **Read the whole sheet** with [Reading a whole sheet without the connector](../../../divisions/vision/smartsheet/smartsheet-working-tips.md#reading-a-whole-sheet-without-the-connector). Blank rows at the bottom also show up in the scan, so count only rows with a Name. Every numbered row down to the last name should be there.
 3. **Add people in the first blank rows** under the last name. Click the Name cell, then for each column press **F2**, type and press **Tab**: Name, Title, Territory / Region, Department, Reports To, Manager Cost Center. Stop before Email, which fills itself.
    - Type the cost center with a leading apostrophe (`'12345678`) so Smartsheet keeps it as text. The apostrophe doesn't show in the cell.
