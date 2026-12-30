@@ -104,6 +104,7 @@ Add each **Missing** PO from section 3 without asking. Fill the existing PR/PO c
 - Change only the PR/PO cell. Leave Projected Cost, Actual Cost and Notes alone, except where Notes stands in for a missing PR/PO column (below).
 - If no row clearly matches, don't guess. List the PO in the report and ask.
 - Leave off any PO the budget owner has said to keep off that budget.
+- A PO already in the cell is replaced only under [When a PO number changes](#when-a-po-number-changes).
 
 Do not add rows. Obtain the budget owner's approval before adding a missing PR/PO column or changing the layout.
 
@@ -134,7 +135,7 @@ Each primary category has a $0 `Unassigned` budget line for PRs that belong to t
 1. Pull those PRs from both tracking sheets at every status except cancelled, plus cancelled PRs whose PR# is already on the tracker.
 2. **PR# already on the tracker:** don't add another row. Update its PO# and PR Status from the tracking sheet when they differ, so a cancelled PR stops counting in Committed. Change nothing else on the row.
    - Never blank a filled PO#.
-   - If a filled PO# differs from the tracking sheet, or the two tracking sheets show different PO#s for one PR, leave it and ask.
+   - If a filled PO# differs from the tracking sheet, or the two tracking sheets show different PO#s for one PR, follow [When a PO number changes](#when-a-po-number-changes).
 3. **`PR` row with a blank PR#:** that row was added at submission, before the PR had a number. If its Budget Line and amount match and its Budget Item matches the description, fill in PR#, PO#, PR Status and `_PR Amount` from the tracking sheet instead of adding a row. If the match isn't clear, list both and ask. A new PR can take a while to reach the tracking sheet, so list a blank-PR# row with no match only if it's still unmatched on the next run.
 4. **Otherwise add a row** as a child of the event's budget line, matching the existing `PR` rows:
 
@@ -158,9 +159,27 @@ Dr. Example's speaker line for Example Eye Congress says `PR In`, and the tracke
 
 Read back every changed cell and confirm the tracker totals recalculated. On a retry, re-read both sheets and match PR numbers before adding a row.
 
+### When a PO number changes
+
+Rule set by the subject owner on 2026-12-30. A PR's PO can be reissued, for example after a vendor correction. When the tracking sheet shows a different PO# for the same PR#, replace the old PO without asking, whether or not the notes explain the change:
+
+- on the PR's Vision budget tracker row, and
+- on every Master Budget line that cites the old PO for this PR. In a shared reference such as `PO: <number> & <number>`, change only the old number and keep the order.
+
+Report the old PO, the new PO and any reason given in the PR's notes (`Notes` on the 2026 sheet, `Additional Details` on the 2027 sheet). If there's no reason, say so.
+
+Leave both sheets alone and ask only when the new PO isn't clear:
+
+- The two tracking sheets show different PO#s for the PR and the notes don't settle which is current.
+- The new value is malformed, or the same PO# is also on a different PR.
+
+A blank PO# on the tracking sheet isn't a change, so keep the filled one. If other lines cite the old PO for a different PR, leave those lines alone. Rerun section 4 with the new PO's pool. The PR tracking sheets stay read-only.
+
+Example (fictional): the tracker shows PO A for the Example Eye Expo sponsorship and the tracking sheet now shows PO B with no note. Replace A with B on the tracker and on the sponsorship's Master Budget line, and report the change with "no reason given".
+
 ## 9. Report
 
-Give the findings in this order: POs missing from a budget (section 3), budget POs not on a tracking sheet (section 5), then POs over their pool (section 4). Then list what changed in **Added to Master Budgets** (budget, line item, PO# or PR#) and **Added to Budget Tracker** (rows added, PR#s filled in, PO# or PR Status refreshed).
+Give the findings in this order: POs missing from a budget (section 3), budget POs not on a tracking sheet (section 5), then POs over their pool (section 4). Then list what changed in **Added to Master Budgets** (budget, line item, PO# or PR#) and **Added to Budget Tracker** (rows added, PR#s filled in, PO# or PR Status refreshed). List each replaced PO as old PO, new PO and reason.
 
 Report only what needs attention. If nothing does, say so in one line. Leave out:
 
@@ -187,11 +206,18 @@ Use this when the connector isn't available in the session but the person is sig
 
 **Reading.** Open each sheet in classic Grid view. A sheet that opens in Table view (`newview=true`) gives a script 0 rows, so reload it with `?view=grid`. In Grid view the page keeps the whole sheet in its in-memory data model, including collapsed and off-screen rows: tables `gridRow`, `gridColumnDef` (`displayName`) and `gridData` (`gridRowID`, `columnDefID`, `dataString` or `dataNumeric`). Join them in the browser's script tool to get every row, unsampled, and check the row count against the sheet before using it. Find Master Budgets through Smartsheet search or by browsing the workspace, as in section 2.
 
+**Faster reading** (observed 2026-12-30 on a full run). These are page internals, not a supported API. If one is missing, go back to the steps above.
+
+- **Get the open sheet's rows.** `getActiveGrid()` returns the open sheet: `gridColumnSet` (column names in `pvt_displayName`), `gridRowSet` (rows in order) and `gridDataSet` (cells). A cell's values are in `dataSet_currentValue`, in the order given by `parentJsdTable.columnSet`, so look up `gridRowID`, `columnDefID`, `dataString` and `dataNumeric` by name. Skip rows marked `isEmptyRow` or `isFillerRow`.
+- **Get the row link.** A row's `pvt_gridRowMaskedID` is the `<row id>` used under Editing. `pvt_gridRowID` is a different number and isn't the one for the link.
+- **List every Master Budget at once.** The Browse page loads each workspace and folder listing from `/2.0/solutions/browse/workspaces/<id>` and `/2.0/solutions/browse/folders/<id>`. Reading those listings folder by folder from the signed-in page returns each sheet's name and link, so new show folders aren't missed. Use this for reading listings only, never for changes, and skip the template folders.
+- **Compare outside the page.** Save the rows to a private working folder and compare them with a script. Never save them in this repository, and clear anything stored in the browser tab afterwards.
+
 **Editing.** Only the trackers and Master Budgets are edited; the PR tracking sheets stay read-only.
 
 1. Open the sheet with `?view=grid&rowId=<row id>` so it scrolls to the row.
 2. Left-click, then right-click the row number, and choose **Edit...** to open the row's form.
-3. Before typing, check the form's `Row N: <Budget Item>` header and its PR#. The row link sometimes lands on a nearby row, and rows with the same Budget Item text (for example a cancelled PR next to its replacement) are easy to mix up. If it's the wrong row, choose **Cancel**.
+3. Before typing, check the form's `Row N: <Budget Item>` header and its PR#. The row link sometimes lands on a nearby row, and rows with the same Budget Item text (for example a cancelled PR next to its replacement) are easy to mix up. If it's the wrong row, choose **Cancel**. When a script drives the browser, have it read the form's Budget Item and PR# and stop on a mismatch before anything is typed.
 4. Click the field, select all, type the new value, press Tab and confirm the field holds it. Then choose **OK**.
 5. Save (Ctrl+S) after each row, before opening the next link. Leaving the page before saving drops the edit without a warning.
 6. After the last edit, reload and read back every changed cell from the data model (section 8).
