@@ -141,7 +141,7 @@ Saturday, March 6: 3-10 PM
 
 **Look in Smartsheet first, every time you build or update a page.** Check this event's `Agenda` and `Fast Facts` sheets and its rows in the live sprint plan for two things, and report the status of each:
 
-- **Sales Bootcamp room:** booked only when a specific location (a named room or venue) is listed. A time, a task title or "TBD" without a location isn't booked or official.
+- **Sales Bootcamp room:** booked only when a specific location (a named room or venue) is listed. Smartsheet may call it "Sales Huddle": look at that row's Location on the `Agenda` sheet and at `Huddle room:` in the sprint plan's Key Info. A time, a task title, a purchase requisition or "TBD" without a location isn't booked or official.
 - **Hotel room block (Tier 1):** booked only when a hotel name or rooming link is listed, as explained below.
 
 **Check-in and check-out days (every show, every tier).** Always list both, as dates with no times. Check Out is the last exhibit day. Check In depends on when people first need to be onsite:
@@ -217,7 +217,7 @@ Report the hotel's rate, distance and star rating to the requester. Keep hotel r
 The agenda feeds the page, and it's edited outside the page editor. Click **Done**, then **Agenda** in the event's left nav.
 
 1. On a new event, choose **Or create from scratch** in the template dialog.
-2. Read the show's `Agenda` sheet. Skip `Exhibit Hall Open` rows and all exhibit-hours or move-in and move-out times, even if a request says to add them.
+2. Read the show's `Agenda` sheet. Skip `Exhibit Hall Open` rows and all exhibit-hours or move-in and move-out times, even if a request says to add them. Also skip a Sales Bootcamp or Sales Huddle row that has no specific location yet (step 6a).
 3. For each remaining session, click an empty slot in the right day's column and set:
    - **Title:** `<Activity> w/ <Who's Involved>`, for example `Meet The Expert w/ Dr. Example`
    - **Start and End time** from the sheet, in the event's local time zone (shown above the grid)
