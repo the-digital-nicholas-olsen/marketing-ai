@@ -15,15 +15,27 @@ A Smartsheet task stalls on something the connector can't do (change a sheet's v
 
 **Treatment lane rows** (the E7 schedule from the [treatment lane planner](../../../.agents/skills/lumenis-treatment-lane-planner/SKILL.md)) go directly under that day's `Exhibit Hall Hours` row: one row per lane per time block, in time order, with the lanes in order inside each block. Block times follow [Treatment blocks](../../../.agents/skills/lumenis-treatment-lane-planner/SKILL.md#treatment-blocks) in the lane planner.
 
-A one-lane show uses `Clinical Treatments` as the Activity, with no background color, even when the lane offers two devices. With two or three lanes, name each row by lane number and device, and color it by device; lane numbers follow the order Kaelyn gives the lanes. The full three-lane set:
+Name the rows by what the show offers, and use the same name for the session in BoomPop (tiers are in the [trade show planner](trade-show-planner.md)):
+
+| Show | `Activity` |
+|---|---|
+| Tier 1 with more than one lane | `[Device] Treatments: Lane [#]`, one row per lane |
+| Tier 1 with one lane that offers two devices (AAO Ophthalmology) | `OptiLIFT or TriLIFT Treatments` |
+| Tier 2 and Tier 3 | `OptiLIFT Treatments`; these shows offer only OptiLIFT |
+
+Don't use the older names `Clinical Treatments` or `Treatments – Lane 1: OptiLIFT` (changed 2026-12-30). One-lane rows are light purple, like OptiLIFT below. With two or three lanes, color each row by device; lane numbers follow the order Kaelyn gives the lanes. The full three-lane set:
 
 | Activity | Background | Palette index | Format descriptor |
 |---|---|---|---|
-| `Treatments – Lane 1: OptiLIFT` | light purple `#EBC7EF` | 16 | `,,,,,,,,,16,,,,,,,` |
-| `Treatments – Lane 2: TriLIFT` | light pink `#FFCCD2` | 11 | `,,,,,,,,,11,,,,,,,` |
-| `Treatments – Lane 3: OptiLIGHT` | light blue `#B9DDFC` | 15 | `,,,,,,,,,15,,,,,,,` |
+| `OptiLIFT Treatments: Lane 1` | light purple `#EBC7EF` | 16 | `,,,,,,,,,16,,,,,,,` |
+| `TriLIFT Treatments: Lane 2` | light pink `#FFCCD2` | 11 | `,,,,,,,,,11,,,,,,,` |
+| `OptiLIGHT Treatments: Lane 3` | light blue `#B9DDFC` | 15 | `,,,,,,,,,15,,,,,,,` |
 
-Put the booth in `Location` and the start and end times in `Start` and `End`, and leave `Who's Involved` blank until clinical trainers or KOLs are confirmed. Set the format on the row (it colors the blank cells) and on every cell that has a value. To insert the rows, send one `add_rows` call per day with `siblingId` = that day's `Exhibit Hall Hours` row; the rows land below it in the order sent. When the last block of the day is shorter so treatments end 20 minutes before the hall closes, say so in `Notes` (for example `40-min block: treatments end 20 min before the hall closes at 6:00 PM`).
+**Booth number.** Always put the booth number in `Location` (`Booth #123`) when the show's `Fast Facts` sheet has one, without being asked. If there's no number yet, leave `Location` as it is and say so; never guess, and don't mistake the booth size for the number.
+
+**Approval.** `Who's Involved` shows whether a treatment row is approved, and [BoomPop Know Before You Go](../../../.agents/skills/lumenis-boompop-kbyg/SKILL.md#7-build-the-agenda) imports only approved rows. Leave it blank until Kaelyn says the show's clinical treatment schedule is approved, then enter `Clinical Trainer` on its treatment rows. Put the trainer's name there instead once it's known, and a doctor's name on a block a doctor covers. Don't replace a name that's already there with `Clinical Trainer`.
+
+Put the start and end times in `Start` and `End`. Set the format on the row (it colors the blank cells) and on every cell that has a value. To insert the rows, send one `add_rows` call per day with `siblingId` = that day's `Exhibit Hall Hours` row; the rows land below it in the order sent. When the last block of the day is shorter so treatments end 20 minutes before the hall closes, say so in `Notes` (for example `40-min block: treatments end 20 min before the hall closes at 6:00 PM`).
 
 Mistake: picking the darker purple (index 24, `#D190DA`) for OptiLIFT. It doesn't match the light pink and blue.
 
