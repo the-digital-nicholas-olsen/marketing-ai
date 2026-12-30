@@ -53,7 +53,7 @@ If the session has no connector for one of the systems, use the browser. See [Sm
 ## Starting a new year
 
 - **Smartsheet:** each year gets its own new sheet, `<year> Event Schedule`, in the Vision Marketing Events workspace. If it doesn't exist yet, ask Kaelyn before creating it.
-- **Asana:** every year stays in the same **VISION TRADESHOWS** project. Add a section named for the year and put it at the top of the project, above the earlier years and any other section. Don't create a new project.
+- **Asana:** every year stays in the same **VISION TRADESHOWS** project. The newest year is always at the top: add a section named for the new year and put it above the earlier years and any other section (2028 goes above 2027). Don't create a new project.
 
 Leave the earlier year's sheet and section as they are.
 
