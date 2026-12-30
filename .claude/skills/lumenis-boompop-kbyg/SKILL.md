@@ -27,7 +27,7 @@ The Know Before You Go is the guest-facing page attendees land on from the invit
 10. **Devices come from the event schedule.** The `DEVICES` column fills whichever devices slot the reference uses:
     - Tier 3: a *Devices Onsite* item in Important Information.
     - Tiers 1 and 2: a *Participating KOLs & Devices* section (the repurposed Welcome Note). Put `@ Booth` in bold and underlined, then a bulleted list of the devices as listed. Hide the section's logo image, as the references do. Add no counts the schedule doesn't give. Add *Confirmed KOLs* only when the Agenda sheet names them.
-11. **Always include Lodging; never hide it.** Fill it from step 6a, which overrides the reference's wording. Set *Key Details → Location* to the venue, not the hotel. If the section already has a hotel someone chose, leave the hotel and dates. Bracket only what you couldn't find: `[Hotel Name]`, `[X] miles`, `[Date]`. These placeholders show on the live page, so list them in your report to be filled before invites go out. **Tier 1 with the room block not booked yet:** instead of `[Hotel Name]`, set the *Hotel name* field to `Room Block Details Coming Soon` and add `Hotel room block details are coming soon.` to the body. Keep any check-in and check-out dates already there, and make sure the section isn't hidden. Replace the notice when the hotel is booked.
+11. **Always include Lodging; never hide it.** Fill it from step 6a, which overrides the reference's wording. Set *Key Details → Location* to the venue, not the hotel. If the section already has a hotel someone chose, leave the hotel and dates. Bracket only what you couldn't find: `[Hotel Name]`, `[X] miles`, `[Date]`. These placeholders show on the live page, so list them in your report to be filled before invites go out. **Tier 1: assume the hotel is not booked** unless the requester says it is. Until then, instead of `[Hotel Name]`, set the *Hotel name* field to `Room Block Details Coming Soon` and add `Hotel room block details are coming soon.` to the body. Keep any check-in and check-out dates already there, and make sure the section isn't hidden. Replace the notice only when the requester says the hotel is booked.
 
 ## Inputs
 
@@ -139,7 +139,7 @@ Saturday, March 6: 3-10 PM
 
 ### 6a. Fill the Lodging section
 
-**Tier 1:** the team stays in a room block. Use the booked hotel, or the "coming soon" notice in Rule 11.
+**Tier 1:** the team stays in a room block. Assume it isn't booked and use the "coming soon" notice in Rule 11, without asking. Name a hotel only when the requester says it's booked. A hotel name or rooming link in Smartsheet or on last year's page doesn't count; mention it in your report instead.
 
 **Tiers 2 and 3:** attendees book their own rooms in Brex, so recommend one hotel. This replaces show housing sites such as onPeak, unless the event owner asks for one.
 
