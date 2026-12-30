@@ -5,7 +5,7 @@
 - Systems: the `<year> Event Schedule` sheet in the Vision Marketing Events workspace in Smartsheet, and the **VISION TRADESHOWS** project in Asana. Links and IDs remain in the internal work system.
 - Subject owner: Kaelyn Gray; maintainer: @the-digital-nicholas-olsen.
 - Status: draft for review.
-- Source and review: the two-tracker rule is Kaelyn Gray's instruction, 2026-12-30. The field mapping was observed by reading both 2027 trackers the same day. Revalidate column, field and option names before operational use.
+- Source and review: the two-tracker rule and its trade-shows-only scope are Kaelyn Gray's instructions, 2026-12-30. The field mapping was observed by reading both 2027 trackers the same day. Revalidate column, field and option names before operational use.
 
 ## Use this when
 
@@ -16,7 +16,7 @@
 
 1. **A new trade show goes in both trackers.** Add the row in Smartsheet and the task in Asana as one job.
 2. **An update to one goes in the other too.** This covers every field in the mapping below.
-3. **Trade shows only.** On the 2027 trackers, Accelerates, webinars and internal meetings are on the event schedule but not in the Asana project. Don't add them to Asana unless asked.
+3. **Trade shows only.** Accelerates, webinars and internal meetings stay on the event schedule and out of the Asana project.
 4. **If the trackers already disagree, stop and ask** which one is right. Don't overwrite either one by guessing.
 
 ## Required inputs
