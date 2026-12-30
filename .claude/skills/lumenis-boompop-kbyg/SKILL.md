@@ -33,7 +33,7 @@ The Know Before You Go is the guest-facing page attendees land on from the invit
 
 - The show's name and city.
 - The **Vision Marketing Events** Smartsheet workspace: the `<year> Event Schedule` row, and the show folder's `Fast Facts` and `Agenda` sheets.
-- For Tiers 2 and 3, Brex travel search, signed in by the person running this, and the company's nightly hotel limit for the city (before taxes). Ask Kaelyn for the limit if you don't have it.
+- For Tiers 2 and 3, Brex travel search, signed in by the person running this. The nightly limits are in step 6a.
 - Organizer access to BoomPop, signed in by the person running this. Never ask for or type a password. If an event opens as a guest RSVP page, open it from **Lumenis Hub** (top nav) → All Events.
 
 Guest lists, invite links, hotel details and real show data stay in BoomPop and Smartsheet, never in this repository.
@@ -146,7 +146,7 @@ Saturday, March 6: 3-10 PM
 1. **Work out the dates.** Check In is the day before exhibits open. Check Out is the last exhibit day. Give dates only, no times.
 2. **Search Brex, view only.** Go to Travel → Add booking → hotels, and enter the venue and those dates. Never book, save, request a limit or change a setting.
 3. **Filter** to 3 and 4 stars. Leave **Show out of policy** off. Start with a radius of 3 miles, sort by **Closest distance**, and widen to 5, then 10 miles only if nothing fits. The radius runs a new search; other filters may only sort through hotels already loaded, so don't trust "closest" on a wide radius.
-4. **Pick the closest hotel** whose nightly rate before taxes is at or under the city's limit. Brex's own policy cap can be lower than the limit, so a closer hotel under the limit may be hidden. If nothing qualifies, leave the brackets in and report the closest options.
+4. **Pick the closest hotel** whose nightly rate before taxes is at or under the city's limit in the table below. Brex's own policy cap can be lower than the limit, so a closer hotel under the limit may be hidden. If nothing qualifies, leave the brackets in and report the closest options.
 5. **Fill the section.** *Hotel name* (the headline): `Book your hotel independently via Brex`. Body, with the first line bold and underlined:
 
 ```text
@@ -162,7 +162,22 @@ Please do not depart the event until exhibit hours conclude.
 6. **Tier 2 only:** start the last paragraph with `Booth Captain will be in touch with sales reps to schedule Sales Bootcamp.`
 7. **Photos:** the hotel is only a recommendation, so don't show photos of one hotel. Use generic city photos, or the map alone. The Hotel section has no photo control of its own: when it's linked to a BoomPop hotel listing, it shows that hotel's gallery and a **View Details** link. Changing the name or location doesn't unlink it. If a gallery of the wrong hotel appears, report it so BoomPop support can unlink it. Clearing the location makes the page show the linked hotel's address, so always set the venue.
 
-Report the hotel's rate, distance and star rating to the requester. Keep rates off the page and out of this repository.
+**Nightly limits, before taxes** (from Kaelyn, 2026-12-30):
+
+| City | Limit per night |
+|---|---|
+| New York, NY | $320 |
+| Washington, DC | $320 |
+| San Francisco, CA | $290 |
+| San Jose, CA | $290 |
+| Hawaii | $260 |
+| Boston, MA | $240 |
+| Chicago, IL | $240 |
+| Los Angeles, CA | $240 |
+| San Diego, CA | $240 |
+| Anywhere else | $200 |
+
+Report the hotel's rate, distance and star rating to the requester. Keep hotel rates off the page and out of this repository.
 
 ### 7. Build the agenda
 
