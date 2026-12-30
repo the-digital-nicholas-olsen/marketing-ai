@@ -27,7 +27,7 @@ The Know Before You Go is the guest-facing page attendees land on from the invit
 10. **Devices come from the event schedule.** The `DEVICES` column fills whichever devices slot the reference uses:
     - Tier 3: a *Devices Onsite* item in Important Information.
     - Tiers 1 and 2: a *Participating KOLs & Devices* section (the repurposed Welcome Note). Put `@ Booth` in bold and underlined, then a bulleted list of the devices as listed. Hide the section's logo image, as the references do. Add no counts the schedule doesn't give. Add *Confirmed KOLs* only when the Agenda sheet names them.
-11. **Always include Lodging; never hide it.** Fill it from step 6a, which overrides the reference's wording. Set *Key Details → Location* to the venue, not the hotel. If the section already has a hotel someone chose, leave the hotel and dates. Bracket only what you couldn't find: `[Hotel Name]`, `[X] miles`, `[Date]`. These placeholders show on the live page, so list them in your report to be filled before invites go out. **Tier 1: assume the hotel is not booked** unless this event's Smartsheet has a hotel name or rooming link, or the requester says it's booked. Until then, instead of `[Hotel Name]`, set the *Hotel name* field to `Room Block Details Coming Soon` and add `Hotel room block details are coming soon.` to the body. Keep any check-in and check-out dates already there, and make sure the section isn't hidden. Replace the notice as soon as either one shows it's booked.
+11. **Always include Lodging; never hide it.** Fill it from step 6a, which overrides the reference's wording. Set *Key Details → Location* to the venue, not the hotel. If the section already has a hotel someone chose, leave the hotel and dates. Bracket only what you couldn't find: `[Hotel Name]`, `[X] miles`, `[Date]`. These placeholders show on the live page, so list them in your report to be filled before invites go out. **Tier 1: assume the hotel is not booked** unless this event's Smartsheet has a hotel name or rooming link, or the requester says it's booked. Until then, instead of `[Hotel Name]`, set the *Hotel name* field to `Room Block Details Coming Soon` and use the Tier 1 body in step 6a. Make sure the section isn't hidden. Replace the notice as soon as either one shows it's booked.
 
 ## Inputs
 
@@ -139,11 +139,41 @@ Saturday, March 6: 3-10 PM
 
 ### 6a. Fill the Lodging section
 
+**Check-in and check-out days (every show, every tier).** Always list both, as dates with no times. Check Out is the last exhibit day. Check In depends on when people first need to be onsite:
+
+| Tier | What sets it | After 1 PM | Before 1 PM |
+|---|---|---|---|
+| 1 | Sales Bootcamp start | Same day as the bootcamp | The day before the bootcamp |
+| 2 and 3 | Exhibit hours start on the first exhibit day | Same day exhibits open | The day before exhibits open |
+
+If the start is exactly 1 PM, use the day before and say so in your report.
+
+**Tier 1 always has a Sales Bootcamp.** If its time isn't in Smartsheet yet, it's still coming; never treat that as no bootcamp. Until then, estimate:
+
+- Exhibits open early in the day: the bootcamp is likely late afternoon the day before, so people check in that same day.
+- Exhibits open later in the day: the bootcamp is likely that morning, so people check in the night before.
+
+Either way, the estimated Check In is **the day before exhibits open**. Report it as an estimate, and don't put a bootcamp time on the page. When the real time arrives, recheck Check In against the table and add the bootcamp to the agenda.
+
+If a Tier 2 or 3 show has no exhibit hours yet, use the day before the first exhibit day and report it as an estimate.
+
 **Tier 1:** the team stays in a room block. Check this event's own Smartsheet (its `Fast Facts` sheet and its rows in the sprint plan). A hotel name or rooming link there counts as booked, and so does the requester saying so: put that hotel and link on the page. Otherwise assume it isn't booked and use the "coming soon" notice in Rule 11, without asking. Check the event name and year first: another show's sheet or last year's page doesn't count. Neither does the sprint plan's E3 task title, "A hotel room block is booked for the team": that's the goal, so look for an actual hotel name or link in the row's Key Info.
+
+Use this body on every Tier 1 page, with the first line bold and underlined. Once the hotel is booked, replace the "coming soon" line with the hotel name and booking link, and keep the rest:
+
+```text
+ROOMING INSTRUCTIONS
+Hotel room block details are coming soon.
+
+Check In: [Date]
+Check Out: [Date]
+
+Please do not depart the event until exhibit hours conclude.
+```
 
 **Tiers 2 and 3:** attendees book their own rooms in Brex, so recommend one hotel. This replaces show housing sites such as onPeak, unless the event owner asks for one.
 
-1. **Work out the dates.** Check In is the day before exhibits open. Check Out is the last exhibit day. Give dates only, no times.
+1. **Work out the dates** from the check-in table above.
 2. **Search Brex, view only.** Go to Travel → Add booking → hotels, and enter the venue and those dates. Never book, save, request a limit or change a setting.
 3. **Filter** to 3 and 4 stars. Leave **Show out of policy** off. Start with a radius of 3 miles, sort by **Closest distance**, and widen to 5, then 10 miles only if nothing fits. The radius runs a new search; other filters may only sort through hotels already loaded, so don't trust "closest" on a wide radius.
 4. **Pick the closest hotel** whose nightly rate before taxes is at or under the city's limit in the table below. Brex's own policy cap can be lower than the limit, so a closer hotel under the limit may be hidden. If nothing qualifies, leave the brackets in and report the closest options.
