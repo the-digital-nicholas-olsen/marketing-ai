@@ -23,7 +23,7 @@ The devices brought to every show are standard. Copy the last show's list and as
 
 ## E14 Registration desk (T-7)
 
-Usually staffed by back office (asked for at E4). Training covers:
+Ask back office who will staff the desk; it's usually their team. Training covers:
 
 1. OneTap check-in on their phone.
 2. The self-registration OneTap QR sign for walk-ups (the same sign at every show).
