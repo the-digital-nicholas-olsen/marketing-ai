@@ -50,6 +50,12 @@ Avoid: uploading to OneDrive and only then asking about the rest, or publishing 
 | Different piece | Different controlled piece or content: add a separate asset. |
 | Unclear | Keep the uncertainty in `Notes`; do not retire or declare an exact match on a guess. |
 
+**Two versions with the same control ID and revision.** A piece is sometimes updated without a new revision letter, so a matching control ID and revision doesn't prove two files are the same version. Compare the copyright year, the cover (logos and product names) and the modified date. If they differ, ask which one is current unless the requester has already said.
+
+Before you archive the older version or move its record, open every link on that record, including SharePoint, Mimeo, Modus and PartnerZone. One record can hold links to both versions. Keep the links that open the current version on the current record, and archive only the links that open the older one. If you can't open a link, or can't tell which version it shows, say so in `Notes`. In `Notes` on both records, say how to tell the versions apart, for example "copyright 2025, Duet and Trio logos on the cover".
+
+Example: two Digital Duet brochures both read PB-00022530 Rev D. The 2025 one has the Duet and Trio logos on its cover, and the 2026 one has only the Duet logo. The older record's SharePoint links opened the 2025 file, but its Mimeo links opened the 2026 design, so the Mimeo links moved to the current record before the older one was archived.
+
 ## File names
 
 New files only; do not rename existing files.
@@ -101,6 +107,19 @@ Reps see Modus in the rep app (`web.gomodus.com`), which has no upload. Uploads 
 3. Open the new asset from the Library. Set **Title** to the rep-facing name (for example `triLIFT for Eye Care - Practice Brochure`). The file name can stay as uploaded.
 4. Under **Categories**, switch the group to **Vision** (it opens on Aesthetics), search for the product and tick the category reps browse, for example Dry Eye Portfolio › triLift › triLIFT 2.0 › Essential Sales Tools. Save the categories, then **Save** the asset.
 5. Check it in the rep app: the category lists the new title and the viewer shows the right pages. Record the rep-app media link (`https://web.gomodus.com/#media/<id>/<category path>`) in the `Modus` column of the asset's library row.
+
+### Replace a file already in Modus
+
+When a newer version replaces a piece that is already in Modus, replace the file on the existing asset instead of adding a new one. The title, category and rep-app link stay the same, so links that reps have saved open the new version. Get a yes first: this takes the old version off Modus.
+
+1. Open the asset in the rep app and confirm it shows the old version. Note the number after `#media/` in its address.
+2. In Media Manager, open `https://lumenis.gomodus.com/media/<number>` and check that the title matches.
+3. Under **File**, the person clicks **Replace file** and picks the new digital PDF. The file picker rule in step 2 of [Add to Modus](#add-to-modus) applies here too.
+4. Check the file name in the upload window, then choose **Upload**. Wait for the thumbnail to show the new cover, then choose **Save** at the bottom of the page.
+5. Reload the asset in the rep app. Confirm the new cover, the title, the category and the file name (under **View Info**).
+6. Put the Modus link on the current version's record and take it off the older version's record.
+
+If Media Manager stays blank while it loads, open it in a new tab. If it then asks for a sign-in, the person signs in.
 
 ## Verify selected platform copies
 
