@@ -137,6 +137,8 @@ Do this in the same run as the content-hub catalog update:
 
 Build and publish the new revision as above. Set the older revision's marketplace products to **Inactive** only when the person authorizes retiring it, and don't delete them or the library item. Update the catalog lifecycle as in [Retire an old version](adding-content.md#retire-an-old-version). For Vision, also put the new revision in every Mimeo closing folder, Tradeshow in a Box and rep kit that held the old one, and update the Print Planner's Internal Draft and Mimeo Cart sheets. Then, with the same authorization, archive the old Mimeo document; don't delete it. See [swap a revision everywhere it's ordered](adding-content.md#swap-a-revision-everywhere-its-ordered-vision).
 
+**Size and kit fit.** Before swapping, compare the new document's page size and finishing with the old one's. On 2026-12-28 Mimeo refused to add an A4 trifold (special instruction MIM-D-5052) to a bundle that already held the Letter trifold (LUM-D-0102), saying its special instructions were "incompatible with the bundle attribute". Cancel without saving, and ask the owner for a Letter-size print file or another decision. Don't change the finishing or take the old piece out of the kit to get past the message. Only that one bundle was tried, so whether a `Kit` accepts the A4 trifold isn't known.
+
 ## Build a closing folder kit
 
 A closing folder is a Mimeo kit that a rep orders to close a sale for one product. It bundles existing library items. Nothing is uploaded or printed to build it, and it never goes to a marketplace because it holds a quote.
