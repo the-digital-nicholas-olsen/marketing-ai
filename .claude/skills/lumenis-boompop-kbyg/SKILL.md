@@ -139,7 +139,7 @@ Saturday, March 6: 3-10 PM
 
 ### 6a. Fill the Lodging section
 
-**Tier 1:** the team stays in a room block. Check this event's own Smartsheet (its `Fast Facts` sheet and its rows in the sprint plan). A hotel name or rooming link there counts as booked, and so does the requester saying so: put that hotel and link on the page. Otherwise assume it isn't booked and use the "coming soon" notice in Rule 11, without asking. Check the event name and year first: another show's sheet or last year's page doesn't count.
+**Tier 1:** the team stays in a room block. Check this event's own Smartsheet (its `Fast Facts` sheet and its rows in the sprint plan). A hotel name or rooming link there counts as booked, and so does the requester saying so: put that hotel and link on the page. Otherwise assume it isn't booked and use the "coming soon" notice in Rule 11, without asking. Check the event name and year first: another show's sheet or last year's page doesn't count. Neither does the sprint plan's E3 task title, "A hotel room block is booked for the team": that's the goal, so look for an actual hotel name or link in the row's Key Info.
 
 **Tiers 2 and 3:** attendees book their own rooms in Brex, so recommend one hotel. This replaces show housing sites such as onPeak, unless the event owner asks for one.
 
