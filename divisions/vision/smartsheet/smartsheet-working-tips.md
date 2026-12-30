@@ -7,7 +7,7 @@
 
 ## Use this when
 
-A Smartsheet task stalls on something the connector can't do (change a sheet's view, move a folder, fit column widths), when a campaign template has to be copied into the live sprint plan without the connector, the connector isn't available and a sheet has to be read, or rows are being added to a show's `Agenda` sheet.
+A Smartsheet task stalls on something the connector can't do (change a sheet's view, move a folder, fit column widths), when a campaign template has to be copied into the live sprint plan without the connector, the connector isn't available and a sheet has to be read, many rows need the same change in the browser, or rows are being added to a show's `Agenda` sheet.
 
 ## Agenda sheets
 
@@ -109,6 +109,28 @@ Before starting, check that the live sheet has every template column, that the c
 After Tab or a save the grid can shift sideways, so a click at the same spot hits another column. Take a new screenshot and check the column heading before every fill or paste. If a fill lands in the wrong place, reload without saving to throw it away.
 
 Mistakes: typing a date or formula into a selected cell without F2 (nothing is entered); filling before checking which column is selected; leaving formulas in the date columns, so later date moves can't be typed or logged.
+
+## Updating many rows at once without the connector
+
+Use this when the same columns have to change on dozens of rows, the connector isn't available, and the person is signed in to Smartsheet in the browser with edit access. Marking a batch of files as archived in the content library sheets is one example. For one or two rows, use [the row's Edit form](#several-cells-on-one-row-the-rows-edit-form). Observed 2026-12-28 on the content library Catalog and Placements sheets.
+
+Before starting, have the list of row numbers, the old and new value for each column, and the number of matches to expect. If a row on the list can't be matched to its item with certainty, leave it out and report it.
+
+1. **Take a before copy.** Read the whole sheet as in [Reading a whole sheet](#reading-a-whole-sheet-without-the-connector) and keep the cell values, so the result can be compared cell by cell.
+2. **Filter to the rows.** Set a value the target rows will share, such as today's `Last Checked`, then create a filter on it. Don't share the filter. Other people's rows can match too: list what the filter shows and mark the rows that must not change.
+3. **Select only the target cells.** Work one column at a time, and select around the rows that must not change. Check the first cell, the last cell and the `COUNT` at the bottom right before each replacement. Rows hidden by the filter inside the selection were not changed.
+4. **Replace, and compare the count.** Press **Ctrl+F** and use **Replace All**. The number replaced must equal the number expected. If it doesn't, undo and find out why before going on.
+5. **Add text to the start of existing notes.** For each cell press **F2**, **Ctrl+Home**, type a short marker that appears nowhere else on the sheet (such as `qaq`) and a space, then press **Return**, which commits and moves down one visible row. Use a different marker for each group of rows that needs different wording. Then replace each marker with its full text. The earlier note stays after it.
+6. **Compare with the before copy.** Turn the filter off, read the whole sheet again and list every cell that differs. Only the planned rows and columns should be there, and no markers should be left.
+7. **Clean up and read back.** Save, delete your own filter, save again, reload and check the rows once more.
+
+**The Replace box holds 250 characters.** Longer text is cut without a warning, so count it first. Put anything longer in the cell by hand.
+
+**Links stored as plain URL text** can be changed this way (for example the folder part of a SharePoint address, where a space is `%20`). Open one or two afterwards, or report them as not yet opened.
+
+Example: 40 rows move from `5 Sales` to `7 Archive`. Selecting `Folder` and `Library Path` for those rows and replacing `5 Sales` should report 80 matches, two per row.
+
+Mistakes: replacing a folder name without selecting the column first, which also changed `SSD Path`; pasting a note over 250 characters, which cut off the end; and trusting the replacement count alone, since it doesn't show which cells changed.
 
 ## Mistakes to avoid
 
