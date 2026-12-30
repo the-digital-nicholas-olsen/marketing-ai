@@ -22,17 +22,18 @@ The Know Before You Go is the guest-facing page attendees land on from the invit
 5. **The page is the guests' single source of truth.** When a detail changes, update the page.
 6. **Mark internal pages as internal.** Team pages carry a line in the opening section saying the page is for internal team members only and isn't to be shared.
 7. **Preview as Guest before you finish.** Edit Mode shows hidden sections and placeholders guests never see, so it always looks more complete than the real page.
-8. **Every page gets the full finish, unasked.** Building the agenda, setting up the RSVP, copying the invite link and filing it in Fast Facts are all part of the job. The page isn't done until they are.
+8. **Every page gets the full finish, unasked, from the first request.** As soon as the BoomPop page is started (or step E6 of the show's sprint plan is run), do all of it in one pass without waiting to be reminded: the hotel lookup and Lodging section for the show's tier (step 6a), the agenda, the RSVP and its Tier 1 room block question, the invite link and filing it in Fast Facts. The page isn't done until they are. This doesn't widen what needs approval: sending invitations, booking and the other limits in Boundaries still need a person.
 9. **Mirror the reference page, and never touch it.** Copy structure, wording, formatting and hidden sections from the page picked in step 2. That page is view only: never click a pencil, eye, arrow or Save on it. Put only the new show's own details into its slots. Leave out items the new show has no information for, and add nothing the reference lacks.
 10. **Devices come from the event schedule.** The `DEVICES` column fills whichever devices slot the reference uses:
     - Tier 3: a *Devices Onsite* item in Important Information.
     - Tiers 1 and 2: a *Participating KOLs & Devices* section (the repurposed Welcome Note). Put `@ Booth` in bold and underlined, then a bulleted list of the devices as listed. Hide the section's logo image, as the references do. Add no counts the schedule doesn't give. Add *Confirmed KOLs* only when the Agenda sheet names them.
-11. **Always include Lodging; never hide it.** Use the reference's wording. Where hotel details aren't in Smartsheet, keep the sentences and bracket the variable parts: `[Hotel Name]`, `[X] miles`, `[Date]`, `[Time]`, `[Day, Date]`, `[Name]`. Set *Key Details → Location* to the venue. If the section already has real hotel details, leave them. These placeholders show on the live page, so list them in your report to be filled before invites go out. **Tier 1 with the room block not booked yet:** instead of `[Hotel Name]`, set the *Hotel name* field to `Room Block Details Coming Soon` and add `Hotel room block details are coming soon.` to the body. Keep any check-in and check-out dates already there, and make sure the section isn't hidden. Replace the notice when the hotel is booked.
+11. **Always include Lodging; never hide it.** Fill it from step 6a, which overrides the reference's wording. Set *Key Details → Location* to the venue, not the hotel. If the section already has a hotel someone chose, leave the hotel and dates. Bracket only what you couldn't find: `[Hotel Name]`, `[X] miles`, `[Date]`. These placeholders show on the live page, so list them in your report to be filled before invites go out. **Tier 1 with the room block not booked yet:** instead of `[Hotel Name]`, set the *Hotel name* field to `Room Block Details Coming Soon` and add `Hotel room block details are coming soon.` to the body. Keep any check-in and check-out dates already there, and make sure the section isn't hidden. Replace the notice when the hotel is booked.
 
 ## Inputs
 
 - The show's name and city.
 - The **Vision Marketing Events** Smartsheet workspace: the `<year> Event Schedule` row, and the show folder's `Fast Facts` and `Agenda` sheets.
+- For Tiers 2 and 3, Brex travel search, signed in by the person running this, and the company's nightly hotel limit for the city (before taxes). Ask Kaelyn for the limit if you don't have it.
 - Organizer access to BoomPop, signed in by the person running this. Never ask for or type a password. If an event opens as a guest RSVP page, open it from **Lumenis Hub** (top nav) → All Events.
 
 Guest lists, invite links, hotel details and real show data stay in BoomPop and Smartsheet, never in this repository.
@@ -103,7 +104,7 @@ Hover a section for its controls: ↑ / ↓ to move, pencil to edit, eye to show
 | Who's Going | Leave as is |
 | Point of Contact | Leave as is, but check the mobile number |
 | Workspace | **Event Venue Information.** Put the venue in *Meeting space name* and *Key Details → Location*. Body: travel guidance, rooming, huddles and exhibit hours |
-| Hotel | **Lodging Information.** Never hide it (Rule 11) |
+| Hotel | **Lodging Information.** Never hide it (Rule 11). Fill it from step 6a |
 | Agenda | Hide while empty; show it after step 7 |
 | Welcome Note | **Participating KOLs & Devices** (Rule 10). Hide it only if the schedule lists no devices |
 | Frequently Asked Questions | **FAQ FOR ATTENDEES.** Cut the generated questions down to the reference's |
@@ -135,6 +136,33 @@ Friday, March 5
 **Exhibitor Move-Out**
 Saturday, March 6: 3-10 PM
 ```
+
+### 6a. Fill the Lodging section
+
+**Tier 1:** the team stays in a room block. Use the booked hotel, or the "coming soon" notice in Rule 11.
+
+**Tiers 2 and 3:** attendees book their own rooms in Brex, so recommend one hotel. This replaces show housing sites such as onPeak, unless the event owner asks for one.
+
+1. **Work out the dates.** Check In is the day before exhibits open. Check Out is the last exhibit day. Give dates only, no times.
+2. **Search Brex, view only.** Go to Travel → Add booking → hotels, and enter the venue and those dates. Never book, save, request a limit or change a setting.
+3. **Filter** to 3 and 4 stars. Leave **Show out of policy** off. Start with a radius of 3 miles, sort by **Closest distance**, and widen to 5, then 10 miles only if nothing fits. The radius runs a new search; other filters may only sort through hotels already loaded, so don't trust "closest" on a wide radius.
+4. **Pick the closest hotel** whose nightly rate before taxes is at or under the city's limit. Brex's own policy cap can be lower than the limit, so a closer hotel under the limit may be hidden. If nothing qualifies, leave the brackets in and report the closest options.
+5. **Fill the section.** *Hotel name* (the headline): `Book your hotel independently via Brex`. Body, with the first line bold and underlined:
+
+```text
+Rooming Information
+Please book your room via Brex. We recommend [Hotel Name] — [X] miles away from the venue — or another suitable hotel in reasonable distance that aligns with the company travel policy. Please try to coordinate with your team mates.
+
+Check In: [Date]
+Check Out: [Date]
+
+Please do not depart the event until exhibit hours conclude.
+```
+
+6. **Tier 2 only:** start the last paragraph with `Booth Captain will be in touch with sales reps to schedule Sales Bootcamp.`
+7. **Photos:** the hotel is only a recommendation, so don't show photos of one hotel. Use generic city photos, or the map alone. The Hotel section has no photo control of its own: when it's linked to a BoomPop hotel listing, it shows that hotel's gallery and a **View Details** link. Changing the name or location doesn't unlink it. If a gallery of the wrong hotel appears, report it so BoomPop support can unlink it. Clearing the location makes the page show the linked hotel's address, so always set the venue.
+
+Report the hotel's rate, distance and star rating to the requester. Keep rates off the page and out of this repository.
 
 ### 7. Build the agenda
 
@@ -209,7 +237,7 @@ Both systems get the item in the same pass. Check each agenda for a matching ses
 ## When an input is missing (fictional examples)
 
 - **Successful run.** "Create KBYG for Example Eye Expo, Springfield." The schedule row gives the dates, venue, Tier 2 and two devices. The agent mirrors the latest completed Tier 2 page, builds the agenda, previews as guest, files the invite link in Fast Facts and reports the reference page used.
-- **No hotel details.** Fast Facts has no rooming link. The Lodging section stays visible with `[Hotel Name]` and `[Date]` placeholders, and the report lists them to fill before invites go out.
+- **No hotel qualifies.** For a Tier 2 show, Brex has no 3 or 4 star hotel within 10 miles at or under the limit. The Lodging section stays visible with the dates filled and `[Hotel Name]` and `[X] miles` in brackets, and the report lists the closest options for the event owner to choose from.
 - **No tier.** The show's Tier is `-`. The agent stops and asks which reference page to use.
 - **Blank venue.** The VENUE cell is empty and the show folder doesn't name it. The agent asks and leaves the venue details out until it has an answer.
 
@@ -217,11 +245,12 @@ Both systems get the item in the same pass. Check each agenda for a matching ses
 
 - Never edit, hide or save anything on the reference page.
 - Don't send invitations, or press **Preview & Continue** or **Publish to Guest Calendars**, unless explicitly asked. A repository merge authorizes neither.
+- In Brex, search and read only. Never book a room.
 - Add no product claims. Devices appear only as listed on the schedule.
 
 ## Report
 
-Say what you built and link it: the reference page used, the invite link filed, the sections hidden, any placeholders still on the page and anything you couldn't confirm.
+Say what you built and link it: the reference page used, the invite link filed, the hotel recommended (rate, miles, stars), the sections hidden, any placeholders still on the page and anything you couldn't confirm.
 
 ## Review limitations
 

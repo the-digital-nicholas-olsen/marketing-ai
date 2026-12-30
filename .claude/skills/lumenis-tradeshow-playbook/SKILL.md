@@ -18,7 +18,7 @@ Each tier has its own template, and the tier is recorded in R1 Key Info. Sprint 
 
 | | Tier 1: large | Tier 2: small | Tier 3: tabletop |
 |---|---|---|---|
-| Examples | Vision Expo, AAO, Vision Source Exchange | AOA Optometry, iDoc, COA | Tabletop shows |
+| Examples | Vision Expo, AAO, Vision Source Exchange | AOA Optometry, COA | iDoc and other tabletop shows |
 | Booth | Bigger than 10x10, built by Dircy | 10x10, RS Displays | A table, no vendor |
 | Sponsorships | Yes | Yes | No |
 | Dinner | Usually (two KOLs) | No | No |
@@ -100,7 +100,7 @@ At shows with Canadian attendees, make it an unticked checkbox instead: Canadian
 | M1-M2 PR | [lumenis-press-briefing](../lumenis-press-briefing/SKILL.md) |
 | B11-B12 booth monitors | [lumenis-booth-video-loop](../lumenis-booth-video-loop/SKILL.md) |
 | E7 lane plan and schedule, D9 Calendly | [lumenis-treatment-lane-planner](../lumenis-treatment-lane-planner/SKILL.md) |
-| E1-E6 roster, rooms, badges, KBYG | [lumenis-tradeshow-staffing](../lumenis-tradeshow-staffing/SKILL.md) |
+| E1-E6 roster, rooms, badges, KBYG | [lumenis-tradeshow-staffing](../lumenis-tradeshow-staffing/SKILL.md); it runs the BoomPop page (E6) with [lumenis-boompop-kbyg](../lumenis-boompop-kbyg/SKILL.md) |
 | F2-F4, L3 (Tier 1-2) and E7a (Tier 3) print and QR signs | [lumenis-tradeshow-print-kit](../lumenis-tradeshow-print-kit/SKILL.md) |
 | P1-P5, P16 (Tier 1) leads | [lumenis-tradeshow-leads](../lumenis-tradeshow-leads/SKILL.md) |
 | P15 floor tracker | [lumenis-tradeshow-deal-attribution](../lumenis-tradeshow-deal-attribution/SKILL.md) |
