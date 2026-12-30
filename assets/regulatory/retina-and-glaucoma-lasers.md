@@ -16,7 +16,8 @@ Nothing here is approval. Quotes are copied from the extracted text of the sourc
 - Only the newest revision on file of each controlled document is used as the current statement. Older revisions are listed under [Superseded](#superseded).
 - Where two current documents disagree (a US manual and an international manual, or a manual and a brochure), each wording is shown under its own market and the conflict is logged under [Open questions](#open-questions-for-the-regulatory-owner). The manual is preferred over the brochure for regulatory statements.
 - Control ID and revision were taken from each document's own title page or footer, not from the automatic index. Where the two disagree, the document wins and the difference is noted.
-- Documents in the `7 Archive` folder were not used as current sources.
+- Documents that were in the `7 Archive` folder at the time of this review were not used as current sources.
+- **Moved since the review (2026-12-28):** the brochures and banner under [Sources used](#sources-used) and the Array LaserLink, Vision One, Novus Spectra, SmartLIO and LIO Keeler manuals are now in `7 Archive`, because they carry an old Lumenis logo. Their wording was not re-reviewed, and the move did not replace them with newer revisions.
 
 ## Sources used
 
@@ -461,7 +462,7 @@ Older revisions or duplicate copies on file that were **not** used as current st
 | Smart532 International Edition, Spanish, French, German and Italian (`UM-1151441Be*`) | UM-1151441BeEN Rev. A (Spanish, German and Italian title pages say "Revisión A", "Revision A", "Revisione A"; the French title page shows the date but no revision line) | Translations of the Rev. A English edition | Not quoted. The index shows these as "Rev E" or "superseded by Rev E"; the revision letter E is not supported by the title-page text of the English, Spanish, German or Italian files |
 | Smart532 Operator Manual, China (`UM-1151440ENCN-G`) | UM-1151440ENCN-G, effective Dec 2023, shown as revision "A" | Chinese-language market edition | Not quoted. Its A.2.1 ophthalmology list, as extracted, matches the US list through "Primary open angle glaucoma trabeculoplasty (POAG)" and its A.3.2 table also lists angle-closure glaucoma (ACG) iridotomy/iridoplasty. Not independently translated or reviewed by a Chinese speaker |
 | Retina Brochure (PB-2007098 Rev. B, print and web) and Vision One Brochure (PB-2005743 Rev. B, print and web) | PB-2007098 Rev. B; PB-2005743 Rev. B, (c) 2017 | In `7 Archive` | Historical; not used for current statements. No newer copy is on file |
-| Duplicate print/web copies of PB-2005744 Rev. B, PB-1036850 Rev. D, PB-2007099 Rev. B and PB-2008215 Rev. A | same PB number and revision as the current-folder copies | In `7 Archive` | The `5 Sales` copy of the same revision was used |
+| Duplicate print/web copies of PB-2005744 Rev. B, PB-1036850 Rev. D, PB-2007099 Rev. B and PB-2008215 Rev. A | same PB number and revision as the current-folder copies | In `7 Archive` | The copy then in `5 Sales` was used; it moved to `7 Archive` on 2026-12-28 |
 | Smart 532 Clinical In Service Guide | 1020807 Rev. A | Training deck, not a regulatory document | Not used. It is not a PB-numbered piece and its text includes a sample login on a screen shot, which is not reproduced here |
 
 ## Open questions for the regulatory owner
