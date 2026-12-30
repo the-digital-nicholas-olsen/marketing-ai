@@ -1,6 +1,6 @@
 # How the content hub is organised
 
-Applies to the **Vision Content Repository Hub** Smartsheet workspace and the **Sales & Success Assets** library on the Lumenis Vision US MKT SharePoint site. State as of 2026-10-19.
+Applies to the **Vision Content Repository Hub** Smartsheet workspace and the **Sales & Success Assets** library on the Lumenis Vision US MKT SharePoint site. State as of 2026-10-19; Smartsheet sheets updated 2026-12-28.
 
 ## Where the files are
 
@@ -40,38 +40,46 @@ All in the **Vision Content Repository Hub** workspace.
 
 | Sheet or view | One row per | Use it for |
 |---|---|---|
-| **Content Library Catalog** | One asset per market/language and revision, with its digital/print formats and platform copies together | The final searchable repository; the accepting agent writes it during the same task |
-| **Content Library Placements** | Copy of an asset on one platform | Every place a file lives, with a direct file link |
+| **Vision Content Library** | Asset, per market/language and revision, with its digital, print, A4 and platform links in columns | The searchable repository of current content; the accepting agent writes it during the same task |
+| **Vision Content Archive** | Superseded, old-brand or legacy asset, with `Archive Reason` | Checking what a piece replaced; not for sharing as current |
 | **Post-Sale Hub** | Item suitable to give a customer after a sale (sections: for your patients, to promote your practice, to run the device) | Customer success |
 | **Post-Sale Hub Dashboard** | View | Opening a product's post-sale list |
 | **Post-Sale Hubs by Product** (folder of reports) | Product | One report per product, grouped by section, each row with an `Open in OneDrive` link |
-| **Mimeo Library** | Item in Mimeo | Print items and sales quotes, with kind, product, quote date and deal reference |
-| **Content Intake** | Submission or processing record | Optional audit/work log; the same agent catalogs the asset immediately, then records completion and any remaining checks |
-| Content Asset Catalog, Source Inventory and Reconciliation, and the "Content Hub" and "Customer Success" reports | Older views | History. Their OneDrive links were updated 2026-10-10, but use the sheets above |
+| **Content Intake** | Asset submitted or processed, with the same link columns as the library | Required log of every new piece and revision; the same agent writes the library row immediately, then records completion and any remaining checks |
+| **Vision Content Library Reports** (folder of reports) | Filtered view of the library | Browsing current content by use: patient-facing, practice marketing, clinical and operator, clinical training, production assets, operations and forms |
 
-### Key catalog columns
+The Vision Content Library replaced Content Asset Catalog, Content Library Catalog and Content Library Placements. The library reports replaced the older "Content Hub" and "Customer Success" reports. All of these were deleted on 2026-12-28; do not look for them or recreate them.
+
+In these guides, "the Catalog", "Catalog row" and "catalog row" mean the asset's row in the **Vision Content Library**.
+
+### Vision Content Library columns
 
 | Column | Meaning |
 |---|---|
-| `Asset Name` | Title of the asset |
-| `Division`, `Product`, `Folder`, `Library Path` | Where it is filed |
-| `Asset Type`, `Audience`, `Content Role` | What it is and who it is for |
-| `Control ID`, `Revision` | Lumenis document control number (for example `PB-00032060`) and revision letter, when the file name carries them |
-| `Lifecycle` | `Current`, `Current - placement to check` (current, but filing still to be confirmed), `Superseded (...)`, `Archive` or `Not content` (internal or working file) |
-| `Newest Revision On File` | The latest revision held for that control ID |
-| `Standard Name` | The name the file would have under the naming pattern |
-| `Needs Review`, `Placement Confidence`, `Placement Reason` | Whether the filing was confirmed; low-confidence rows are still being checked |
-| `Digital PDF`, `Print-ready PDF` | Direct links to the two formats of the same asset; not separate asset names |
-| `File Name`, `OneDrive Folder`, `In OneDrive` | File identity and shared folder; Placements retains each original filename |
-| `Platforms`, `PartnerZone`, `Modus`, `Mimeo` | Every platform that holds it, with links |
-| `Mimeo Kind`, `Mimeo Quote Date`, `Mimeo Reference` | For Mimeo items: print artwork, kit, inventory item or quote |
+| `Asset Name` | Title of the asset, without a size, format or platform suffix |
+| `Product`, `Category` | Where it is filed; `Category` is the OneDrive folder, for example `5 Sales` |
+| `Asset Type`, `Audience` | What it is and who it is for |
+| `Control ID`, `Revision` | Lumenis document control number (for example `PB-00032060`) and revision letter, when known |
+| `Language / Region` | Language or market edition, when it isn't the standard US English piece |
+| `Digital`, `Digital - A4` | Screen files |
+| `Print - Letter`, `Print - A4` | Print-ready files. `Print - Letter` also holds any other size, such as posters and roll-ups |
+| `More Links` | Extra copies and source files, one link per line |
+| `OneDrive Folder` | The folder that holds the files |
+| `PartnerZone`, `Modus`, `Mimeo` | The link on each platform. Customer Print Portal links and Mimeo backend print files are left out |
+| `Notes` | Open checks, exceptions and the Mimeo kits that hold the asset |
 
-### Mimeo Library columns
+The library has no rows for items that exist only in Mimeo, or for Mimeo kits and bundles ([how kits are recorded](adding-content.md#mimeo-kits-and-bundles)).
 
-`Kind` (Print document, Print file (artwork), Warehouse inventory item, Equipment sales quote, Equipment sales quote (archived)), `Product`, `Quote Date`, `Deal Reference`, `Mimeo Folder`, `Owner` (own library or shared by a colleague), `Created`, `Modified`, `Since Last Crawl`, `In Content Catalog`, `Retirement Candidate`, `Mimeo Link`.
+The **Vision Content Archive** has the same columns plus `Archive Reason`: `Archive`, or `Superseded (Rev <X> on file)`.
 
-Product and Kind in the Mimeo Library are assigned from item names and folders by rule, so check the item before relying on them.
+### Equipment sales quotes
+
+Quotes live only in Mimeo and have no row in any hub sheet. The **Mimeo Library** sheet that used to list them was deleted on 2026-12-28; don't recreate it.
+
+1. In Mimeo **My Library**, open `Quotes` for US quotes (check for a `US` subfolder too) or `Quotes/Canada` for Canada quotes.
+2. Find the product and configuration in the item names. Each name carries the quote date and deal number: `<Product and configuration> <M.D.YY> (<deal number>)`.
+3. The latest date in the name is the newest quote. Go by that date, not `Modified`. If two copies share a name, use the one the [closing folders](mimeo-publishing.md#build-a-closing-folder-kit) use, or ask.
 
 ## Versions
 
-A Lumenis controlled document keeps its control ID across revisions; the revision letter changes (Rev A, Rev B, Rev C). The newest revision is current; older ones are superseded. The catalog only knows a control ID when the file name carries it, so a piece without one can still have a newer version: check `Asset Name` and the modified dates.
+A Lumenis controlled document keeps its control ID across revisions; the revision letter changes (Rev A, Rev B, Rev C). The newest revision is current; older ones are superseded and belong in the Vision Content Archive. The library doesn't have a control ID for every piece, so a piece without one can still have a newer version: check `Asset Name` and the modified dates.

@@ -127,6 +127,6 @@ Source: the Vision Mimeo cleanup from 2026-10-26 to 2026-10-30. The inventories,
 
 Open items:
 
-- The content hub's Mimeo folder examples and the `Mimeo Library` sheet predate this cleanup. They should be checked against the new structure.
+- The content hub's Mimeo folder examples predate this cleanup. They should be checked against the new structure.
 - Decide what happens to the 34 flagged files and the empty old folders.
 - No Aesthetics or second-person run has tested this guide.

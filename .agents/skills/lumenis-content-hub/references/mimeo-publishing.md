@@ -61,7 +61,7 @@ An 8-page quote PDF (the 2-page quote, the credit application and authorization,
 
 ## 2. Upload and build in My Library
 
-1. **Check for an existing copy first.** Search the Content Library Catalog, the Mimeo Library sheet and Mimeo (My Library, then Folders Shared To Me) for the control ID and title. If the same revision is already built, reuse it and go to step 3. Never upload a duplicate.
+1. **Check for an existing copy first.** Search the Vision Content Library and Mimeo (My Library, then Folders Shared To Me) for the control ID and title. If the same revision is already built, reuse it and go to step 3. Never upload a duplicate.
 2. **Upload** the print-ready PDF (never the digital version) to the `Print Files` folder in My Library. Select that folder, then click **Upload**. The built document goes in the product folder's file-type subfolder (step 5). Inspect today's folders; don't create new ones. If the print file lands somewhere else, select it, click **Move/Copy**, choose `Print Files` and click **Move** (print files can be moved but not copied). Attaching a local file needs a browser that can upload files: Claude in Chrome can, but the Claude desktop app's built-in browser can't, so there the person attaches the file and the agent carries on once the upload shows **Upload Complete**.
 3. **Build the document** from the uploaded print file with **Create a Document Now** (Build A Document). Set every field from the spec row: document type, color, paper stock, single- or double-sided, bleed, binding and fold, and ship folded. Enter the codes in Special Instructions exactly as the sheet lists them, and also select any matching option the build screen offers, such as full bleed. A Single Sheet (Letter) row is the product **Flyers & Sell Sheets › Data Sheet or Flyer**. On that screen (2026-12-08) Paper Stock and **Print To Edge** are the settings to change. A two-page PDF prints front and back on one sheet automatically. There is no Special Instructions field on this screen; the "Print to edge (bleed)" instruction is met by Print To Edge **Enabled**.
 
@@ -118,9 +118,8 @@ Take B2C or B2B from the catalog's `Audience` for the piece. If it isn't recorde
 
 Do this in the same run as the content-hub catalog update:
 
-- **Catalog row:** `Mimeo` gets the library item link. The customer print-order field gets the Customer Marketplace Product Details Link, and only when the piece was published there and read back. An Employee Marketplace or library link is never a customer print link.
-- **Placements:** one row each for the library item and each marketplace product. Platform is `Mimeo` for the library item, `Mimeo Employee Print Portal` or `Mimeo Vision Customer Print Portal` for a product. Source ID is `mimeo:<StoreItemId>` for the library item, `mimeo-employee:<item id>` or `mimeo-customer:<item id>` for a product. The item ID is the GUID in the product thumbnail's `ItemId=` on the storefront. The Link holds the labeled category link when there's no stable product link.
-- **Mimeo Library sheet:** add or update the item's row.
+- **Vision Content Library row:** `Mimeo` gets the library item link of the built document. When there are two sizes, `Mimeo` gets Letter and `More Links` gets A4. The Employee Marketplace link also goes in `More Links`. Don't record the Customer Marketplace link or the uploaded print file; say in `Notes` which marketplaces the piece is published on.
+- **Quotes:** no row in the Vision Content Library or any other hub sheet. The `Quotes` folder in Mimeo is the only record ([find a quote](hub-structure.md#equipment-sales-quotes)).
 - Record anything not finished on the catalog row, such as "Customer Marketplace publish pending: approval".
 
 ## New revision of an existing piece
@@ -155,7 +154,7 @@ Packaging: **Shrinkwrap Entire Kit** on. Leave "Arrange items exactly as specifi
 5. On the save screen set **Save To** (the product folder) and **Save As** (the name), then **Save**.
 6. Read it back. Reopen the source kit and the new one and check the item lists: the source is unchanged and the new kit has the pocket folder, quote, B2C and B2B items, each quantity 1, with shrink-wrap on. The kit's library link holds the list in the hidden field `mimeoKittingKitJSONHidden`, which can be read without opening the builder.
 
-Then catalog it as a Mimeo kit (one Catalog, Placements and Mimeo Library row). Don't publish it.
+Then record the kit in the `Notes` of each library asset it contains; the kit gets no row of its own ([how](adding-content.md#mimeo-kits-and-bundles)). Don't publish it.
 
 **Add it to the Print Planner.** Each closing folder has a block in both the **Internal Draft** and **Mimeo Cart** sheets of Vision Marketing Events > Print Planner. The blocks sit together after the other closing folders, each followed by one blank row:
 
