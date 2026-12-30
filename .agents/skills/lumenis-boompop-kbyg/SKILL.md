@@ -226,7 +226,7 @@ Both systems get the item in the same pass. Check each agenda for a matching ses
 
 ## Report
 
-Say what you built and link it: the reference page used, the invite link filed, the sections hidden, any treatment rows skipped as not approved, any placeholders still on the page and anything you couldn't confirm.
+Say what you built and link it: the reference page used, the invite link filed, the sections hidden, any placeholders still on the page and anything you couldn't confirm.
 
 ## Review limitations
 
