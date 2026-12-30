@@ -5,7 +5,7 @@
 - Systems: the `<year> Event Schedule` sheet in the Vision Marketing Events workspace in Smartsheet, and the **VISION TRADESHOWS** project in Asana. Links and IDs remain in the internal work system.
 - Subject owner: Kaelyn Gray; maintainer: @the-digital-nicholas-olsen.
 - Status: draft for review.
-- Source and review: the two-tracker rule and its trade-shows-only scope are Kaelyn Gray's instructions, 2026-12-30. The field mapping was observed by reading both 2027 trackers the same day. Revalidate column, field and option names before operational use.
+- Source and review: the two-tracker rule, its trade-shows-only scope and the new-year setup are Kaelyn Gray's instructions, 2026-12-30. The field mapping was observed by reading both 2027 trackers the same day. Revalidate column, field and option names before operational use.
 
 ## Use this when
 
@@ -43,12 +43,19 @@ For a new show: name, dates, city, tier and registration status. Ask for anythin
 
 1. Open the event schedule for the year the show happens and find the show. Match on name **and** city, because a series name can repeat.
 2. Find the same show in the Asana project, in that year's section.
-3. For a new show, check that it isn't already in either tracker. Then add the row in date order, and add the task to that year's section. If the year has no sheet or section yet, stop and ask.
+3. For a new show, check that it isn't already in either tracker. Then add the row in date order, and add the task to that year's section. If the year has no sheet or section yet, see [Starting a new year](#starting-a-new-year).
 4. For an update, change the mapped field in both trackers.
 5. Read both back and compare every mapped field.
 6. Report what changed in each tracker. If only one could be updated, say which one is still out of date.
 
 If the session has no connector for one of the systems, use the browser. See [Smartsheet working tips](smartsheet-working-tips.md).
+
+## Starting a new year
+
+- **Smartsheet:** each year gets its own new sheet, `<year> Event Schedule`, in the Vision Marketing Events workspace. If it doesn't exist yet, ask Kaelyn before creating it.
+- **Asana:** every year stays in the same **VISION TRADESHOWS** project. Add a section named for the year and put it at the top of the project, above the earlier years and any other section. Don't create a new project.
+
+Leave the earlier year's sheet and section as they are.
 
 ## Examples (fictional)
 
