@@ -3,7 +3,7 @@
 - Division: US Vision Marketing. The tips are about Smartsheet itself, so they likely hold elsewhere, but they were only seen in the Vision workspaces.
 - Scope: practical fixes for jobs the Smartsheet connector can't do or does badly, and house formats for Vision event sheets. Not a procedure on its own; the procedures in this folder link here.
 - Subject owner: Kaelyn Gray; maintainer: @the-digital-nicholas-olsen.
-- Status: draft. Observed 2026-09-12 to 2026-10-20 while editing Vision Marketing Events sheets; treatment lane rows added 2026-12-08; save rule and reading without the connector added 2026-12-17; copying a template without the connector added 2026-12-28. Smartsheet changes its interface often, so recheck before relying on a tip.
+- Status: draft. Observed 2026-09-12 to 2026-10-20 while editing Vision Marketing Events sheets; treatment lane rows added 2026-12-08; save rule and reading without the connector added 2026-12-17; copying a template without the connector, and Find & Replace, fill down and linked-cell edits, added 2026-12-28. Smartsheet changes its interface often, so recheck before relying on a tip.
 
 ## Use this when
 
@@ -38,10 +38,27 @@ Use these when the connector isn't available and rows have to be added to a shee
 - **Fill a row with Tab.** Click the row's first cell, press **F2**, type the value and press **Tab** to commit and move one column right. Repeat for each column, pressing Tab alone to skip a column you leave blank. A short pause between cells keeps every value; typing without F2 enters nothing. Count the Tab presses from the column order, and check the row with a reload afterwards.
 - **Insert several rows at once.** Click the first row number, Shift-click the last, right-click the selection and choose **Insert N Rows Above** (or Below). The new rows take the indent of the row they're inserted next to. For one row, right-click its row number and choose **Insert Below**.
 - **Add a link.** Select a cell that already holds the display text, press **Ctrl+K**, type the URL and press **Enter**. If the cell then shows the URL instead of the text, press Ctrl+K again, select all of the display text field, type the text and click **OK**.
+- **Rename a linked cell.** Select the cell, press **Ctrl+K**, replace only the **Display Text** and click **OK**; the link stays. To change the link itself, replace the URL in the same box, or press Delete, then F2, type the new URL and press Tab.
+- **Fill the same value down.** Fill the first cell or row, select from it down over the rows below (Shift+Arrow keys) and press **Ctrl+D**. This is the quick way to add several similar rows: fill one, copy it down, then change only the cells that differ. Links are copied too, so replace each one.
 - **Copy a row's highlight.** Select the source cells as a range (click the first cell, Shift-click the last; a whole-row selection doesn't work), click the format painter in the toolbar once, then click the first cell of the target row. Do one row at a time and check a screenshot before the next; batching these clicks or double-clicking the painter didn't apply the format. Scroll right first if the last column is off screen, or it's missed.
 - **Get back to the first column.** After filling a wide row the grid stays scrolled right. Reload the sheet with `&rowId=<masked row ID>` on its URL to return to the left edge at that row.
 
 Save the sheet when done, then reload and read the new rows back, links and formats included.
+
+### Replace text in many cells
+
+Use Find & Replace (**Ctrl+F**) when the same text has to change in several cells, for example a renamed brochure. Observed 2026-12-28 on the content library Placements sheet and the Print Planner.
+
+1. **Limit it to the cells you mean.** Select those cells first: with several cells selected, it searches and replaces only inside the selection. With one cell selected, it covers the whole sheet.
+2. Type the old and new text and press **Enter** in the Find box, so the buttons turn on.
+3. **Take a screenshot before clicking a button.** The box can open or move to a different spot, and a click on its old position lands on the grid behind it.
+4. Click **Replace All** and read the message. `Replaced 4 matches` should equal the number of cells you expected.
+5. Save, reload and read the cells back.
+
+**It can't change a cell that has a link.** It finds the text but reports `Could not replace 2 matches`. Rename those one at a time with Ctrl+K, as above.
+
+Mistake: running Replace All with one cell selected when the old name must stay somewhere else, such as source IDs, dated notes or another platform's file names.
+
 ## Things the connector can't do
 
 | Task | Do it in the browser |
@@ -67,7 +84,7 @@ Use this when the Smartsheet connector isn't available in the session but the pe
 
 The in-page `/2.0/sheets/<id>` endpoint returns 404, so the API isn't an option. Find (Ctrl+F) covers every column but stops on one match at a time, so it suits a single term rather than a full check.
 
-Mistake: trusting a scan whose row count came out short. Large scroll steps or short waits skip rows, and the missing rows don't show up as errors.
+Mistake: trusting a scan whose row count came out short. Large scroll steps or short waits skip rows, and the missing rows don't show up as errors. On 2026-12-28, 700 px steps with a 180 ms wait missed rows. After jumping straight to a distant part of a long sheet, wait 2 to 3 seconds before reading.
 
 ## Copying a template into the live sprint plan without the connector
 
@@ -154,4 +171,4 @@ One row at a time. For a whole finished project, use the archive step in [sprint
 
 ## Sources and open items
 
-Source: Vision Marketing Events agenda and Master Budget work, September and October 2026; treatment lane format set by Kaelyn Gray on the 2027 Vision Expo and Vision Source Exchange agendas, December 2026. Sheet names, IDs and links stay in the internal work system. Copying a template without the connector: done once, for six trade shows on the Sprint Plans live sheet, 2026-12-28; not tried with the Accelerate or Webinar templates. Open: whether the other tips hold for the Accelerate and Sprint Plans workspaces has not been checked.
+Source: Vision Marketing Events agenda and Master Budget work, September and October 2026; treatment lane format set by Kaelyn Gray on the 2027 Vision Expo and Vision Source Exchange agendas, December 2026. Sheet names, IDs and links stay in the internal work system. Copying a template without the connector: done once, for six trade shows on the Sprint Plans live sheet, 2026-12-28; not tried with the Accelerate or Webinar templates. Find & Replace, fill down and linked-cell edits: seen during one content update on 2026-12-28. Open: whether the other tips hold for the Accelerate and Sprint Plans workspaces has not been checked.
