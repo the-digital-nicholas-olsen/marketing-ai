@@ -13,7 +13,7 @@ Copy the last show's room plan: main stage, breakout rooms, demo rooms and the s
 
 ## E2 Device list (T-90)
 
-The devices brought to every show are standard. Copy the last show's list and ask the clinical device coordinator to confirm any change. Clinical owns its own supplies, iPads and Jotform consent forms; marketing only prints the backup paper consent forms (print kit).
+The devices brought to every show are standard. Copy the last show's list and ask the clinical device coordinator to confirm any change. Clinical owns its own supplies, iPads and Jotform consent forms; backup paper consent forms are printed on site only if needed (print kit).
 
 ## E13 Arrival, huddles and success station (T-7)
 
