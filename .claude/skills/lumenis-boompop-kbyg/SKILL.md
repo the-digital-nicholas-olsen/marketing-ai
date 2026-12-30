@@ -139,6 +139,11 @@ Saturday, March 6: 3-10 PM
 
 ### 6a. Fill the Lodging section
 
+**Look in Smartsheet first, every time you build or update a page.** Check this event's `Agenda` and `Fast Facts` sheets and its rows in the live sprint plan for two things, and report the status of each:
+
+- **Sales Bootcamp room:** booked only when a specific location (a named room or venue) is listed. A time, a task title or "TBD" without a location isn't booked or official.
+- **Hotel room block (Tier 1):** booked only when a hotel name or rooming link is listed, as explained below.
+
 **Check-in and check-out days (every show, every tier).** Always list both, as dates with no times. Check Out is the last exhibit day. Check In depends on when people first need to be onsite:
 
 | Tier | What sets it | 1 PM or later | Before 1 PM |
@@ -146,12 +151,12 @@ Saturday, March 6: 3-10 PM
 | 1 | Sales Bootcamp start | Same day as the bootcamp | The day before the bootcamp |
 | 2 and 3 | Exhibit hours start on the first exhibit day | Same day exhibits open | The day before exhibits open |
 
-**Tier 1 always has a Sales Bootcamp.** If its time isn't in Smartsheet yet, it's still coming; never treat that as no bootcamp. Until then, estimate:
+**Tier 1 always has a Sales Bootcamp.** If Smartsheet has no specific location for it yet, it's still coming and not official, even if a time is listed; never treat that as no bootcamp. Until then, estimate:
 
 - Exhibits open early in the day: the bootcamp is likely late afternoon the day before, so people check in that same day.
 - Exhibits open later in the day: the bootcamp is likely that morning, so people check in the night before.
 
-Either way, the estimated Check In is **the day before exhibits open**. Report it as an estimate, and don't put a bootcamp time on the page. When the real time arrives, recheck Check In against the table and add the bootcamp to the agenda.
+Either way, the estimated Check In is **the day before exhibits open**. Report it as an estimate, and don't put the bootcamp on the page or its agenda. Once Smartsheet lists both a location and a time, recheck Check In against the table and add the bootcamp, with its location, to the agenda.
 
 If a Tier 2 or 3 show has no exhibit hours yet, use the day before the first exhibit day and report it as an estimate.
 
