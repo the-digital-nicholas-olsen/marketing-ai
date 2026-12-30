@@ -30,6 +30,23 @@ Applies to the **Vision Content Repository Hub** Smartsheet workspace and the **
 | `6 Source Files` | Editable and working files: InDesign packages, PSD, AI, raw images and video |
 | `7 Archive` | Superseded, old-brand or legacy material kept for reference |
 
+#### Tell an old logo from the current one
+
+Use this to decide whether a piece is "old-brand". Checked against lumenis.com on 2026-12-28.
+
+| Logo on the piece | What it looks like |
+|---|---|
+| **Current** | All-caps "LUMENIS" in black or white with a slanted serif "L". No circle symbol or tagline beside it. The website header may show an anniversary version. The rules are in the [corporate design system](../../../../assets/design-system/lumenis-corporate/README.md). |
+| **Old** | A circle symbol with a "U"-shaped swoosh, then thin mixed-case "Lumenis®". Often navy, but also grey, white or reversed. The tagline may be "Energy to Healthcare" or "Energy to Eye Care", or missing. "Official Distributor" under the same symbol is also old. |
+| **Older still** | The circle symbol with capital "LUMENIS" and "Enhancing Life. Advancing Technology." |
+
+- **Look at the pages.** A text search for the tagline misses pieces where it is artwork. Check the front, the back and the inside pages.
+- **Check each version.** The Letter, print and web files of one piece can carry different logos.
+- **Don't go by a product logo alone.** LumeProbe has its own circle symbol, which isn't the old Lumenis logo.
+- **An old logo doesn't make a document obsolete.** For an operator manual or treatment protocol, check whether it is the only copy on file and tell the requester before archiving it.
+
+To archive a piece, follow [archive a file with no newer version](adding-content.md#archive-a-file-with-no-newer-version), including its catalog and placement updates.
+
 Three review folders sit at the top level: `_duplicates-to-review` (identical extra copies), `_other-languages-to-review` and `_unfiled-to-review`. Do not use files from them.
 
 Folders whose names start with `(delete)` are left over from the old layout and are empty or due for removal. Ignore them.
