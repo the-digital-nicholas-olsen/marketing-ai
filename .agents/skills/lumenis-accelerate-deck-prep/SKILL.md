@@ -25,11 +25,11 @@ Status: draft procedure, written 2026-10-29 from the Vision Accelerate planning 
 3. **New KOL:** build their bio slide and case-study slide in the standard slide design (same layout for every KOL), from the library entry and interview notes. Add both to the master repository deck and to the OneDrive standard decks, so the next show starts with them.
 4. **Raffle slide:** insert at the point in the session where the raffle happens. The slide says winners must be present.
 5. **Check** each deck with the deck rows of [lumenis-webinar-asset-check](../lumenis-webinar-asset-check/SKILL.md) (claims, references, safety text, KOL details, brand, images); skip the ON24 row.
-6. **Upload** finals to the event's Dropbox folder for the run of show ([lumenis-run-of-show](../lumenis-run-of-show/SKILL.md)). Replacing a file later means uploading over the same file.
+6. **Upload** finals to the event's Dropbox folder for the run of show ([lumenis-run-of-show](../lumenis-run-of-show/SKILL.md)). Replacing a file later means uploading over the same file. The finals also go to the AV vendor's upload folder (E21); the run of show skill has that step.
 
 ### C15 Leadership decks (T-12)
 
-Ted owns the leadership opening deck and the sales kickoff deck. Start from the last show's versions; update city, date, attendance and pipeline figures from the attendee report and pipeline sync (S1, S3). Send to the presenting executive for review; upload the approved files to Dropbox.
+Ted owns the leadership opening deck and the sales kickoff deck. Start from the last show's versions; update city, date, attendance and pipeline figures from the attendee report and pipeline sync (S1, S3). Send to the presenting executive for review; upload the approved files to Dropbox and, with the session decks, to the AV vendor's upload folder (E21).
 
 ### Then
 
