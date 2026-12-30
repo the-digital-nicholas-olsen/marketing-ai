@@ -23,7 +23,11 @@ A one-lane show uses `Clinical Treatments` as the Activity, with no background c
 | `Treatments – Lane 2: TriLIFT` | light pink `#FFCCD2` | 11 | `,,,,,,,,,11,,,,,,,` |
 | `Treatments – Lane 3: OptiLIGHT` | light blue `#B9DDFC` | 15 | `,,,,,,,,,15,,,,,,,` |
 
-Put the booth in `Location` and the start and end times in `Start` and `End`, and leave `Who's Involved` blank until clinical trainers or KOLs are confirmed. Set the format on the row (it colors the blank cells) and on every cell that has a value. To insert the rows, send one `add_rows` call per day with `siblingId` = that day's `Exhibit Hall Hours` row; the rows land below it in the order sent. When the last block of the day is shorter so treatments end 20 minutes before the hall closes, say so in `Notes` (for example `40-min block: treatments end 20 min before the hall closes at 6:00 PM`).
+**Booth number.** Always put the booth number in `Location` (`Booth #123`) when the show's `Fast Facts` sheet has one, without being asked. If there's no number yet, leave `Location` as it is and say so; never guess, and don't mistake the booth size for the number.
+
+**Approval.** `Who's Involved` shows whether a treatment row is approved, and [BoomPop Know Before You Go](../../../.agents/skills/lumenis-boompop-kbyg/SKILL.md#7-build-the-agenda) imports only approved rows. Leave it blank until Kaelyn says the show's clinical treatment schedule is approved, then enter `Clinical Trainer` on its treatment rows. Put the trainer's name there instead once it's known, and a doctor's name on a block a doctor covers. Don't replace a name that's already there with `Clinical Trainer`.
+
+Put the start and end times in `Start` and `End`. Set the format on the row (it colors the blank cells) and on every cell that has a value. To insert the rows, send one `add_rows` call per day with `siblingId` = that day's `Exhibit Hall Hours` row; the rows land below it in the order sent. When the last block of the day is shorter so treatments end 20 minutes before the hall closes, say so in `Notes` (for example `40-min block: treatments end 20 min before the hall closes at 6:00 PM`).
 
 Mistake: picking the darker purple (index 24, `#D190DA`) for OptiLIFT. It doesn't match the light pink and blue.
 
