@@ -1,9 +1,11 @@
 # Place content in Modus
 
 Owner: Nicholas Olsen (marketing operations).
-Status: draft, review required. Category map as observed in the rep app on 2026-12-30, signed in with a Vision marketing account. Media Manager was not signed in, so its category tree has not been compared with this map. Rows marked **to confirm** are a best fit, not a pattern seen in Modus.
+Status: placement rules agreed by Nicholas Olsen on 2026-12-30, except rows marked **to confirm**. Category map as observed in the rep app on 2026-12-30, signed in with a Vision marketing account. Media Manager was not signed in, so its category tree has not been compared with this map. Rows marked **to confirm** are a best fit, not a pattern seen in Modus: propose the placement and ask before using it.
 
 Use this from [Add to Modus](adding-content.md#add-to-modus) to choose the category for a new piece. That section covers the upload itself; this one covers where the piece goes. The content-hub steps still apply: OneDrive filing, catalog row and intake.
+
+**Placement only.** This map says where a new piece goes in the categories Modus already has. It doesn't authorize an upload, and it is not a plan to change Modus: don't create, rename, move, merge or delete categories, and don't rearrange or clean up what's already there. Add a piece only when someone asks for that piece to go to Modus.
 
 **Applies to:** the **Vision** division in Modus. Aesthetics has its own tree and needs its owner's confirmation; only its top levels are listed here.
 
@@ -118,16 +120,16 @@ Find the product's branch, then the row for the asset type and audience. The ful
 | `Guide / Playbook`: sales playbook | B2B | Essential Sales Tools | Seen in OptiLIGHT, triLift, OptiPLUS |
 | `Clinical Publication` | Clinical / Operator | Clinical Studies | Seen in every product that has the subcategory |
 | `Case Study / Casebook`: written case study | B2B or Clinical | Clinical Studies | Seen in OptiLIGHT, triLift, UltraPulse |
-| `Case Study / Casebook`: before-and-after casebook | B2B or Patient | To show a practice: Essential Sales Tools. To show patients: Practice Management (to confirm) | Both seen |
+| `Case Study / Casebook`: before-and-after casebook | B2B or Patient | For selling to a practice: Essential Sales Tools. For showing patients: Practice Management | Both seen; agreed 2026-12-30 |
 | `Web Link` | Any | The category a file on the same subject would use | Links seen in three categories |
 | `Business Document` | Internal Only | `RSM Toolkit`, only when the person names the subcategory | See [what never goes to Modus](#what-never-goes-to-modus) |
 
 **Products with fewer categories:**
 
 - **Smart 532, Vision One, ULTRApulse Alpha:** Clinical and Technical Resources has no subcategories. Put Clinical Tools and Technical Resources pieces directly in it.
-- **Smart 532, Vision One:** no Practice Management and no Clinical Studies. Ask where a patient piece or study goes.
+- **Smart 532, Vision One:** no Practice Management and no Clinical Studies. Patient pieces go in Essential Sales Tools (agreed 2026-12-30). Ask where a study goes.
 - **Antares:** no Clinical Tools and no Clinical Studies. Ask.
-- **triLIFT 2.0:** no Clinical Studies, and Clinical and Technical Resources is empty. For a 2.0 clinical or technical piece, use the 2.0 branch's Clinical and Technical Resources (to confirm). For a study, use `triLift › Essential Sales Tools › Clinical Studies and Articles` (to confirm).
+- **triLIFT 2.0:** no Clinical Studies, and Clinical and Technical Resources is empty. A 2.0 clinical or technical piece goes in the 2.0 branch's Clinical and Technical Resources (agreed 2026-12-30). For a study, use `triLift › Essential Sales Tools › Clinical Studies and Articles` (to confirm).
 
 ### 3. Content that isn't tied to one product
 
@@ -180,7 +182,7 @@ Good: "OptiLIFT patient brochure: digital PDF added once to `Dry Eye Portfolio �
 
 Good: "OptiPLUS user manual: one asset, ticked in `OptiPLUS › Clinical and Technical Resources › Technical Resources` and `Operator & User Manuals › Vision User Manuals`."
 
-Good: "Vision One patient brochure: Vision One has no Practice Management category, so I haven't uploaded it. The closest is Vision One › Essential Sales Tools. Where should it go?"
+Good: "Vision One clinical study: Vision One has no Clinical Studies category, so I haven't uploaded it. The closest is Vision One › Essential Sales Tools. Where should it go?"
 
 Avoid: filing a clinical study under Clinical and Technical Resources, uploading a two-product flyer once per product, or ticking Essential Sales Tools without checking which product it belongs to.
 
