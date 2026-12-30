@@ -156,7 +156,7 @@ Saturday, March 6: 3-10 PM
 - Exhibits open early in the day: the bootcamp is likely late afternoon the day before, so people check in that same day.
 - Exhibits open later in the day: the bootcamp is likely that morning, so people check in the night before.
 
-Either way, the estimated Check In is **the day before exhibits open**. Report it as an estimate, and don't put the bootcamp on the page or its agenda. Once Smartsheet lists both a location and a time, recheck Check In against the table and add the bootcamp, with its location, to the agenda.
+Either way, the estimated Check In is **the day before exhibits open**. Report it as an estimate, and don't put the bootcamp on the page or its agenda. Once Smartsheet lists both a location and a time, recheck Check In against the table and add the bootcamp to the page as a mandated arrival (see **Tier 1 with the bootcamp confirmed** below).
 
 If a Tier 2 or 3 show has no exhibit hours yet, use the day before the first exhibit day and report it as an estimate.
 
@@ -173,6 +173,22 @@ Check Out: [Date]
 
 Please do not depart the event until exhibit hours conclude.
 ```
+
+**Tier 1 with the bootcamp confirmed** (Smartsheet lists its location and time). Do all of this in the same pass, without being asked. It follows the AAO Ophthalmology 2026 page:
+
+1. In the Lodging body, replace the "Please do not depart" line with this block. The heading is bold and underlined, the two lines are bullets, and `Mandated Arrival` and `Mandated Departure` are bold:
+
+```text
+Travel Guidance for Sales Team
+- Mandated Arrival: Arrive at [Venue] in [Room] on [Date] at [Time] for Sales Bootcamp.
+- Mandated Departure: Depart after [Show] concludes on [Day, Date] at [Time exhibits close].
+```
+
+2. If the bootcamp isn't at the team's hotel or the show venue, add a bold line under the block saying where it is and how far, but only once the hotel is booked.
+3. Add a **Sales Bootcamp** item to Important Information: `Sales Bootcamp will be on [Day, Date] from [Start-End] at [Venue] in [Room].` Add AV, check-in or walking details only if Smartsheet gives them.
+4. Add the bootcamp to the agenda (step 7) with its times and location.
+
+If the bootcamp later moves, update all of these places and recheck Check In.
 
 **Tiers 2 and 3:** attendees book their own rooms in Brex, so recommend one hotel. This replaces show housing sites such as onPeak, unless the event owner asks for one.
 
