@@ -69,6 +69,8 @@ Reps see Modus in the rep app (`web.gomodus.com`), which has no upload. Uploads 
 
 **Which account.** Vision marketing does Modus work under Nicholas Olsen's Modus account, in the rep app and in Media Manager (approved by Kaelyn Gray, 2026-12-15). If the built-in browser is already signed in to Modus as Nicholas, use that session; don't stop because the account isn't the requester's own. If it isn't signed in, the person signs in.
 
+**Which category.** Choose it from the [Modus mapping](modus-mapping.md) by product, asset type and audience. If nothing there fits, stop and ask; don't create a category.
+
 1. Search the rep app and the Media Manager **Library** for the piece first, so you don't add a duplicate.
 2. In Media Manager, choose **Library → Add assets**. Browser automation can't use the file picker and must not push file bytes into the page, so the person clicks **Click to choose files** and picks the file. Then choose **Upload**, wait for the thumbnail, and **Save**.
 3. Open the new asset from the Library. Set **Title** to the rep-facing name (for example `triLIFT for Eye Care - Practice Brochure`). The file name can stay as uploaded.

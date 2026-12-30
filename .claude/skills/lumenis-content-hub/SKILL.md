@@ -11,6 +11,8 @@ The **Vision Content Repository Hub** catalogs Lumenis content for Eye Care and 
 
 Read [how the hub is organised](references/hub-structure.md) before the first search in a session. For adding content, read [adding and retiring content](references/adding-content.md), and for a print piece going to Mimeo, [build and publish in Mimeo](references/mimeo-publishing.md). Every new brochure revision also needs a check of the offline trade show kiosk; see [trade show brochure kiosk](references/tradeshow-kiosk.md), which also covers a kiosk brochure that shows without zoom.
 
+For a piece going to Modus, choose its category with the [Modus mapping](references/modus-mapping.md).
+
 ## Prerequisites
 
 - Smartsheet access to the **Vision Content Repository Hub** workspace (ask Nicholas). With an AI client, the Smartsheet connector signed in as yourself.
