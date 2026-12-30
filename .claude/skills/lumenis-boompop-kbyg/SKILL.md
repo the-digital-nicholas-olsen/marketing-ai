@@ -140,7 +140,7 @@ Saturday, March 6: 3-10 PM
 
 The agenda feeds the page, and it's edited outside the page editor. Click **Done**, then **Agenda** in the event's left nav.
 
-**Treatments go on the agenda only once they're approved.** This covers every treatment row on the show's `Agenda` sheet (`Clinical Treatments` and `Treatments – Lane …`), whether you're building the whole agenda or adding one session. Check `Who's Involved` row by row:
+**Treatments go on the agenda only once they're approved.** This covers every treatment row on the show's `Agenda` sheet (for example `OptiLIFT Treatments` or `OptiLIFT Treatments: Lane 1`; see [the row names](../../../divisions/vision/smartsheet/smartsheet-working-tips.md#agenda-sheets)), whether you're building the whole agenda or adding one session. Check `Who's Involved` row by row:
 
 | `Who's Involved` on the treatment row | Add it to BoomPop? |
 |---|---|
@@ -216,7 +216,7 @@ Both systems get the item in the same pass. Check each agenda for a matching ses
 - **No hotel details.** Fast Facts has no rooming link. The Lodging section stays visible with `[Hotel Name]` and `[Date]` placeholders, and the report lists them to fill before invites go out.
 - **No tier.** The show's Tier is `-`. The agent stops and asks which reference page to use.
 - **Blank venue.** The VENUE cell is empty and the show folder doesn't name it. The agent asks and leaves the venue details out until it has an answer.
-- **Treatments not approved.** Two `Clinical Treatments` rows say `Clinical Trainer` and a third has a blank `Who's Involved`. The agent adds the first two, skips the third and lists it in the report as not approved yet.
+- **Treatments not approved.** Two `OptiLIFT Treatments` rows say `Clinical Trainer` and a third has a blank `Who's Involved`. The agent adds the first two, skips the third and lists it in the report as not approved yet.
 
 ## Boundaries
 

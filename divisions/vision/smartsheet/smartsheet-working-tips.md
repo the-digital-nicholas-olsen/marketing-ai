@@ -15,13 +15,21 @@ A Smartsheet task stalls on something the connector can't do (change a sheet's v
 
 **Treatment lane rows** (the E7 schedule from the [treatment lane planner](../../../.agents/skills/lumenis-treatment-lane-planner/SKILL.md)) go directly under that day's `Exhibit Hall Hours` row: one row per lane per time block, in time order, with the lanes in order inside each block. Block times follow [Treatment blocks](../../../.agents/skills/lumenis-treatment-lane-planner/SKILL.md#treatment-blocks) in the lane planner.
 
-A one-lane show uses `Clinical Treatments` as the Activity, with no background color, even when the lane offers two devices. With two or three lanes, name each row by lane number and device, and color it by device; lane numbers follow the order Kaelyn gives the lanes. The full three-lane set:
+Name the rows by what the show offers, and use the same name for the session in BoomPop (tiers are in the [trade show planner](trade-show-planner.md)):
+
+| Show | `Activity` |
+|---|---|
+| Tier 1 with more than one lane | `[Device] Treatments: Lane [#]`, one row per lane |
+| Tier 1 with one lane that offers two devices (AAO Ophthalmology) | `OptiLIFT or TriLIFT Treatments` |
+| Tier 2 and Tier 3 | `OptiLIFT Treatments`; these shows offer only OptiLIFT |
+
+Don't use the older names `Clinical Treatments` or `Treatments – Lane 1: OptiLIFT` (changed 2026-12-30). One-lane rows are light purple, like OptiLIFT below. With two or three lanes, color each row by device; lane numbers follow the order Kaelyn gives the lanes. The full three-lane set:
 
 | Activity | Background | Palette index | Format descriptor |
 |---|---|---|---|
-| `Treatments – Lane 1: OptiLIFT` | light purple `#EBC7EF` | 16 | `,,,,,,,,,16,,,,,,,` |
-| `Treatments – Lane 2: TriLIFT` | light pink `#FFCCD2` | 11 | `,,,,,,,,,11,,,,,,,` |
-| `Treatments – Lane 3: OptiLIGHT` | light blue `#B9DDFC` | 15 | `,,,,,,,,,15,,,,,,,` |
+| `OptiLIFT Treatments: Lane 1` | light purple `#EBC7EF` | 16 | `,,,,,,,,,16,,,,,,,` |
+| `TriLIFT Treatments: Lane 2` | light pink `#FFCCD2` | 11 | `,,,,,,,,,11,,,,,,,` |
+| `OptiLIGHT Treatments: Lane 3` | light blue `#B9DDFC` | 15 | `,,,,,,,,,15,,,,,,,` |
 
 **Booth number.** Always put the booth number in `Location` (`Booth #123`) when the show's `Fast Facts` sheet has one, without being asked. If there's no number yet, leave `Location` as it is and say so; never guess, and don't mistake the booth size for the number.
 
