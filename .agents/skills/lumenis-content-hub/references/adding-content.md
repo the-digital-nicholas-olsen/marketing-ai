@@ -8,11 +8,36 @@ Read the supplied file or existing intake row. Reuse known choices and ask only 
 
 - Source file/link, division, product, audience, language and market.
 - Control ID and revision from the document itself, and what it replaces, if anything.
-- Optional destinations: Modus, PartnerZone and Mimeo. Modus takes the digital PDF, not the print-ready version; the one exception is a piece with no digital version, where the print-ready PDF may go to Modus if the person asking explicitly approves it (record that in `Notes`). Mimeo takes the print-ready PDF only. Ask in one question when they are unspecified. A destination may require only finding and linking an existing copy; do not equate selection with permission to publish an unapproved file.
+- Optional destinations: Modus and Mimeo ([the question](#ask-where-it-goes)), and PartnerZone when the person mentions it. Modus takes the digital PDF, not the print-ready version; the one exception is a piece with no digital version, where the print-ready PDF may go to Modus if the person asking explicitly approves it (record that in `Notes`). Mimeo takes the print-ready PDF only. A destination may require only finding and linking an existing copy; do not equate selection with permission to publish an unapproved file.
 
 OneDrive and the content library are required for every processed piece. Work within the user's existing authorization; do not ask again for a platform choice or action already authorized. Confirm approval evidence needed for the selected audience before publication. Filing or cataloguing does not establish brand, legal or regulatory approval. Drafts belong in `6 Source Files` and must not enter customer-ready views.
 
 Search the Vision Content Library and Vision Content Archive before adding anything. Classify by content using the [folder scheme](hub-structure.md#onedrive-folder-scheme), not by the platform where it was found. If the file is already correctly filed in OneDrive, open it and reuse its exact link. Do not upload a duplicate or rename/move the existing file just to follow the new-file naming pattern.
+
+## Ask where it goes
+
+Ask this before uploading anything, in one message. Read the file first, so you can fill in the piece, the folder and your recommendation. Leave out any part the person already answered; if they answered everything, state the plan and carry on.
+
+> This is the **<piece, audience, control ID and revision>**. I'll file it in OneDrive under `<Division>/<Product>/<Folder>` and add it to the Smartsheet library. Where else does it need to go?
+>
+> 1. **Modus** (rep app): yes or no?
+> 2. **Mimeo** (print): no, or listed in:
+>    - **Library only:** built and stored in Mimeo, not listed for anyone to order
+>    - **Employee portal:** reps and employees can order it
+>    - **Customer portal:** customers can order it
+>    - **Both portals**
+>
+> I recommend <choice>, because <reason>.
+
+- **Recommend by audience:** B2C to both portals, B2B to the employee portal, a quote to the library only. The person's choice decides. If they choose the customer portal for a B2B piece, say that B2B pieces normally stay off it and confirm before publishing. Quotes never go on a portal.
+- **Check the files in the same message.** Modus needs the digital PDF and Mimeo needs the print-ready PDF. If only one was supplied, ask for the other.
+- **Ask about approval in the same message** when a portal is likely and nothing shows the piece is approved for that audience.
+- **New revision:** add the [archive question](#retire-an-old-version).
+- **No answer on Modus or Mimeo:** file it in OneDrive and the library, and record the unanswered platform as pending in `Notes`. Don't upload to a platform on a guess.
+
+Good: "This is the OptiLIFT practice brochure, B2B, Rev B. I'll file it in OneDrive under `Eye Care/OptiLIFT/5 Sales` and add it to the Smartsheet library. Should it also go in Modus? And Mimeo: library only, employee portal, customer portal or both? I recommend Modus and the employee portal, because it's a B2B sales piece. I only have the print PDF, so please send the digital one for Modus."
+
+Avoid: uploading to OneDrive and only then asking about the rest, or publishing to a portal because the person said "put it in Mimeo".
 
 ## Revision or variant
 
@@ -46,7 +71,7 @@ Rules:
 ## Add to OneDrive
 
 1. Open the **Sales & Success Assets** library on the Lumenis Vision US MKT SharePoint site and go to `<Division>/<Product>/<Folder>`.
-2. Upload the file. Do not create new folders inside the product folders; if none fits, use the closest and say so in the intake row.
+2. Upload the file. Do not create new folders inside the product folders. Some products don't have all seven [standard folders](hub-structure.md#onedrive-folder-scheme): if the right one is missing, ask whether to add it or use the closest, and note the answer in the intake row.
 3. Copy the file link (Share, Copy link, people in Lumenis) and log it.
 
 An AI assistant can do this in a browser session the person is already signed in to. It must not create, move or delete folders, overwrite an existing file, or upload anything the person did not give it.
@@ -55,7 +80,7 @@ If the person's computer syncs the library through a OneDrive shortcut to its fo
 
 ## Add to Mimeo
 
-Follow [Build and publish in Mimeo](mimeo-publishing.md) for every print piece. In short:
+Follow [Build and publish in Mimeo](mimeo-publishing.md) for every print piece. List it only where the person chose in [the destination question](#ask-where-it-goes): for **library only**, skip step 4. In short:
 
 1. Look up the piece's asset type in the **Print Specs by Asset Type** sheet (Vision Marketing Events > Print Planner). Stop and ask if it has no row. A two-page letter PDF is a one-pager: One Sheet, double-sided.
 2. In Mimeo **My Library**, upload the print-ready PDF only (never the digital version) to the `Print Files` folder, build the document to that spec and save it in the product's file-type folder. Equipment quotes go in `Quotes` (`US` or `Canada`).

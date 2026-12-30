@@ -17,7 +17,7 @@ Applies to the **Vision Content Repository Hub** Smartsheet workspace and the **
 
 - **Division:** `Eye Care` or `Aesthetics`. A device sold by both divisions (triLIFT, UltraPulse and CO2, M22) has a product folder under each. A file is filed by whether its content is eye-focused or aesthetics-focused, not by the portal it came from.
 - **Product (Eye Care):** OptiLIGHT, OptiLIFT, OptiPLUS, Digital Duet, triLIFT, CO2, Antares, Retina and Glaucoma Lasers, Optima IPL and M22, Shared. Combined OptiLIGHT and OptiPLUS pieces sit under OptiLIGHT.
-- **Product (Aesthetics):** triLIFT, UltraPulse, AcuPulse, Stellar M22, Shared.
+- **Product (Aesthetics):** triLIFT, UltraPulse, AcuPulse, Stellar M22, Other. (Aesthetics has `Other` where Eye Care has `Shared`, as seen 2026-12-30.)
 - **Folder:**
 
 | Folder | Put here |

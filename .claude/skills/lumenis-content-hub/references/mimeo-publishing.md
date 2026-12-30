@@ -19,7 +19,7 @@ Use this from the [content-hub procedure](adding-content.md#add-to-mimeo) when a
 
 ## Authorization
 
-A content-hub request that selects Mimeo authorizes uploading the file and building the document in My Library. It also authorizes publishing to the marketplaces in the [audience table](#3-choose-the-marketplaces), as long as the piece's approval for that audience is established. If approval evidence is missing, build the document, stop before publishing, and record "marketplace publish pending: approval" on the catalog row. Category changes in portal admin (add, rename, remove, **Save & Publish**) are not part of this procedure and need the person's explicit OK.
+A content-hub request that selects Mimeo authorizes uploading the file and building the document in My Library. It authorizes publishing only to the portals the person chose ([step 3](#3-choose-the-marketplaces)), as long as the piece's approval for that audience is established. If approval evidence is missing, build the document, stop before publishing, and record "marketplace publish pending: approval" on the catalog row. Category changes in portal admin (add, rename, remove, **Save & Publish**) are not part of this procedure and need the person's explicit OK.
 
 ## Mimeo mapping at a glance
 
@@ -73,6 +73,17 @@ An 8-page quote PDF (the 2-page quote, the credit application and authorization,
 **Trifold Brochure** (observed 2026-12-15, a 2-page letter landscape print PDF): **Create** next to the uploaded file, then the **Brochures** product group, opens the builder as a flat Single Sheet / Flyer on 28 lb paper. Change **Product Type** to **Landscape › 3 Panel Letter Fold Brochure** (Ship becomes **Folded**), **Paper Stock** to **100 lb Glossy White Paper** and **Print To Edge** to **Enabled**. Both pages print front and back on one sheet. This confirms the Trifold Brochure row as double-sided.
 
 ## 3. Choose the marketplaces
+
+Publish only where the person chose in [the destination question](adding-content.md#ask-where-it-goes):
+
+| Their choice | What to do |
+|---|---|
+| Library only | Stop after step 2, then [record the result](#5-record-the-result). Say in `Notes` that it's in the Mimeo library only. |
+| Employee portal | Publish to the Employee Marketplace |
+| Customer portal | Publish to the Customer Marketplace |
+| Both portals | Publish to both |
+
+"Put it in Mimeo" isn't a choice of portal: ask. Use this table for your recommendation, and as the limit on what may be published without a further check:
 
 | Piece | Customer Marketplace | Employee Marketplace |
 |---|---|---|
