@@ -5,8 +5,6 @@ Status: placement rules agreed by Nicholas Olsen on 2026-12-30, except rows mark
 
 Use this from [Add to Modus](adding-content.md#add-to-modus) to choose the category for a new piece. That section covers the upload itself; this one covers where the piece goes. The content-hub steps still apply: OneDrive filing, catalog row and intake.
 
-**Placement only.** This map says where a new piece goes in the categories Modus already has. It doesn't authorize an upload, and it is not a plan to change Modus: don't create, rename, move, merge or delete categories, and don't rearrange or clean up what's already there. Add a piece only when someone asks for that piece to go to Modus.
-
 **Applies to:** the **Vision** division in Modus. Aesthetics has its own tree and needs its owner's confirmation; only its top levels are listed here.
 
 ## How reps navigate
@@ -188,7 +186,7 @@ Avoid: filing a clinical study under Clinical and Technical Resources, uploading
 
 ## Sources and open items
 
-Source: a read-only walk of every Vision category in the rep app on 2026-12-30. Nothing was changed. Placement rules come from what each category held that day, not from a written Modus policy.
+Source: a read-only walk of every Vision category in the rep app on 2026-12-30. Placement rules come from what each category held that day, not from a written Modus policy.
 
 Open items:
 
