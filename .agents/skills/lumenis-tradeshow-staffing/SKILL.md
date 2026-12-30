@@ -42,7 +42,7 @@ From the roster, everyone who needs a badge: name, title, email, company. A pers
 
 ## E6 Internal Know Before You Go (T-60 at Tier 1-2, T-45 at Tier 3)
 
-Duplicate the last show's BoomPop page and fill it: hotel and booking link, arrival times, huddle room and time (E4), booth number, dress, what to bring. Send early enough for people to book. Tier 3 tabletops: a plain email is enough (arrival, table location, schedule, print materials). Add the schedule (E7) and the lead retrieval instructions (B10) when they arrive. At Tier 2/3 shows, include the on-site jobs table above with each owner's name, and the KOL booth or table hours with each KOL's name, so sales knows who to greet and when.
+Duplicate the last show's BoomPop page and fill it: hotel and booking link, arrival times, huddle room and time (E4), booth number, dress, what to bring. Send early enough for people to book. It needs confirmed attendance (E1), not finished badge registration (E5), since the headcount is often known before individual staff registration opens. Tier 3 tabletops: a plain email is enough (arrival, table location, schedule, print materials). Add the schedule (E7) and the lead retrieval instructions (B10) when they arrive. At Tier 2/3 shows, include the on-site jobs table above with each owner's name, and the KOL booth or table hours with each KOL's name, so sales knows who to greet and when.
 
 ## Boundaries
 
