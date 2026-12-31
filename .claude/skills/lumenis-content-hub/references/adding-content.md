@@ -29,15 +29,18 @@ Ask this before uploading anything, in one message. Read the file first, so you 
 >
 > I recommend <choice>, because <reason>.
 
-- **Recommend by audience:** B2C to both portals, B2B to the employee portal, a quote to the library only. The person's choice decides. If they choose the customer portal for a B2B piece, say that B2B pieces normally stay off it and confirm before publishing. Quotes never go on a portal.
+- **Brochures: don't ask about Mimeo.** When Vision event marketing supplies a brochure's final print file, it is always built and published by audience ([rule and exceptions](mimeo-publishing.md#authorization)). State that plan in the message in place of question 2, and still ask about Modus. If the person says not to publish it, follow that.
+- **Recommend by audience (everything else):** B2C to both portals, B2B to the employee portal, a quote to the library only. The person's choice decides. If they choose the customer portal for a B2B piece, say that B2B pieces normally stay off it and confirm before publishing. Quotes never go on a portal.
 - **Check the files in the same message.** Modus needs the digital PDF and Mimeo needs the print-ready PDF. If only one was supplied, ask for the other.
-- **Ask about approval in the same message** when a portal is likely and nothing shows the piece is approved for that audience.
+- **Ask about approval in the same message** when a portal is likely and nothing shows the piece is approved for that audience. Brochures under the rule above don't need this question.
 - **New revision:** add the [archive question](#retire-an-old-version).
 - **No answer on Modus or Mimeo:** file it in OneDrive and the library, and record the unanswered platform as pending in `Notes`. Don't upload to a platform on a guess.
 
-Good: "This is the OptiLIFT practice brochure, B2B, Rev B. I'll file it in OneDrive under `Eye Care/OptiLIFT/5 Sales` and add it to the Smartsheet library. Should it also go in Modus? And Mimeo: library only, employee portal, customer portal or both? I recommend Modus and the employee portal, because it's a B2B sales piece. I only have the print PDF, so please send the digital one for Modus."
+Good: "This is the OptiLIFT practice brochure, B2B, Rev B. I'll file it in OneDrive under `Eye Care/OptiLIFT/5 Sales` and add it to the Smartsheet library. I'll also build it in Mimeo and publish it to the employee portal, as we do for every B2B brochure. Should it go in Modus too? I recommend yes, because it's a sales piece. I only have the print PDF, so please send the digital one for Modus."
 
-Avoid: uploading to OneDrive and only then asking about the rest, or publishing to a portal because the person said "put it in Mimeo".
+Good: "This is the OptiLIFT comparison one-pager, B2B. I'll file it in OneDrive and add it to the Smartsheet library. Should it also go in Modus? And Mimeo: library only, employee portal, customer portal or both? I recommend Modus and the employee portal, because it's a B2B sales piece."
+
+Avoid: uploading to OneDrive and only then asking about the rest, or publishing a piece that isn't a brochure to a portal because the person said "put it in Mimeo".
 
 ## Revision or variant
 
@@ -91,7 +94,7 @@ Follow [Build and publish in Mimeo](mimeo-publishing.md) for every print piece. 
 1. Look up the piece's asset type in the **Print Specs by Asset Type** sheet (Vision Marketing Events > Print Planner). Stop and ask if it has no row. A two-page letter PDF is a one-pager: One Sheet, double-sided.
 2. In Mimeo **My Library**, upload the print-ready PDF only (never the digital version) to the `Print Files` folder, build the document to that spec and save it in the product's file-type folder. Equipment quotes go in `Quotes` (`US` or `Canada`).
 3. Name quotes `<Product and configuration> <M.D.YY> (<deal number>)`, for example `OptiLIFT with Aesthetics 2.12.26 (123456789)` (fictional deal number), so people can find the newest quote by its name. Canada quotes start with `Canada `, as every quote in `Quotes/Canada` does: `Canada AcuPulse 7.1.26 (123456789)` (fictional deal number). Use a two-digit year even when the supplied file name has four digits. Quotes get no row in the hub's sheets; the `Quotes` folder is where people [find them](hub-structure.md#equipment-sales-quotes).
-4. Publish to the marketplaces by audience: B2C pieces to the Customer and Employee Marketplaces, B2B pieces to the Employee Marketplace only. Quotes are never added to any marketplace. The agent publishes itself; it doesn't ask the person to click Publish ([how](mimeo-publishing.md#4-publish-and-configure-each-product)).
+4. Publish to the marketplaces by audience: B2C pieces to the Customer and Employee Marketplaces, B2B pieces to the Employee Marketplace only. Brochures are always published, without waiting to be asked ([rule and exceptions](mimeo-publishing.md#authorization)); other pieces go only where the person chose. Quotes are never added to any marketplace. The agent publishes itself; it doesn't ask the person to click Publish ([how](mimeo-publishing.md#4-publish-and-configure-each-product)).
 5. Copy the library and marketplace links and log them.
 
 ## Add to Modus
