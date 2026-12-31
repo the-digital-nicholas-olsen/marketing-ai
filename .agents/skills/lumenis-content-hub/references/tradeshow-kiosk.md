@@ -8,7 +8,7 @@ Status: draft, written 2026-12-15. It comes from the kiosk folder's own `README.
 
 The Vision brochure kiosk is an offline touch-screen menu used at trade shows. A visitor taps a product, reads its brochure on the screen, and taps **Download brochure** to get a QR code. The QR code opens a HubSpot sign-up page on their phone, which then gives them the PDF. The kiosk itself never needs the internet.
 
-It lives in its own folder, `Lumenis Vision Kiosk`, in Kaelyn's OneDrive under `Desktop/Sales Materials & Prints`. That folder's `README.md` has the full setup: the kiosk computer, the QR link and the HubSpot page. This page covers how the kiosk fits the content hub and how to keep its brochures current.
+It lives in its own folder, `Lumenis Vision Kiosk`, in the Vision team's Internal Working Files under `2027/2027 Campaigns/Content - Vision Tradeshow Kiosk - 2027`. It moved there from Kaelyn's `Desktop/Sales Materials & Prints` on 2026-12-31. A kiosk computer that was given access to the old folder needs the new one shared with it. That folder's `README.md` has the full setup: the kiosk computer, the QR link and the HubSpot page. This page covers how the kiosk fits the content hub and how to keep its brochures current.
 
 ## How it shows brochures
 
@@ -49,11 +49,11 @@ The kiosk holds its own copies of the brochures, so it is one more place to upda
 Each QR code opens one HubSpot landing page, built with the `lumenis-hubspot-landing-page` skill. The visitor fills in a short form once, and the page then lists every brochure on the kiosk, each product with a **For practices** and a **For patients** download button. The products follow the order of the kiosk's home page, and the scanned product's name shows in the heading (Kaelyn Gray, 2026-12-29). **Standard order:** on the kiosk and the phone page, every product lists **For practices** on the left and **For patients** on the right. The scanned audience doesn't change this order. Set by Kaelyn Gray on 2026-12-16. The phone remembers the visit for 30 days, so a later scan on the same phone goes straight to the list, and the page sends that request to HubSpot by itself (see [Repeat requests](#repeat-requests)).
 
 - **Evergreen, on purpose.** The page, its form and its address carry no show or quarter: `information.lumenis.com/vis-us-tradeshow-kiosk-brochure-download`, and every QR link carries `utm_campaign=vis-us-tradeshow-kiosk-brochure-download`. The kiosk works at any show without changes, and the printed or on-screen QR codes never point at a dead page. This is an exception to the `VIS-US-<campaign>-<Qn YYYY>` naming in `scripts/name.mjs`, decided by Kaelyn on 2026-12-15. Don't clone a new page per show.
-- **Which PDF.** The QR link sends the product as `utm_content` (the product `id` in the kiosk's `products.js`) and the audience as `utm_term` (`b2b` for practices, `b2c` for patients); the page uses the product for the heading and the colour, and the form records both. **The audience is the type of brochure, not who the visitor is.** Kiosk visitors are almost always practices; the patient brochures are there for education (Kaelyn Gray, 2026-12-29). Don't read `b2c` as a patient lead. The page source's `BROCHURES` list maps each product `id` to a B2B and a B2C file name in the `vision-tradeshow-kiosk-brochures` File Manager folder. Keep the `id` values the same in both places, and keep `BROCHURES` matching the kiosk's brochures.
+- **Which PDF.** The QR link sends the product as `utm_content` (the product `id` in the kiosk's `products.js`) and the audience as `utm_term` (`b2b` for practices, `b2c` for patients); the page uses the product for the heading and the colour, and the form records both. **The audience is the type of brochure, not who the visitor is.** Kiosk visitors are almost always practices; the patient brochures are there for education (Kaelyn Gray, 2026-12-29). Don't read `b2c` as a patient lead. Requests for practice and patient brochures both get PDM outreach (Kaelyn Gray, 2026-12-31); see [What PDMs receive](#what-pdms-receive). The page source's `BROCHURES` list maps each product `id` to a B2B and a B2C file name in the `vision-tradeshow-kiosk-brochures` File Manager folder. Keep the `id` values the same in both places, and keep `BROCHURES` matching the kiosk's brochures.
 - **Page wording.** Before submit: "Enter your information once to download any Lumenis Vision brochure to your phone." After submit: "Thank you. Your brochures are below." Written to the corporate brand voice (second person, sentence case, one short line) and the `copy-clarity-gate` skill.
 - **Saving to the phone.** HubSpot serves File Manager PDFs to open in the browser, with no setting that forces a download, so a plain link only opens the PDF. Each button fetches the PDF and hands it to the phone as a file with a readable name (for example "Lumenis OptiLIFT brochure for patients.pdf"), and falls back to opening it. Phones may still open it, so the top of the list tells visitors how to save: "To save a brochure to your phone: press and hold its button, then tap Download Linked File. On Android, tap Download link." (Kaelyn, 2026-12-15, after a phone test where the PDF opened but wouldn't save.)
 - **New-editor form.** The form was built in HubSpot's new form editor. It runs in its own frame, and the old embed's `onFormSubmitted` callback never runs for it, so the page never learns the form was sent. Embed it with the portal's `forms/embed/<portal>.js` script and an `hs-form-frame` element, and listen on `window` for `hs-form-event:on-submission:success` (the embed fires it on the frame's container and it bubbles up). Found 2026-12-15 when a phone test submitted the form but no download appeared.
-- **Show tagging is optional.** `showName` in `products.js` fills the hidden Event Name field when it is set. Left blank, leads are tagged only by the evergreen campaign.
+- **Set the show name before each show.** `showName` in `products.js` fills the hidden Event Name field, for example `Vision Expo 2027`. Agree the exact spelling with marketing operations. Then scan one QR code and check that its link contains `event_name=` and the show. Left blank, leads are tagged only by the evergreen campaign. After the show, set it to the next show or clear it. Two shows at once need two copies of the folder, because one folder holds one show name. This is step D11 (T-14, under **8. Digital Operations**) in the *TEMPLATE - Tradeshow (Tier 1)* sprint plan. The Tier 2 and Tier 3 templates don't have it, so add it by hand if the kiosk goes to one of those shows (Kaelyn Gray, 2026-12-31).
 - **Consent text.** The page shows this, word for word, in small type right under the form's submit button. It is hidden after submit, with the rest of the form. "Lumenis Privacy Policy" links to the Lumenis privacy statement, as the page footer does:
 
   > By submitting this form, I agree that Lumenis and its affiliates may send me marketing and promotional communications, including email, about their products, services and events. I may withdraw my consent at any time by using the unsubscribe link in any email or by contacting Lumenis. My information will be handled in accordance with the Lumenis Privacy Policy.
@@ -65,12 +65,13 @@ Each QR code opens one HubSpot landing page, built with the `lumenis-hubspot-lan
 
 ### Repeat requests
 
-A phone that already sent the form skips it on the next scan. So that HubSpot still hears about the next product, the page sends a second, hidden form (`VIS-US-Tradeshow Kiosk Repeat Brochure Request`) by itself, using the email remembered on that phone. Added 2026-12-29.
+One form handles every request. A phone that already sent it skips it on the next scan, and the page sends the same form again by itself for the new product, using the answers kept on that phone. Changed 2026-12-31; it replaces a second, hidden repeat-request form.
 
-- The phone remembers the visitor for 30 days. Each product and audience is sent once per phone. A link on the page lets a different person clear it and enter their own details.
-- The second form requires only an email; the product, Event Name and UTM fields are hidden. Leave reCAPTCHA off, because it would block a form the page sends by itself.
-- If the page can't read the email from the first form, the form shows again on the next scan, so no request is lost.
-- Both forms count as conversions. Reports and the workflow need both.
+- **What the phone keeps:** the visitor's form answers, for 30 days, in that browser only. A link on the page lets a different person clear them and enter their own details.
+- **One request per product per phone.** Reloading the page, or scanning the same product's other audience, sends nothing new. So if someone scans both the practice and patient codes for one product, only the first scan is a form submission.
+- **The product field lists every product scanned and marks the first,** for example `Digital Duet (scanned first), OptiPLUS`. After one scan it is just the product name. "Scanned first" is per phone, within the 30 days. `UTM_Content` holds only the latest product.
+- Leave reCAPTCHA off the form, because it would block a form the page sends by itself.
+- The old repeat form gets no new requests from the page. Take it out of the workflow's enrollment and the campaign once the workflow test passes, and keep its old submissions in the reports.
 
 ### Brochure clicks: taps, and press and hold
 
@@ -84,18 +85,42 @@ The page records each brochure button a visitor taps, or presses and holds to sa
 
 ### Brochure emails (built, not turned on)
 
-Six automated emails, one per product, link to that product's practice and patient brochures. Digital Duet and Digital Trio share one. The workflow that sends them is **off** until the emails have regulatory approval and marketing operations confirms consent, sender, subscription type and marketing-contact status. See the kiosk entry in the [workflow patterns](../../lumenis-hubspot-workflow/references/patterns.md#built-not-activated-brochure-delivery-from-the-trade-show-kiosk).
+Six automated emails, one per product, link to that product's practice and patient brochures. Digital Duet and Digital Trio share one. The workflow that sends them is **off** until the emails have regulatory approval and marketing operations confirms consent, sender and subscription type. Kiosk leads count as marketing contacts, and the workflow sets that before each email (decided 2026-12-31). **Nobody gets the same product email twice.** Before each email, the workflow checks whether that contact was already sent it. This covers what the page can't see, such as a second phone or a cleared browser, and Digital Duet and Digital Trio, which share one email. The emails go out as soon as the request arrives, with no delay, and there is no combined email for several products (Kaelyn Gray, 2026-12-31). The check has no end date, so someone who scans the same product at a later show gets no second email. See the kiosk entry in the [workflow patterns](../../lumenis-hubspot-workflow/references/patterns.md#built-not-activated-brochure-delivery-from-the-trade-show-kiosk).
 
-When the workflow is turned on, set `EMAILS_ON` to `true` in the page source, rebuild and publish. Returning visitors then see that their links are on the way by email.
+**Layout and settings** (redesigned 2026-12-31):
+
+- **The picture sits beside the text on desktop and on phones.** Both are cells of one fixed two-column table (text 52%, picture 48%) that never stacks. An earlier version used columns that could wrap, and Outlook put the picture under the text. This is an exception to the stacking layout in the [HTML email rules](../../lumenis-hubspot-email/references/html-email-rules.md).
+- **Type is phone size inline.** A small style block makes it larger from 500 px wide. HubSpot accepted the block but warned that most mail apps don't support style tags in the body. Where it is ignored, the columns stay side by side and only the type is smaller, so never put the layout itself in that block.
+- **"Don't send to unengaged contacts" is off** in all six, so someone who just asked for a brochure isn't skipped. A cloned email can bring the setting back on.
+- **Check the preview text of each email after cloning.** Three of the six still named the product they were cloned from.
+- **To change an email,** edit `hubspot/build-emails.mjs` in the kiosk folder, run it, paste the output into the email's code box, and compare a checksum with the local file before and after publishing.
+
+When the workflow is turned on, set `EMAILS_ON` to `true` in the page source, rebuild and publish. Returning visitors then see that the links are also emailed, once per product.
 
 ### Reports
 
 One HubSpot dashboard, named like the campaign, covers page visits, requests by product and audience, requests by trade show, new and existing contacts, brochure clicks, taps against holds, and email results.
 
-- **Read product and audience from form submissions,** not from the contact. The contact's fields hold only the latest request.
+- **Read product and audience from form submissions,** not from the contact. The contact's UTM fields hold only the latest request. The PDM report below is the exception.
 - **Trade show** comes from the contact's current Event Name, so someone who visits at two shows counts under the later one. It is blank unless `showName` is set.
 - **Page visits** use the *Web activities* source. The *Landing pages* source showed no figures for this page.
 - A new dashboard is visible only to its owner and super admins until it is shared.
+
+### What PDMs receive
+
+PDMs get everyone who submits the kiosk form, with every device they showed interest in (Kaelyn Gray, 2026-12-31).
+
+1. **Priority: the devices they scanned,** from the product field, first scan marked.
+2. **Also interested in: brochures they clicked on the page,** from the custom event above. A click without a form doesn't go to PDMs.
+
+A draft HubSpot report shows both, side by side. To build or change it:
+
+- Use the custom report builder with *Contacts* as the primary source and *Custom Events* added. It allows only one event-type source, so form submissions and click events can't go in one report. The scanned devices therefore come from the contact.
+- Filter to contacts whose UTM_Campaign **has ever been** the kiosk campaign, so a later campaign doesn't drop them.
+- Check which custom event it picked. The builder can start on an unrelated one.
+- Expect one row per clicked brochure, with the scanned devices repeated on each row. A contact with no clicks still appears, with that column blank. A scanned device can also show as clicked.
+- The product field and Event Name show the contact's current values, so a later form can change them.
+- **Set the access before saving.** The save window started on "Everyone, view and edit", and this report lists contact details. Share it only with the people who need it.
 
 ## Put the kiosk on another computer
 
@@ -156,4 +181,7 @@ Suggested 2026-12-15, after the first phone test, and trimmed 2026-12-29 as some
 - 2026-12-29: brochure clicks were tested on the live page and on one iPhone: a tap and a press and hold both reached HubSpot. Press and hold on a real Android phone is still to be tested.
 - 2026-12-29: once that day, the same iPhone was shown the form again although it should have been remembered. The cause isn't known, and it didn't happen on the next visit.
 - 2026-12-29: Digital Duet and Digital Trio are now separate on the kiosk and the page, so there are seven products. Digital Trio has a practice brochure only.
-- 2026-12-29: the brochure emails and workflow are built but off, and no real request has gone through the workflow yet.
+- 2026-12-31: the redesigned emails were checked in a browser from 320 to 700 px wide, and test copies were sent. Outlook and phone inboxes are still to be confirmed, and Gmail hasn't been tested.
+- 2026-12-31: the page went live with one form. A phone test passed: two products reached HubSpot on the same form with the first scan marked, and opening the second product's other audience sent nothing new.
+- 2026-12-31: the brochure emails and workflow are built but off, and no contact has gone through the workflow. Before turning it on, test the already-sent check with an authorized test contact: the same product from two phones, Digital Duet then Digital Trio within a minute, and two products within 15 seconds.
+- 2026-12-31: the PDM report is a draft, checked with one test contact. Marketing operations still has to confirm it suits the PDMs.
