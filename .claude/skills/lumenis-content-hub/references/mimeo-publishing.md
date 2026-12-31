@@ -80,7 +80,7 @@ An 8-page quote PDF (the 2-page quote, the credit application and authorization,
 **Brochure, bound** (observed 2026-12-28, two-page trifold spreads in Letter, 25.5" x 11", and A4, 24.81" x 11.69"): build each size as its own document.
 
 1. Click **Create** next to the uploaded file, choose **Stapled & Loose Pages** and click **Continue**. The **Bound Document (Letter)** builder opens with the file added. The A4 size uses the same builder.
-2. Set **Paper Stock** to **100 lb Glossy White Card**, for both sizes (confirmed by Kaelyn Gray, 2026-12-31). Don't copy the stock from an older build: the Digital Duet brochures were on Paper when opened on 2026-12-28.
+2. Set **Paper Stock** to **100 lb Glossy White Card**, for both sizes (confirmed by Kaelyn Gray, 2026-12-31). Don't copy the stock from an older build without checking it: the Letter Digital Duet brochure was on Paper until 2026-12-31.
 3. Tick **Rotate the back of each sheet 180°**, as the existing Digital Duet brochure builds do.
 4. Open **Special Instructions** and select two codes: **MIM-D-0603** (full bleed document) for both sizes, plus **LUM-D-0102** for the Letter trifold or **MIM-D-5052** for the A4 trifold. Show only the selected instructions to check that exactly two are on.
 5. Save it as in steps 4 and 5 above, with the size in the name, then reopen it and check the settings.
@@ -218,7 +218,6 @@ Sources: the **Print Specs by Asset Type** sheet (Vision Marketing Events > Prin
 Open items:
 
 - The LUM-D and MIM-D finishing codes go in Special Instructions on the Bound Document screen (confirmed 2026-12-28). The Data Sheet or Flyer screen has no such field.
-- The existing Digital Duet brochure builds were on 100 lb Glossy White **Paper** when opened on 2026-12-28. **Card** is the correct stock, so those builds still need correcting.
 - The sheet had a Raffle Certificate row on 2026-11-09 that was gone by 2026-12-02. Confirm whether it should come back.
 - Trifold Brochure (double-sided) was inferred from its impression count when the sheet was set up. Confirm it. One Sheet was confirmed 2026-12-08: 1 page single-sided, 2 pages double-sided.
 - Uploading straight into `Print Files` (select the folder, then **Upload**) and building from there was run on 2026-12-11 with two quotes; their print files stay in `Print Files` like every other piece.
