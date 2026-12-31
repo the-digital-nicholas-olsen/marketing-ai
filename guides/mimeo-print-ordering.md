@@ -2,7 +2,7 @@
 
 Owner: Kaelyn Gray (Vision event marketing).
 Proposed reviewer: Nicholas Olsen.
-Status: draft, written 2026-10-30 from Kaelyn's working reference; warehouse-first sourcing, the shared-folder fallback and the ship-to steps added 2026-11-20 after a live Accelerate order. Mimeo behavior below was observed, not documented by Mimeo, so recheck it before relying on it.
+Status: draft, written 2026-10-30 from Kaelyn's working reference; warehouse-first sourcing, the shared-folder fallback and the ship-to steps added 2026-11-20 after a live Accelerate order; outside-of-box labels added 2026-12-31 from Mimeo's instructions, not yet run. Other Mimeo behavior below was observed, not documented by Mimeo, so recheck it before relying on it.
 
 This is how to turn a print plan in Smartsheet into a checked Mimeo cart with its ship-to address, then hand it off for the delivery date and submission.
 
@@ -24,10 +24,10 @@ This is how to turn a print plan in Smartsheet into a checked Mimeo cart with it
 ## Rules
 
 1. **Stage the cart and the ship-to address, then stop at the delivery date.** An AI builds and checks the cart and, when asked, enters the ship-to address. It stops on the **Delivery** step, before a delivery date or shipping method is chosen. Choosing the delivery date, ordering and paying are a person's job.
-2. **Only rows with a positive whole-number quantity get ordered; zero and blank mean omit, and negative or ambiguous values are flagged.** Everything else on the sheet is out of scope.
+2. **Only rows with a positive whole-number quantity get ordered; zero and blank mean omit, and negative or ambiguous values are flagged.** Everything else on the sheet is out of scope. The one addition is a [box label](#box-labels-on-the-outside-of-the-box), when the person asks for one.
 3. **Warehouse stock first.** When an item exists as an `Inventoried Item` (warehouse stock), order from stock instead of printing a new copy, even if a printable copy has the exact sheet name. For example, a clinical studies book with warehouse stock is ordered from the warehouse, not reprinted. Print a new copy only when there is no warehouse item or the stock shown on the cart line ("(N QTY available)") can't cover the quantity; flag a shortfall instead of silently splitting.
 4. **Search again for every order.** Do not reuse last time's folder or copy.
-5. **Never save from the editor.** Clicking an item name opens **Build A Document**. Leave with **Cancel**. **Save** and **Save As New** change the stored library copy.
+5. **Never save from the editor.** Clicking an item name opens **Build A Document**. Leave with **Cancel**. **Save** and **Save As New** change the stored library copy. Building a new [box label](#box-labels-on-the-outside-of-the-box) is the exception: save it as its own new document, never over an existing item.
 
 ## The procedure
 
@@ -81,6 +81,8 @@ When browsing a folder, change the 25-row default to **100 at a time**, or you w
 
 **Add to Cart always adds a quantity of 1.** The Quantity box in the Build A Document editor does not carry into the cart.
 
+**If the shipment needs a box label, add the label document to the cart too.** Building it in the library isn't enough: a label that isn't in the cart isn't part of the order. See [Box labels](#box-labels-on-the-outside-of-the-box).
+
 ### 5. Set quantities and click Update
 
 Open the cart icon, then **Checkout**. Despite the "Order Checkout" heading, this is still the editable cart.
@@ -109,7 +111,7 @@ Mimeo shows a banner on the cart when the order is at risk, with a submit-by tim
 Pull the address from the event's **Shipping** sheet, **Shipping Address** column. Look in both the Accelerate Marketing Events and Vision Marketing Events workspaces (see What you need). If it still holds a placeholder such as `GUEST NAME`, or no hotel name, stop and ask; don't guess who the boxes are held under.
 
 1. On the cart, click **Continue**.
-2. **Special Instructions:** leave every option unticked unless the person asks for one. They include do-not-ship, warehouse-return and discard instructions.
+2. **Special Instructions:** leave every option unticked unless the person asks for one. They include do-not-ship, warehouse-return and discard instructions. The box label codes don't go here; they are set on the label document itself.
 3. **Recipients:** search **Your Address Book** for the hotel or city first and reuse a matching, current entry. Otherwise click **Create New Recipient**.
 4. Fill the label fields so the hotel can match the box to the guest. Only the fields above "The following fields do not appear on the shipping label" print:
 
@@ -149,6 +151,32 @@ When the person places the order, they give the AI the Mimeo order number. The A
 | **Notes** | `Mimeo Order # <number>`; tracking to follow |
 
 Add a row rather than overwriting the existing ship-to row, then read it back. When the order ships, add the tracking number to that row and to the sprint plan task that tracks the order.
+
+## Box labels on the outside of the box
+
+Use this when the person wants extra information on the outside of the shipping boxes, such as a booth number. It is separate from the shipping label, and the ship-to address still goes in step 8.
+
+**What you need:** the exact label text, where the label goes on the box, and Mimeo's blank [box label template](../templates/mimeo-box-label.docx) (Word). If the text or the location is missing, ask before building.
+
+1. **Download a copy of the template and fill it in.** The template is one Letter page with six label spaces (two across, three down), each about 4" x 3.33". Replace the sample text, `Booth A` and every `Your text here`, so none of it prints. Keep filled-in labels out of this repository.
+2. **Save it as a PDF** and check that it is still one page with nothing cut off.
+3. **Upload the PDF** to the Mimeo account.
+4. **Build it as a standard 28# (28 lb) document with no binding.**
+5. **Add one special instruction code while building the document**, for the location the person chose:
+
+| Code | Mimeo's name | Where the label goes |
+|---|---|---|
+| **MIM-D-0025** | Custom Label Underneath the Shipping Label | Under the shipping label |
+| **MIM-D-0026** | Custom Labeling for Packages on All Sides of Boxes | On all sides of the boxes |
+
+6. **Save it as a new document** with a name that identifies the show and that it is a box label. Reopen it and confirm the 28 lb paper, no binding and the one code.
+7. **Add the label document to the cart with the rest of the order.** Do this for every shipment that needs the label, then confirm it is listed in the cart before checkout.
+
+If the build screen has no **Special Instructions** field, stop; the label won't be applied without the code. On other Mimeo products, the Bound Document screen has had the field and the Data Sheet or Flyer screen hasn't.
+
+Good: "The booth label is built on 28 lb with no binding and MIM-D-0026, because you want it on all sides. It's in the cart with the prints. Not submitted."
+
+Avoid: building the label and leaving it in the library, or adding it to the cart without a code.
 
 ## Naming traps
 
@@ -208,6 +236,7 @@ Avoid: printing a new copy of a book that has warehouse stock, or putting the ho
 - [ ] Read full names from the page text for near-identical results
 - [ ] Choose the source folder from today's results and note judgment calls
 - [ ] Select rows, click Add to Cart and watch the badge
+- [ ] If the shipment needs a box label: built on 28 lb, no binding, with MIM-D-0025 or MIM-D-0026, and **in the cart**
 - [ ] Confirm the item count and names in the flyout
 - [ ] Set quantities on the cart page and click **Update**
 - [ ] Confirm every line's Total recalculated
@@ -227,10 +256,11 @@ Before staging, verify the approved revision, country, audience, print settings 
 
 ## Sources and open items
 
-Source: Kaelyn Gray's working Mimeo print ordering reference. The print plans stay in Smartsheet, and Mimeo's order history is the record of what was ordered. Prices, product codes, sheet links and real orders stay out of this repository.
+Source: Kaelyn Gray's working Mimeo print ordering reference. The print plans stay in Smartsheet, and Mimeo's order history is the record of what was ordered. The box label steps and codes come from Mimeo's written instructions and its Word template, supplied by Kaelyn Gray on 2026-12-31; Kaelyn added the add-to-cart rule. Prices, product codes, sheet links and real orders stay out of this repository.
 
 Open items:
 
 - The folder names here may predate the October 2026 library reorganization. They should be checked against the current structure.
 - No Aesthetics or second-person run has tested this guide.
+- Box labels haven't been run on a live order here. Still to confirm with Mimeo: the label document's cart quantity (per order or per box) and which product type to pick so the **Special Instructions** field shows.
 - The **Summary & Payment** step after Delivery isn't documented; the person handles it.
