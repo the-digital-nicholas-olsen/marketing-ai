@@ -1,6 +1,6 @@
 # Browser fallback for the daily brief snapshot
 
-Use this only when the Smartsheet connector isn't available to the person's Claude (for example while their company is still approving it) and they want their own copy of the brief page refreshed. It produces the same three read files the [refresh steps](../SKILL.md#team-brief-page) expect, so the rest of the procedure doesn't change.
+Use this only when the Smartsheet connector isn't available to the person's Claude (for example while their company is still approving it) and they want their own copy of the brief page refreshed. It produces the same four read files the [refresh steps](../SKILL.md#team-brief-page) expect, so the rest of the procedure doesn't change.
 
 Added 2026-12-17 from a live run on Kaelyn's copy of the brief. Draft: review required.
 
@@ -14,13 +14,13 @@ Added 2026-12-17 from a live run on Kaelyn's copy of the brief. Draft: review re
 
 1. **Open the sheet in a browser Claude can drive** (the Claude desktop app's built-in browser, or Claude in Chrome). The person signs in themselves; Claude never types their password.
    - Open it from **Browse → Workspaces → the sprint plan workspace → the live sheet**. A URL built from the numeric sheet ID (`/sheets/<number>`) opens a "You need access" page; the web app uses a different, lettered sheet ID in its URLs. Note that lettered link: it's the `--sheet-url` for the build.
-2. **Wait for the grid to load**, then read every row the page loaded. The grid only draws the rows on screen, so don't scrape the visible text. Run the snippet below in the page (Claude's page-inspection tool). It reads the sheet data the page already holds and returns the three reads as connector-shaped JSON.
+2. **Wait for the grid to load**, then read every row the page loaded. The grid only draws the rows on screen, so don't scrape the visible text. Run the snippet below in the page (Claude's page-inspection tool). It reads the sheet data the page already holds and returns the four reads as connector-shaped JSON.
 3. **Check the read is complete.** The snippet returns `complete` (every row's data is loaded and no filter is hiding rows) and `loaded` (rows with data). If `complete` is false, clear any filter, reload the sheet and run it again. If you can see the sheet's own row count (for example `gridRowCount` in the sheet-load response), it should equal `loaded`. Never build from a partial read, for the same reason the skill refuses a sampled one.
-4. **Save the three parts** as `window.json`, `waiting.json` and `notes.json`, then follow refresh steps 2–4 in the [skill](../SKILL.md) (build, then republish to the person's existing copy).
+4. **Save the four parts** as `window.json`, `undated.json`, `waiting.json` and `notes.json`, then follow refresh steps 2–4 in the [skill](../SKILL.md) (build, then republish to the person's existing copy).
 
 ## Snippet
 
-Set `TODAY` to today's date in the team's time zone. It applies the same filters as the three reads in the skill.
+Set `TODAY` to today's date in the team's time zone. It applies the same filters as the four reads in the skill.
 
 ```js
 (() => {
@@ -48,7 +48,9 @@ Set `TODAY` to today's date in the team's time zone. It applies the same filters
   return {
     loaded: rows.length,                                           // rows with data
     complete: gridRows.every(r => r.isDataLoaded) && !gridRows.some(r => r.isFilteredOut),
-    window: read(rows.filter(r => open(r.v) && /^(Task|Subtask)$/.test(r.v["Row Type"]) && (!r.v["Due Date"] || r.v["Due Date"] <= CUTOFF)),
+    window: read(rows.filter(r => open(r.v) && /^(Task|Subtask)$/.test(r.v["Row Type"]) && r.v["Due Date"] && r.v["Due Date"] <= CUTOFF),
+      ["Task", "Step", "Status", "Owner", "Due Date", "Row Type", "Project", "AI Mode", "Agent (GitHub)", "Depends On"]),
+    undated: read(rows.filter(r => open(r.v) && /^(Task|Subtask)$/.test(r.v["Row Type"]) && !r.v["Due Date"]),
       ["Task", "Step", "Status", "Owner", "Due Date", "Row Type", "Project", "AI Mode", "Agent (GitHub)", "Depends On"]),
     waiting: read(rows.filter(r => r.v.Status === "Blocked" || r.v.Status === "Waiting on Someone"),
       ["Task", "Step", "Status", "Owner", "Due Date", "Project", "Notes / Blocker"]),
@@ -57,7 +59,7 @@ Set `TODAY` to today's date in the team's time zone. It applies the same filters
 })()
 ```
 
-The result is large (well over 100 KB on a busy plan). If the tool saves it to a file instead of returning it, split that file into the three JSON files with a short script rather than copying it by hand.
+The result is large (well over 100 KB on a busy plan). If the tool saves it to a file instead of returning it, split that file into the four JSON files with a short script rather than copying it by hand.
 
 ## If it doesn't work
 

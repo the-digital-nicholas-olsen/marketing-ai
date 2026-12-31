@@ -2,13 +2,14 @@
 """Bake a Smartsheet snapshot into the team daily brief page.
 
 Usage:
-  python3 build_brief.py --rows rows.json --blockers blockers.json \
+  python3 build_brief.py --rows window.json --undated undated.json --blockers waiting.json \
+      [--notes notes.json] \
       --sheet-id 123 --sheet-url https://app.smartsheet.com/sheets/... \
       --out brief.html
 
-rows.json and blockers.json are the raw get_sheet_summary results for the two
-reads described in SKILL.md (open steps due in the window; Blocked or Waiting
-on Someone). The output is a page ready to publish with the Artifact tool.
+The JSON files are the raw get_sheet_summary results of the reads described in
+SKILL.md. --undated is required because the window read leaves out steps with
+no due date. The output is a page ready to publish with the Artifact tool.
 """
 import argparse
 import json
@@ -31,6 +32,7 @@ def flatten(result):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rows", required=True)
+    ap.add_argument("--undated", required=True, help="open steps with no due date")
     ap.add_argument("--blockers", required=True)
     ap.add_argument("--notes", help="optional third read: open rows with a Notes / Blocker value")
     ap.add_argument("--sheet-id", required=True)
@@ -39,9 +41,12 @@ def main():
     a = ap.parse_args()
 
     rows, rows_sampled = flatten(json.loads(Path(a.rows).read_text()))
+    undated, und_sampled = flatten(json.loads(Path(a.undated).read_text()))
+    seen = {r["id"] for r in rows}
+    rows += [r for r in undated if r["id"] not in seen]
     blockers, blk_sampled = flatten(json.loads(Path(a.blockers).read_text()))
     notes, notes_sampled = flatten(json.loads(Path(a.notes).read_text())) if a.notes else ([], False)
-    if rows_sampled or blk_sampled:
+    if rows_sampled or und_sampled or blk_sampled:
         raise SystemExit("A read came back sampled. Narrow it (fewer columns or a shorter window) and rerun; a partial brief hides work.")
     if notes_sampled:
         print("Note: the notes read came back sampled, so some notes are missing from the snapshot (live view still loads them).")
@@ -55,7 +60,7 @@ def main():
     html = html[:start] + data + html[end:]
     html = html.replace("__SHEET_ID__", a.sheet_id).replace("__SHEET_URL__", a.sheet_url)
     Path(a.out).write_text(html)
-    print(f"Wrote {a.out}: {len(rows)} steps in the window, {len(blockers)} waiting or blocked.")
+    print(f"Wrote {a.out}: {len(rows)} steps in the window or undated, {len(blockers)} waiting or blocked.")
 
 
 if __name__ == "__main__":

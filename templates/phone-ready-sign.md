@@ -3,11 +3,13 @@
 Owner: Kaelyn (event logistics).
 Status: draft procedure, written 2026-12-01 after the Scottsdale and Miami signs displayed incorrectly on phones. Review required.
 
-Every QR sign built from a master is saved phone-ready, automatically. This covers the [consent QR signs](consent-qr-sign.md), the [OneTap registration QR sign](onetap-registration-qr-sign.md) the [Accelerate raffle QR sign](accelerate-raffle-qr-sign.md) and the [Treatment sign-up signs](qr-placeholder-masters.md#treatment-sign-up-signs). All of them are built with the shared [QR placeholder script](qr-placeholder-masters.md), which imports `make-phone-ready.mjs` (below) and runs it on the sign it just built. The result is **one PDF per sign**, and it's the only copy: the same file goes to phones, Teams, email and the printer.
+Every QR sign built from a master is saved phone-ready, automatically. This covers the [consent QR signs](consent-qr-sign.md), the [OneTap registration QR sign](onetap-registration-qr-sign.md), the [Accelerate raffle QR sign](accelerate-raffle-qr-sign.md) (only when Kaelyn asks for one) and the [Treatment sign-up signs](qr-placeholder-masters.md#treatment-sign-up-signs). All of them are built with the shared [QR placeholder script](qr-placeholder-masters.md), which imports `make-phone-ready.mjs` (below) and runs it on the sign it just built. The result is **one PDF per sign**, and it's the only copy: the same file goes to phones, Teams, email and the printer.
 
 ## Sending an updated sign
 
-When someone asks to update the consent forms, the raffle form or the OneTap form (or any of these signs) with new QR codes, send them **only the phone-ready PDF of each updated sign**. Don't send or keep a second version. One sign, one file.
+For an Accelerate, Vonazon makes the raffle waiver graphic and the clinical consent forms, and the production company prints them (since 2026-12-29). This section is for signs marketing is asked to update itself.
+
+When someone asks to update the consent forms or the OneTap form (or any of these signs) with new QR codes, send them **only the phone-ready PDF of each updated sign**. Don't send or keep a second version. One sign, one file.
 
 ## Why signs break on phones
 

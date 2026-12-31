@@ -40,6 +40,8 @@ Before starting, check which of these are available in this session: `hs --versi
 
 Settings dialog notes (December 2026 editor): the meta description is a rich-text field where select-all does not clear it, so triple-click, Delete, then type. After closing Settings, the draft autosaves; nothing is live until **Update**. In File Manager search, the uploaded file name finds the image in Browse images.
 
+**Checking a file's public link.** Opening a File Manager link before the file is uploaded makes the edge cache keep the "not found" answer, so the link can still return 404 after a successful upload. Observed 2026-12-28 with two PDFs: the plain links returned 404 with `CF-Cache-Status: HIT` and `s-maxage=300`, and cleared about five minutes later. The same links with `?v=1` added returned the new files at once. To see whether a file exists before uploading, add a throwaway value such as `?check=1`; after uploading, use a different one, such as `?v=1`. Then confirm the plain link works before publishing a page that uses it. Don't upload the file again because of a cached 404. This applies to files; for landing pages, a query string [didn't bypass the cache](../../.agents/skills/lumenis-hubspot-landing-page/references/editor-and-css.md#verify).
+
 ## Read-back checklist
 
 Read the target by ID when known; paginate lists when discovering objects. Capture evidence in the external campaign handoff, not this public repo.

@@ -6,7 +6,7 @@ description: Build a US Vision Marketing trade show Know Before You Go, the Boom
 # BoomPop Know Before You Go
 
 Owner: Kaelyn (Vision event marketing).
-Status: draft, written 2026-10-30 from Kaelyn's working guide. Not yet run from this repository. Review required.
+Status: draft, written 2026-10-30 from Kaelyn's working guide. Only the agenda and guest preview steps have been run from this repository (2026-12-30). Review required.
 Scope: US Vision Marketing trade shows. Not Aesthetics or Hospital. For Accelerate staff invites, use [BoomPop staff invites](../lumenis-boompop-invite/SKILL.md).
 
 The Know Before You Go is the guest-facing page attendees land on from the invite link. BoomPop calls it the guest website.
@@ -140,31 +140,42 @@ Saturday, March 6: 3-10 PM
 
 The agenda feeds the page, and it's edited outside the page editor. Click **Done**, then **Agenda** in the event's left nav.
 
+**Treatments go on the agenda only once they're approved.** This covers every treatment row on the show's `Agenda` sheet (for example `OptiLIFT Treatments` or `OptiLIFT Treatments: Lane 1`; see [the row names](../../../divisions/vision/smartsheet/smartsheet-working-tips.md#agenda-sheets)), whether you're building the whole agenda or adding one session. Check `Who's Involved` row by row:
+
+| `Who's Involved` on the treatment row | Add it to BoomPop? |
+|---|---|
+| `Clinical Trainer`, a trainer's name or a doctor's name | Yes, approved |
+| Blank, or a placeholder such as `TBD` | No, not approved yet. Skip the row and list it in your report |
+
+One approved row doesn't approve the rest of the show. Never fill in `Who's Involved` to get a row through; Kaelyn says when a schedule is approved. If an unapproved treatment is already on the BoomPop agenda, report it and ask before removing it.
+
 1. On a new event, choose **Or create from scratch** in the template dialog.
 2. Read the show's `Agenda` sheet. Skip `Exhibit Hall Open` rows and all exhibit-hours or move-in and move-out times, even if a request says to add them.
-3. For each remaining session, click an empty slot in the right day's column and set:
+3. For each remaining session, drag down the right day's column from the start time to about the end time. The new item opens with the date and start time filled in; check both, because the end time often lands up to half an hour late. A single click on the grid may do nothing. Then set:
    - **Title:** `<Activity> w/ <Who's Involved>`, for example `Meet The Expert w/ Dr. Example`
    - **Start and End time** from the sheet, in the event's local time zone (shown above the grid)
    - **Type:** see the table below
 4. **Save Changes**, then **Close** and check the block is on the grid.
-5. Back in the guest website, un-hide the **Agenda** section.
+5. Back in the guest website, un-hide the **Agenda** section if it's hidden. Do this every time sessions are added, without asking first.
 
 | Session | BoomPop Type |
 |---|---|
 | Meet The Expert, Sales Bootcamp | Work/meeting time |
-| Treatments | Service |
+| Treatments, including Clinical Treatments | Service |
 | Dinner | Meal |
 | Wet Lab | Activity |
 
 For anything else, match the nature of the session: working sessions are `Work/meeting time`, meals are `Meal`, hands-on or social sessions are `Activity`, and patient- or client-facing services are `Service`. Use `Other` only when nothing fits.
 
-Time fields ignore pasted strings. Click the hour segment, then press keys one at a time; if digits don't register, use the arrow keys. If *End time is before start time* sticks after a correct value, nudge the minutes up and back down.
+Time fields ignore pasted strings. With the built-in browser tools, set a field directly with `form_input` and a 24-hour value, such as `16:40`. Otherwise click the hour segment, then press keys one at a time; if digits don't register, use the arrow keys. If *End time is before start time* sticks after a correct value, nudge the minutes up and back down.
 
 Don't press **Publish to Guest Calendars** unless asked. The page picks up saved entries without it.
 
 ### 8. Check it as a guest
 
-Run **Preview as Guest** and confirm:
+Run **Preview as Guest**. The preview opens in a new tab, which the Claude desktop app's built-in browser blocks when an agent clicks it. In that case, read the button's link address and open it in the same tab.
+
+Confirm:
 
 - No placeholder text, especially `[EventType]`, `[TIME]`, `Write something...` or `123 Main St, City, State`. Rule 11's lodging brackets are the only allowed exception, and they go in your report.
 - Every empty section is hidden. Count them against step 6.
@@ -191,7 +202,7 @@ Leave the Email addresses box empty and don't press **Preview & Continue**. That
 
 Both systems get the item in the same pass. Check each agenda for a matching session first so nothing is added twice. If only one system saves, say so in the report.
 
-- **BoomPop:** add it as in step 7, using the title exactly as given. Fill vendor, room and notes only if you were given them.
+- **BoomPop:** add it as in step 7, including showing the Agenda section, using the title exactly as given. Fill vendor, room and notes only if you were given them.
 - **Smartsheet:** add a row to the show's `Agenda` sheet, chronologically within its day. Position it with `siblingId` set to the session it follows, then check the order. Adding with `parentId` and `toBottom` lands it at the top of the day.
 
 | Column | Value |
@@ -207,6 +218,7 @@ Both systems get the item in the same pass. Check each agenda for a matching ses
 - **No hotel details.** Fast Facts has no rooming link. The Lodging section stays visible with `[Hotel Name]` and `[Date]` placeholders, and the report lists them to fill before invites go out.
 - **No tier.** The show's Tier is `-`. The agent stops and asks which reference page to use.
 - **Blank venue.** The VENUE cell is empty and the show folder doesn't name it. The agent asks and leaves the venue details out until it has an answer.
+- **Treatments not approved.** Two `OptiLIFT Treatments` rows say `Clinical Trainer` and a third has a blank `Who's Involved`. The agent adds the first two, skips the third and lists it in the report as not approved yet.
 
 ## Boundaries
 
@@ -220,4 +232,4 @@ Say what you built and link it: the reference page used, the invite link filed, 
 
 ## Review limitations
 
-Kaelyn should review this before production use. BoomPop's screens can change, so treat the labels above as observed in October 2026 and check them on the live app. The steps have not been run from this repository.
+Kaelyn should review this before production use. BoomPop's screens can change, so treat the labels above as observed in October 2026 and check them on the live app. Building the agenda (step 7), showing its section and previewing as a guest were run once from this repository, on 2026-12-30, on an existing event. The other steps have not been run from this repository.

@@ -19,9 +19,9 @@ Use this from the [content-hub procedure](adding-content.md#add-to-mimeo) when a
 
 ## Authorization
 
-A content-hub request that selects Mimeo authorizes uploading the file and building the document in My Library. It also authorizes publishing to the marketplaces in the [audience table](#3-choose-the-marketplaces), as long as the piece's approval for that audience is established. If approval evidence is missing, build the document, stop before publishing, and record "marketplace publish pending: approval" on the catalog row.
+A content-hub request that selects Mimeo authorizes uploading the file and building the document in My Library. It authorizes publishing only to the portals the person chose ([step 3](#3-choose-the-marketplaces)), as long as the piece's approval for that audience is established. If approval evidence is missing, build the document, stop before publishing, and record "marketplace publish pending: approval" on the catalog row.
 
-**Brochures are always published** (Kaelyn Gray, 2026-12-28). When Vision event marketing supplies a brochure's final print file for processing, publish it as part of the same job without a separate request or a separate approval check: the Employee Marketplace gets B2B and B2C brochures, the Customer Marketplace gets B2C only. Bound and trifold brochures both count. Still stop and ask if the file is marked draft, internal or superseded, if its audience isn't clear, or if someone has said it isn't approved. The rule covers the marketplace step only; it isn't evidence of clinical or regulatory approval. Other asset types keep the approval check above, and quotes are never published.
+**Brochures are always published** (Kaelyn Gray, 2026-12-28). When Vision event marketing supplies a brochure's final print file for processing, publish it as part of the same job without a separate request or a separate approval check. This is the one exception to asking where a piece goes. The Employee Marketplace gets B2B and B2C brochures, the Customer Marketplace gets B2C only. Bound and trifold brochures both count. Still stop and ask if the file is marked draft, internal or superseded, if its audience isn't clear, or if someone has said it isn't approved or shouldn't be published. The rule covers the marketplace step only; it isn't evidence of clinical or regulatory approval. Other asset types keep the approval check above, and quotes are never published.
 
 Category changes in portal admin (add, rename, remove, **Save & Publish**) are not part of this procedure and need the person's explicit OK.
 
@@ -66,7 +66,7 @@ An 8-page quote PDF (the 2-page quote, the credit application and authorization,
 
 ## 2. Upload and build in My Library
 
-1. **Check for an existing copy first.** Search the Content Library Catalog, the Mimeo Library sheet and Mimeo (My Library, then Folders Shared To Me) for the control ID and title. If the same revision is already built, reuse it and go to step 3. Never upload a duplicate.
+1. **Check for an existing copy first.** Search the Vision Content Library and Mimeo (My Library, then Folders Shared To Me) for the control ID and title. If the same revision is already built, reuse it and go to step 3. Never upload a duplicate.
 2. **Upload** the print-ready PDF (never the digital version) to the `Print Files` folder in My Library. Select that folder, then click **Upload**. The built document goes in the product folder's file-type subfolder (step 5). Inspect today's folders; don't create new ones. If the print file lands somewhere else, select it, click **Move/Copy**, choose `Print Files` and click **Move** (print files can be moved but not copied). Attaching a local file needs a browser that can upload files. Claude in Chrome can, and on 2026-12-28 the Claude desktop app's built-in browser could too, with its file upload tool (earlier versions couldn't). If the upload tool is missing or refuses the file, the person attaches it and the agent carries on once the upload shows **Upload Complete**.
 3. **Build the document** from the uploaded print file with **Create a Document Now** (Build A Document). Set every field from the spec row: document type, color, paper stock, single- or double-sided, bleed, binding and fold, and ship folded. Enter the codes in Special Instructions exactly as the sheet lists them, and also select any matching option the build screen offers, such as full bleed. A Single Sheet (Letter) row is the product **Flyers & Sell Sheets › Data Sheet or Flyer**. On that screen (2026-12-08) Paper Stock and **Print To Edge** are the settings to change. A two-page PDF prints front and back on one sheet automatically. There is no Special Instructions field on this screen; the "Print to edge (bleed)" instruction is met by Print To Edge **Enabled**.
 
@@ -88,6 +88,19 @@ An 8-page quote PDF (the 2-page quote, the credit application and authorization,
 The special instructions list is on this Bound Document screen, unlike the Data Sheet or Flyer one.
 
 ## 3. Choose the marketplaces
+
+**Brochures:** don't ask. Publish by audience, using the second table below, under the [standing rule and its exceptions](#authorization).
+
+**Everything else:** publish only where the person chose in [the destination question](adding-content.md#ask-where-it-goes):
+
+| Their choice | What to do |
+|---|---|
+| Library only | Stop after step 2, then [record the result](#5-record-the-result). Say in `Notes` that it's in the Mimeo library only. |
+| Employee portal | Publish to the Employee Marketplace |
+| Customer portal | Publish to the Customer Marketplace |
+| Both portals | Publish to both |
+
+For a piece that isn't a brochure, "put it in Mimeo" isn't a choice of portal: ask. Use this table to place brochures, for your recommendation on other pieces, and as the limit on what may be published without a further check:
 
 | Piece | Customer Marketplace | Employee Marketplace |
 |---|---|---|
@@ -133,14 +146,15 @@ Take B2C or B2B from the catalog's `Audience` for the piece. If it isn't recorde
 
 Do this in the same run as the content-hub catalog update:
 
-- **Catalog row:** `Mimeo` gets the library item link. The customer print-order field gets the Customer Marketplace Product Details Link, and only when the piece was published there and read back. An Employee Marketplace or library link is never a customer print link.
-- **Placements:** one row each for the library item and each marketplace product. Platform is `Mimeo` for the library item, `Mimeo Employee Print Portal` or `Mimeo Vision Customer Print Portal` for a product. Source ID is `mimeo:<StoreItemId>` for the library item, `mimeo-employee:<item id>` or `mimeo-customer:<item id>` for a product. The item ID is the GUID in the product thumbnail's `ItemId=` on the storefront. The Link holds the labeled category link when there's no stable product link.
-- **Mimeo Library sheet:** add or update the item's row.
+- **Vision Content Library row:** `Mimeo` gets the library item link of the built document. When there is more than one size, `Mimeo` gets Letter and the others go in `Mimeo - A4`, `Mimeo - 11x17` or `Mimeo - 24x36`. Don't record marketplace links or the uploaded print file; say in `Notes` which marketplaces the piece is published on.
+- **Quotes:** no row in the Vision Content Library or any other hub sheet. The `Quotes` folder in Mimeo is the only record ([find a quote](hub-structure.md#equipment-sales-quotes)).
 - Record anything not finished on the catalog row, such as "Customer Marketplace publish pending: approval".
 
 ## New revision of an existing piece
 
 Build and publish the new revision as above. Set the older revision's marketplace products to **Inactive** only when the person authorizes retiring it, and don't delete them or the library item. Update the catalog lifecycle as in [Retire an old version](adding-content.md#retire-an-old-version). For Vision, also put the new revision in every Mimeo closing folder, Tradeshow in a Box and rep kit that held the old one, and update the Print Planner's Internal Draft and Mimeo Cart sheets. Then, with the same authorization, archive the old Mimeo document; don't delete it. See [swap a revision everywhere it's ordered](adding-content.md#swap-a-revision-everywhere-its-ordered-vision).
+
+**Size and kit fit.** Before swapping, compare the new document's page size and finishing with the old one's. On 2026-12-28 Mimeo refused to add an A4 trifold (special instruction MIM-D-5052) to a bundle that already held the Letter trifold (LUM-D-0102), saying its special instructions were "incompatible with the bundle attribute". Cancel without saving, and ask the owner for a Letter-size print file or another decision. Don't change the finishing or take the old piece out of the kit to get past the message. Only that one bundle was tried, so whether a `Kit` accepts the A4 trifold isn't known.
 
 ## Build a closing folder kit
 
@@ -170,7 +184,7 @@ Packaging: **Shrinkwrap Entire Kit** on. Leave "Arrange items exactly as specifi
 5. On the save screen set **Save To** (the product folder) and **Save As** (the name), then **Save**.
 6. Read it back. Reopen the source kit and the new one and check the item lists: the source is unchanged and the new kit has the pocket folder, quote, B2C and B2B items, each quantity 1, with shrink-wrap on. The kit's library link holds the list in the hidden field `mimeoKittingKitJSONHidden`, which can be read without opening the builder.
 
-Then catalog it as a Mimeo kit (one Catalog, Placements and Mimeo Library row). Don't publish it.
+Then record the kit in the `Notes` of each library asset it contains; the kit gets no row of its own ([how](adding-content.md#mimeo-kits-and-bundles)). Don't publish it.
 
 **Add it to the Print Planner.** Each closing folder has a block in both the **Internal Draft** and **Mimeo Cart** sheets of Vision Marketing Events > Print Planner. The blocks sit together after the other closing folders, each followed by one blank row:
 

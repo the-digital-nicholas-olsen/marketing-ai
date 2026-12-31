@@ -9,13 +9,15 @@ reviewed: 2026-10-10
 
 Covers the Eye Care retina and glaucoma laser family: Smart 532, Array LaserLink, Vision One, Novus Spectra and the Smart laser indirect ophthalmoscope (LIO). Digital Duet / SLT claims are in a different file and are not repeated here. Check the [regulatory language](../regulatory/retina-and-glaucoma-lasers.md) before reusing any row.
 
+**File locations, 2026-12-28:** the five brochure and banner files that were in `5 Sales` moved to `7 Archive` because they carry the old Lumenis logo, so every sales piece listed here is now archived. The claims were not re-reviewed.
+
 Source materials reviewed for this pass (control IDs and revisions taken from each document's file name and the index; the Array brochure was read in full around the claim):
 
-- **Array LaserLink brochure** - PB-2005744 Rev. B, copyright 2017, 6-page web file in `5 Sales`. The `7 Archive` print copy (2 pages) has the same revision and the same claim wording.
-- **Smart 532 brochure** - PB-2007099 Rev. B, copyright 2017 (2-page print file in `5 Sales`; 6-page web copy in `7 Archive`). No references found.
-- **Novus Spectra brochure** - PB-1036850 Rev. D, copyright 2010 (8 pages; print and web copies). No references found.
-- **SmartLIO brochure** - PB-2008215 Rev. A, copyright 2017 (2-page file in `5 Sales`; 4-page web copy in `7 Archive`). No references found.
-- **Retina banner stand** - PB-2006513 Rev. B, 1 page. No references found.
+- **Array LaserLink brochure** - PB-2005744 Rev. B, copyright 2017, 6-page web file and 2-page print copy, both in `7 Archive`. The print copy has the same revision and the same claim wording.
+- **Smart 532 brochure** - PB-2007099 Rev. B, copyright 2017 (2-page print file and 6-page web copy, both in `7 Archive`). No references found.
+- **Novus Spectra brochure** - PB-1036850 Rev. D, copyright 2010 (8 pages; print and web copies, both in `7 Archive`). No references found.
+- **SmartLIO brochure** - PB-2008215 Rev. A, copyright 2017 (2-page file and 4-page web copy, both in `7 Archive`). No references found.
+- **Retina banner stand** - PB-2006513 Rev. B, 1 page, in `7 Archive`. No references found.
 - **Archived, historical** (`7 Archive`; not used for current claims): Vision One brochure PB-2005743 Rev. B (2017) and Retina brochure PB-2007098 Rev. B (2017). No references were found in either. No newer copy of either is on file.
 - **Operator manuals** (Smart 532 US and international editions, Array LaserLink Rev. F, Vision One Rev. H, Novus Spectra Rev. F, SmartLIO, LIO Keeler) carry Clinical References / Ophthalmology References lists. They have UM- numbers, not PB numbers, so they cannot be named in "Appears in", and their reference lists are generic treatment-technique literature, not claims about the Lumenis products. They were not turned into rows.
 

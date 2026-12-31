@@ -26,6 +26,25 @@ Use for a lead-capture form whose leads go to Salesforce: event interest, contac
 
 For an approved single conversion tracked by a segment, the source event pattern used Contact → Memberships → Segment/List membership → is member of [segment], re-enrollment OFF, then Edit record → Latest Lead Info first, then CRM → Set Salesforce campaign. Multiple conversions such as dinner and treatment should preserve separate segments/statuses or explicit branches. A single combined status loses conversion meaning.
 
+## Built, not activated: brochure delivery from the trade show kiosk
+
+Built in Vision on 2026-12-29 and still OFF, so it isn't a recorded pattern yet. HubSpot's Test view predicted the right path for one product; no email has gone through it. Use it as a starting point for a request form that covers several products. The page and its forms are described in the [kiosk guide](../../lumenis-content-hub/references/tradeshow-kiosk.md#repeat-requests).
+
+It is a conversion workflow, contact-based:
+
+1. Publish one automated email per product first. A workflow can only select published emails.
+2. Enrollment: submitted the brochure form **or** the repeat-request form. Re-enrollment is on for both, so a contact who asks for a second product gets that email too.
+3. Branch on the property labelled *UTM_Content*, which holds the product. *Original utm content* is a different property. A value that matches no branch ends without an email.
+4. In each branch, set Latest Lead Info first, for example "Requested the OptiLIGHT brochures at the Lumenis Vision trade show kiosk." Then send that product's email.
+
+Settle these before turning it on:
+
+- **Both forms must be on the corporate override's exclusion list.** In a test, that workflow replaced Latest Lead Info 7 seconds after a repeat request.
+- **Marketing contacts.** The form creates non-marketing contacts, and HubSpot doesn't send them marketing email. Setting them as marketing contacts can change billing.
+- **"Don't send to unengaged contacts"** was on in the cloned emails. It would skip someone who just asked for a brochure.
+- Regulatory approval of the emails, the consent wording, the sender and the subscription type.
+- Existing contacts: don't enroll them when HubSpot asks at activation.
+
 ## Proposed patterns for other activities
 
 None of these has a recorded build in this repository. Each needs a named owner, the consent and subscription decision, and a test plan before it's built.

@@ -28,11 +28,12 @@ Requires the Smartsheet connector (read). Without it, a teammate's own copy of t
 
 Both outputs use the same reads, because one read of every open step is too large and comes back sampled:
 
-1. **Window:** Status not Complete or Dropped, Row Type is Task or Subtask, Due Date on or before today + 14 days (this also returns rows with no due date). Columns: Task, Step, Status, Owner, Due Date, Row Type, Project, AI Mode, Agent (GitHub), Depends On.
-2. **Waiting:** Status is Blocked or Waiting on Someone. Columns: Task, Step, Status, Owner, Due Date, Project, Notes / Blocker.
-3. **Notes** (added 2026-11-10): Status not Complete or Dropped, Notes / Blocker is not blank. Columns: Task, Notes / Blocker. It fills in each step's latest notes; mention a step's notes in the chat brief when they change what to do ("Christian books for Dr. Ferreira; check back Thu").
+1. **Window:** Status not Complete or Dropped, Row Type is Task or Subtask, Due Date on or before today + 14 days. Columns: Task, Step, Status, Owner, Due Date, Row Type, Project, AI Mode, Agent (GitHub), Depends On.
+2. **Undated** (added 2026-12-30): the same Status and Row Type filters, Due Date is blank. Same columns as the window read. The window read leaves out rows with no due date (checked 2026-12-30), so without this read undated steps vanish from the brief.
+3. **Waiting:** Status is Blocked or Waiting on Someone. Columns: Task, Step, Status, Owner, Due Date, Project, Notes / Blocker.
+4. **Notes** (added 2026-11-10): Status not Complete or Dropped, Notes / Blocker is not blank. Columns: Task, Notes / Blocker. It fills in each step's latest notes; mention a step's notes in the chat brief when they change what to do ("Christian books for Dr. Ferreira; check back Thu").
 
-If the window or waiting read reports `isSampled`, narrow it (shorter window, fewer columns) and read again. Never build a brief from a sampled read; it silently drops work. A sampled notes read only loses some notes: say so and carry on.
+If the window, undated or waiting read reports `isSampled`, narrow it (shorter window, fewer columns) and read again. Never build a brief from a sampled read; it silently drops work. A sampled notes read only loses some notes: say so and carry on.
 
 ## Chat brief
 
@@ -84,16 +85,16 @@ The page template is [assets/team-brief.html](assets/team-brief.html); [scripts/
 
 **Refresh (every weekday morning, and on request):**
 
-1. Run the three reads and save each raw result as JSON.
+1. Run the four reads and save each raw result as JSON.
 2. Build the page:
-   `python3 scripts/build_brief.py --rows window.json --blockers waiting.json --notes notes.json --sheet-id <live plan sheet id> --sheet-url <live plan link> --out vision-daily-brief.html`
+   `python3 scripts/build_brief.py --rows window.json --undated undated.json --blockers waiting.json --notes notes.json --sheet-id <live plan sheet id> --sheet-url <live plan link> --out vision-daily-brief.html`
    No Python on the computer (common on work laptops)? Run [scripts/build_brief.mjs](scripts/build_brief.mjs) (`node scripts/build_brief.mjs`) with the same options; it builds the same page. Either script refuses a sampled read.
 3. Publish the output to the **existing** brief artifact so the link stays the same: pass the team page URL above as `url` (read it first if the publish asks). If the publish is refused because you can't edit it, stop and say so; don't publish a new artifact in its place. On the first publish, declare `capabilities: {mcp: {servers: [{server: "Smartsheet", tools: ["get_sheet_summary", "get_columns", "update_rows", "add_rows", "create_discussion", "add_comment", "execute_sheets_read", "execute_sheets_write", "execute_discussions_write"]}]}, user: {scopes: ["profile"]}, sample: {}, dictation: {}}` (`get_columns` and `update_rows` power the tick box, added 2026-11-10; `add_rows`, `sample` and `dictation` power the request box, added 2026-11-11; `create_discussion` and `add_comment` save its context notes as row comments, with `execute_discussions_write` as the fallback for connectors that only expose wrapper tools, added 2026-11-19; `execute_sheets_read` and `execute_sheets_write` are the same fallback for `get_columns`, `update_rows` and `add_rows`, added 2026-11-23 because Kaelyn's connector exposes those only through the wrappers: an existing copy needs one publish that passes the full list with it added, or context notes fail with a warning while rows still save); on later publishes omit `capabilities` so the stored declaration carries forward.
 4. Report the counts the script printed. Don't change sharing; the owner shares the page from its Share menu.
 
 **A teammate's own copy:** when someone asks for "the daily brief page" or their own copy (not the team refresh), first make sure the repo is current (`git pull origin main`) so the page has the latest features. Then run steps 1-2 above. If they already have a copy (they give its link, or the Artifact tool's `list` shows one of theirs titled "Vision Daily Brief" other than the team page), **republish to that link**; only when they have none, publish a **new** private artifact (title "Vision Daily Brief", the same `capabilities` as the first publish). Give them the link. Never publish over the team page unless the person owns it or has edit access to it. Their copy looks and works the same, picks their name on open and reads Smartsheet live once they allow it, so it doesn't need a daily rebuild. Point people to the team page first; a personal copy is for someone who wants a page that doesn't depend on the team page.
 
-**How the page stays current:** it opens on the baked snapshot (labelled with its time). If the viewer has the Smartsheet connector and allows it, the page re-runs the same three reads live and refreshes every 10 minutes; otherwise it says how to connect. The page picks the viewer's own name when it matches a teammate and remembers the last person chosen.
+**How the page stays current:** it opens on the baked snapshot (labelled with its time). If the viewer has the Smartsheet connector and allows it, the page re-runs the same four reads live and refreshes every 10 minutes; otherwise it says how to connect. The page picks the viewer's own name when it matches a teammate and remembers the last person chosen.
 
 ## Mistakes to avoid
 
