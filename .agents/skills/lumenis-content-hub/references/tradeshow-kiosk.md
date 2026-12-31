@@ -8,7 +8,7 @@ Status: draft, written 2026-12-15. It comes from the kiosk folder's own `README.
 
 The Vision brochure kiosk is an offline touch-screen menu used at trade shows. A visitor taps a product, reads its brochure on the screen, and taps **Download brochure** to get a QR code. The QR code opens a HubSpot sign-up page on their phone, which then gives them the PDF. The kiosk itself never needs the internet.
 
-It lives in its own folder, `Lumenis Vision Kiosk`, in Kaelyn's OneDrive under `Desktop/Sales Materials & Prints`. That folder's `README.md` has the full setup: the kiosk computer, the QR link and the HubSpot page. This page covers how the kiosk fits the content hub and how to keep its brochures current.
+It lives in its own folder, `Lumenis Vision Kiosk`, on SharePoint under `Internal Working Files/2027/2027 Campaigns/Content - Vision Tradeshow Kiosk - 2027`. That folder's `README.md` has the full setup: the kiosk computer, the QR link and the HubSpot page. This page covers how the kiosk fits the content hub and how to keep its brochures current.
 
 ## How it shows brochures
 
