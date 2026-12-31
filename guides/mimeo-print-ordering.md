@@ -156,9 +156,9 @@ Add a row rather than overwriting the existing ship-to row, then read it back. W
 
 Use this when the person wants extra information on the outside of the shipping boxes, such as a booth number. It is separate from the shipping label, and the ship-to address still goes in step 8.
 
-**What you need:** the exact label text, where the label goes on the box, and Mimeo's **Box label template** (Word). Ask Kaelyn Gray for the template file; it isn't stored in this repository. If the text or the location is missing, ask before building.
+**What you need:** the exact label text, where the label goes on the box, and Mimeo's blank [box label template](../templates/mimeo-box-label.docx) (Word). If the text or the location is missing, ask before building.
 
-1. **Fill in the template.** It is one Letter page with six label spaces (two across, three down), each about 4" x 3.33". Replace the sample text, `Booth A` and every `Your text here`, so none of it prints.
+1. **Download a copy of the template and fill it in.** The template is one Letter page with six label spaces (two across, three down), each about 4" x 3.33". Replace the sample text, `Booth A` and every `Your text here`, so none of it prints. Keep filled-in labels out of this repository.
 2. **Save it as a PDF** and check that it is still one page with nothing cut off.
 3. **Upload the PDF** to the Mimeo account.
 4. **Build it as a standard 28# (28 lb) document with no binding.**
