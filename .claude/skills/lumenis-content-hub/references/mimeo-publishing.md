@@ -156,6 +156,20 @@ Build and publish the new revision as above. Set the older revision's marketplac
 
 **Size and kit fit.** Before swapping, compare the new document's page size and finishing with the old one's. On 2026-12-28 Mimeo refused to add an A4 trifold (special instruction MIM-D-5052) to a bundle that already held the Letter trifold (LUM-D-0102), saying its special instructions were "incompatible with the bundle attribute". Cancel without saving, and ask the owner for a Letter-size print file or another decision. Don't change the finishing or take the old piece out of the kit to get past the message. Only that one bundle was tried, so whether a `Kit` accepts the A4 trifold isn't known.
 
+## Change the settings of a piece that's already in use
+
+Use this to correct a built document in place, such as its paper stock, when the file and revision stay the same. Observed 2026-12-31 on the Letter Digital Duet brochure.
+
+**Saving a document breaks every kit and bundle that holds it.** Each kit is tied to the version it was built with. After the save, the kit says it "is broken and cannot be opened or ordered", with the item marked **Version Mismatch**, until it's updated. Do all of these steps in one sitting:
+
+1. **Before saving, list the kits that hold the document.** Search `*` with item type **Custom Kit** in **All Library Folders**, and read each kit's contents ([how](adding-content.md#mimeo-kits-and-bundles)). Note each kit's items and quantities.
+2. **Change the setting and click Save**, not **Save As New**. Reopen the document and check it.
+3. **Repair each kit.** Open it, check that only this document is listed under the errors, and click **Update To The Latest** on its row. If anything else is listed, stop and ask instead of using **Update All To Latest**. Compare the items and quantities with your list, then choose **Save / Exit › Save**.
+4. **Reopen every kit** and check that it opens in the builder with the same contents.
+5. **Check the marketplace listings** of the document and of any kit that is published. The brochure's listing updated by itself and showed the new **Revised** date.
+
+Avoid: saving the document and stopping there. Reps can't order the broken kits, and nothing on the document warns you.
+
 ## Build a closing folder kit
 
 A closing folder is a Mimeo kit that a rep orders to close a sale for one product. It bundles existing library items. Nothing is uploaded or printed to build it, and it never goes to a marketplace because it holds a quote.
