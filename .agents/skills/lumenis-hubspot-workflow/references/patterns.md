@@ -35,13 +35,13 @@ It is a conversion workflow, contact-based:
 1. Publish one automated email per product first. A workflow can only select published emails.
 2. Enrollment: submitted the brochure form **or** the repeat-request form. Re-enrollment is on for both, so a contact who asks for a second product gets that email too.
 3. Branch on the property labelled *UTM_Content*, which holds the product. *Original utm content* is a different property. A value that matches no branch ends without an email.
-4. In each branch, set Latest Lead Info first, for example "Requested the OptiLIGHT brochures at the Lumenis Vision trade show kiosk." Then send that product's email.
+4. In each branch, set Latest Lead Info first, for example "Requested the OptiLIGHT brochures at the Lumenis Vision trade show kiosk." Then **Edit record → Set marketing contact status**, and only then send that product's email. Added to every branch 2026-12-31; no contact has gone through it yet.
 
 Settle these before turning it on:
 
 - **Both forms must be on the corporate override's exclusion list.** In a test, that workflow replaced Latest Lead Info 7 seconds after a repeat request.
-- **Marketing contacts.** The form creates non-marketing contacts, and HubSpot doesn't send them marketing email. Setting them as marketing contacts can change billing.
-- **"Don't send to unengaged contacts"** was on in the cloned emails. It would skip someone who just asked for a brochure.
+- **Marketing contacts.** The form creates non-marketing contacts, and HubSpot doesn't send them marketing email. The form has its own switch for this, but only HubSpot admins can change it, so the workflow sets the status instead. Kiosk leads count as marketing contacts (decided in Vision, 2026-12-31). Tell a HubSpot admin before activation, because it can change billing.
+- **"Don't send to unengaged contacts"** was on in the cloned emails and would skip someone who just asked for a brochure. It was turned off in all six on 2026-12-31. Check it again in any newly cloned email.
 - Regulatory approval of the emails, the consent wording, the sender and the subscription type.
 - Existing contacts: don't enroll them when HubSpot asks at activation.
 
