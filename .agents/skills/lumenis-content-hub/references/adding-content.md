@@ -180,7 +180,7 @@ A Mimeo kit or bundle groups existing print items, such as a product closing fol
 
 A Smartsheet cell holds at most 4,000 characters. Check the length before writing. If the kit lines don't fit, leave `Notes` as it is and report it so the owner can decide.
 
-A kit that contains a quote never goes to either marketplace, the same as the quote itself.
+A kit that contains a quote never goes to either marketplace, the same as the quote itself. The one exception is a Tradeshow in a Box, which may go on the Employee Marketplace only ([rule](mimeo-publishing.md#3-choose-the-marketplaces)).
 
 Source: the Vision Mimeo account, 2026-12-16. All current kits and bundles were found with the library-wide search and read from the hidden kit field, without opening the builder or saving anything. The `Custom Kit` item-type filter in Advanced Search hasn't been tested to see whether it also returns bundles, so filter on the **Type** column instead. Aesthetics kits haven't been cataloged this way.
 
