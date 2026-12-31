@@ -92,7 +92,7 @@ Publish only where the person chose in [the destination question](adding-content
 | Quote | No | No |
 | Draft, internal or `Not content` | No | No |
 
-**Quotes are never added to any marketplace.** Build them in `Quotes` (`US` or `Canada`) and stop after step 2.
+**Quotes are never added to any marketplace.** Build them in `Quotes` (`US` or `Canada`) and stop after step 2. The one exception is a Tradeshow in a Box (TSIAB) kit: it may be published to the **Employee Marketplace only**, even though it holds quotes, when the person asks for it (Kaelyn Gray, 2026-12-31). Never publish a TSIAB to the Customer Marketplace, and never publish the quotes inside it on their own.
 
 Take B2C or B2B from the catalog's `Audience` for the piece. If it isn't recorded or the piece serves both, ask. Don't infer it from the folder alone.
 

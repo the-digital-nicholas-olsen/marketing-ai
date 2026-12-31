@@ -38,7 +38,7 @@ If the login or the owner's agreement is missing, stop. You can still build the 
 - Product folders such as `Dry Eye - OptiLight & OptiPLUS` and `OptiLIFT`
 - File-type subfolders inside them: `Brochures & Sell Sheets`, `Posters & Banners`, `Playbooks, eBooks & Training`, `Forms & Consents`, `Kits`
 - `Quotes`, split into `US` and `Canada`
-- `Events & Tradeshows` for event and kit logistics, and `General & Corporate` for company-wide forms and templates
+- `Trade Show In a Box` for the TSIAB kits (named `Events & Tradeshows` until 2026-12-31; the Employee portal category was renamed to match), and `General & Corporate` for company-wide forms and templates
 
 **Portals** use a flat category menu by product. Each device category that has posters or banners has a `Posters & Banners` sub-category. We first tried one top-level `Posters & Banners` category, then moved back to per-device sub-categories because people browse by device.
 
