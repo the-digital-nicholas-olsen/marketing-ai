@@ -53,6 +53,8 @@ Bundles have no row in the Vision Content Library. Each asset's `Notes` there li
 3. If you need more than 1, type the quantity and click **Update**, then check that the line **Total** changed. Without **Update**, the quantity reverts.
 4. Click **Continue**.
 
+If the person wants a label on the outside of the box, build it and add it to this cart too, before **Continue**: [Box labels](mimeo-print-ordering.md#box-labels-on-the-outside-of-the-box).
+
 ## 3. Special instructions
 
 Add none unless the person placing the order asks for them. Click **Continue**.
