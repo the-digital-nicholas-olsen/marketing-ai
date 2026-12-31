@@ -28,18 +28,22 @@ For an approved single conversion tracked by a segment, the source event pattern
 
 ## Built, not activated: brochure delivery from the trade show kiosk
 
-Built in Vision on 2026-12-29 and still OFF, so it isn't a recorded pattern yet. HubSpot's Test view predicted the right path for one product; no email has gone through it. Use it as a starting point for a request form that covers several products. The page and its forms are described in the [kiosk guide](../../lumenis-content-hub/references/tradeshow-kiosk.md#repeat-requests).
+Built in Vision on 2026-12-29 and still OFF, so it isn't a recorded pattern yet. HubSpot's Test view predicted the right path for one product; no email has gone through it. Use it as a starting point for a request form that covers several products. The page and its form are described in the [kiosk guide](../../lumenis-content-hub/references/tradeshow-kiosk.md#repeat-requests).
 
 It is a conversion workflow, contact-based:
 
 1. Publish one automated email per product first. A workflow can only select published emails.
-2. Enrollment: submitted the brochure form **or** the repeat-request form. Re-enrollment is on for both, so a contact who asks for a second product gets that email too.
+2. Enrollment: submitted the brochure form, with re-enrollment on, so a contact who asks for a second product gets that email too. The page sends the same form again for each new product. An older repeat-request form is still in the enrollment and comes out once testing passes.
 3. Branch on the property labelled *UTM_Content*, which holds the product. *Original utm content* is a different property. A value that matches no branch ends without an email.
-4. In each branch, set Latest Lead Info first, for example "Requested the OptiLIGHT brochures at the Lumenis Vision trade show kiosk." Then **Edit record → Set marketing contact status**, and only then send that product's email. Added to every branch 2026-12-31; no contact has gone through it yet.
+4. In each branch, set Latest Lead Info first, for example "Requested the OptiLIGHT brochures at the Lumenis Vision trade show kiosk." Then **Edit record → Set marketing contact status**.
+5. Then branch on whether the contact was already sent that product's email. Yes: end. No: send it. Products that share an email check the same one. Don't put a delay before this check: a contact still waiting in the workflow may not be enrolled again for the next product.
+
+Steps 4 and 5 were added to every branch on 2026-12-31; no contact has gone through them yet.
 
 Settle these before turning it on:
 
-- **Both forms must be on the corporate override's exclusion list.** In a test, that workflow replaced Latest Lead Info 7 seconds after a repeat request.
+- **The brochure form must be on the corporate override's exclusion list.** In a test, that workflow replaced Latest Lead Info 7 seconds after a repeat request.
+- **The already-sent check needs a live test** with an authorized test contact, including two requests close together, to show that "already sent" updates fast enough.
 - **Marketing contacts.** The form creates non-marketing contacts, and HubSpot doesn't send them marketing email. The form has its own switch for this, but only HubSpot admins can change it, so the workflow sets the status instead. Kiosk leads count as marketing contacts (decided in Vision, 2026-12-31). Tell a HubSpot admin before activation, because it can change billing.
 - **"Don't send to unengaged contacts"** was on in the cloned emails and would skip someone who just asked for a brochure. It was turned off in all six on 2026-12-31. Check it again in any newly cloned email.
 - Regulatory approval of the emails, the consent wording, the sender and the subscription type.
