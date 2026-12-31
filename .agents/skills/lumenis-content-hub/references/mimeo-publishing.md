@@ -29,7 +29,7 @@ Category changes in portal admin (add, rename, remove, **Save & Publish**) are n
 
 | Content type | Print spec row | My Library folder (built document) | Marketplaces |
 |---|---|---|---|
-| Brochure (bound) | Brochure | `<Product line>/Brochures & Sell Sheets` | B2C: Customer + Employee; B2B: Employee |
+| Brochure (bound) | Brochure (Letter) or A4 Brochure, by size | `<Product line>/Brochures & Sell Sheets` | B2C: Customer + Employee; B2B: Employee |
 | Trifold brochure | Trifold Brochure | `<Product line>/Brochures & Sell Sheets` | B2C: Customer + Employee; B2B: Employee |
 | One sheet, sell sheet, flyer | One Sheet | `<Product line>/Brochures & Sell Sheets` | B2C: Customer + Employee; B2B: Employee |
 | Poster or banner | Ask (no spec row yet) | `<Product line>/Posters & Banners` | Same audience rule, under the product's `Posters & Banners` sub-category |
@@ -48,11 +48,12 @@ Not every product folder has file-type subfolders. On 2026-12-15 `Duet-Trio` had
 
 Read the specs sheet live and find the row whose **Asset Type** matches the piece. Use every column: Document Type, Color, Impressions, Sheets, Paper Stock, Printing, Full Bleed, Binding, Fold, Ship Folded and Special Instructions.
 
-As read on 2026-12-02 (One Sheet page rule added 2026-12-08):
+As read on 2026-12-02 (One Sheet page rule added 2026-12-08; Brochure renamed Brochure (Letter) and A4 Brochure added 2026-12-31):
 
 | Asset type | Document type | Color, impressions | Sheets | Paper stock | Printing | Full bleed | Binding / fold | Special instructions |
 |---|---|---|---|---|---|---|---|---|
-| Brochure | Bound Document (Letter) | Standard Color, 2 | 1 | 100 lb Glossy White Card | Double-sided | Yes | — | LUM-D-0102 (25.5" x 11" trifold, 100# gloss or silk cover); MIM-D-0603 (full bleed document) |
+| Brochure (Letter) | Bound Document (Letter) | Standard Color, 2 | 1 | 100 lb Glossy White Card | Double-sided | Yes | — | LUM-D-0102 (25.5" x 11" trifold, 100# gloss or silk cover); MIM-D-0603 (full bleed document) |
+| A4 Brochure | Bound Document (Letter) | Standard Color, 2 | 1 | 100 lb Glossy White Card | Double-sided | Yes | — | MIM-D-5052 (24.81" x 11.69" trifold, A4 folded, 270gsm (100#) glossy or silk cover); MIM-D-0603 (full bleed document) |
 | One Sheet | Single Sheet (Letter) | Standard Color, 1 (2 for a two-page PDF) | 1 | 100 lb Glossy White Paper | Single-sided for 1 page; double-sided for 2 pages | Yes | — | Print to edge (bleed). 1 page: single-sided. 2 pages: double-sided, 2 impressions (still a one-pager). |
 | Trifold Brochure | Single Sheet (Letter) | Standard Color, 2 | 1 | 100 lb Glossy White Paper | Double-sided | Yes | Letter fold, ship folded | Print to edge (bleed) |
 | Quote | Bound Document (Letter) | B&W, 7 | 4 | 24 lb Bright White Paper | Double-sided | No | Staple (portrait, 1 staple) | — |
@@ -194,7 +195,7 @@ Good: "The specs sheet has no Poster row, so I uploaded the file but didn't buil
 
 Good: "Two-page B2B comparison one-pager: built from the print PDF only as a One Sheet, double-sided, 100 lb Glossy, Print To Edge on. Published to the Lumenis Employee Print Portal under OptiLIFT by opening the publish page directly. Active and read back; the category link and item name are on the catalog row."
 
-Avoid: publishing a B2B sales brochure to the Customer Marketplace, adding a quote to either marketplace, reusing the Brochure specs for a piece whose asset type isn't in the sheet, uploading the digital PDF to Mimeo, leaving the print file in a product folder instead of `Print Files`, or asking the person to click Publish.
+Avoid: publishing a B2B sales brochure to the Customer Marketplace, adding a quote to either marketplace, reusing a brochure row's specs for a piece whose asset type isn't in the sheet, uploading the digital PDF to Mimeo, leaving the print file in a product folder instead of `Print Files`, or asking the person to click Publish.
 
 ## Sources and open items
 
@@ -203,8 +204,7 @@ Sources: the **Print Specs by Asset Type** sheet (Vision Marketing Events > Prin
 Open items:
 
 - The LUM-D and MIM-D finishing codes go in Special Instructions on the Bound Document screen (confirmed 2026-12-28). The Data Sheet or Flyer screen has no such field.
-- The specs sheet's Brochure row covers Letter only. The A4 trifold code (MIM-D-5052) comes from an existing A4 build; add an A4 row or note to the sheet.
-- The Brochure row says 100 lb Glossy White **Card**, but the existing Digital Duet brochure builds were on 100 lb Glossy White **Paper** when opened on 2026-12-28. Confirm which stock is intended.
+- The Brochure (Letter) and A4 Brochure rows say 100 lb Glossy White **Card**, but the existing Digital Duet brochure builds were on 100 lb Glossy White **Paper** when opened on 2026-12-28. Confirm which stock is intended.
 - The sheet had a Raffle Certificate row on 2026-11-09 that was gone by 2026-12-02. Confirm whether it should come back.
 - Trifold Brochure (double-sided) was inferred from its impression count when the sheet was set up. Confirm it. One Sheet was confirmed 2026-12-08: 1 page single-sided, 2 pages double-sided.
 - Uploading straight into `Print Files` (select the folder, then **Upload**) and building from there was run on 2026-12-11 with two quotes; their print files stay in `Print Files` like every other piece.
